@@ -1,4 +1,5 @@
 import memberPic from "@static/images/Placeholder.jpg";
+import member2Pic from "@static/images/Paul_600x600.jpg";
 import teamPic from "@static/images/PlaceholderTeam.jpg";
 
 export const teamData =
@@ -20,7 +21,7 @@ export const memberData = [
         name: "Paul Braford",
         bio: "Bio Here",
         homeTown: "Hometown",
-        imagePath: memberPic
+        imagePath: member2Pic
     },
     {
         name: "Team Member 3",
