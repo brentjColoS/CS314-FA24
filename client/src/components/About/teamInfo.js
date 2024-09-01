@@ -18,7 +18,7 @@ export const memberData = [
     },
     {
         name: "Paul Braford",
-        bio: "Howdy, my name is Paul Braford and I am a computer science major with a focus in AI and machine learning. If all goes to plan I will be finishing my degree in Spring 2025 and hope to use it to work with AI based big data analysis. Outside of programming I am an avid bird photographer, moviegoer and board gamer working as a bartender on the weekends.",
+        bio: "Paul is a computer science student with a focus in AI and machine learning. He will be finishing his degree in Spring 2025 and hopes to use it to work with AI based big data analysis. Outside of programming he is an avid bird photographer, moviegoer and board gamer currently working as a bartender on the weekends.",
         homeTown: "Hometown",
         imagePath: memberPic
     },
