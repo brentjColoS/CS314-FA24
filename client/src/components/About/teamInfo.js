@@ -14,7 +14,7 @@ export const memberData = [
     {
         name: "Tracy Thomas",
         bio: "Tracy is a computer science student set to graduate in Spring 2025 with a general computer science concentration. She is interested in becoming a software engineer and utilizing the skills she gained from university in personal creative pursuits. When she is not working as a Microbiology Lab Technician, she can be found exploring Colorado or hunkered inside with a good book.",
-        homeTown: "Hometown",
+        homeTown: "Parker, Colorado",
         imagePath: memberPic
     },
     {
@@ -31,7 +31,7 @@ export const memberData = [
     },
     {
         name: "Ilse Amaro",
-        bio: "Bio Here",
+        bio: "Ilse is a student at Colorado State University majoring in computer science, with a concentration on general computer science. Ilse has a plan to graduate in Spring 2026, and find a job in either software engineering or cybersecurity. Ilse's hobbies include painting, traveling, spending time outdoors, and exploring different places.",
         homeTown: "Aurora, CO",
         imagePath: memberPic
     },
