@@ -1,6 +1,6 @@
 import memberPic from "@static/images/Placeholder.jpg";
 import member2Pic from "@static/images/Paul_600x600.jpg";
-import memebr5Pic from "@static/images/cs314 taylor image.jpg";
+import membr5Pic from "@static/images/cs314 taylor image.jpg";
 import teamPic from "@static/images/PlaceholderTeam.jpg";
 
 export const teamData =
