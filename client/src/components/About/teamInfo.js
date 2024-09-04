@@ -2,6 +2,7 @@ import memberPic from "@static/images/Placeholder.jpg";
 import member2Pic from "@static/images/Paul_600x600.jpg";
 import member5Pic from "@static/images/cs314 taylor image.jpg";
 import teamPic from "@static/images/PlaceholderTeam.jpg";
+import member4Pic from "@static/images/0C8BFDB1-9E4C-4F17-A80A-DA0F04B16405 (1).jpg"
 
 export const teamData =
     {
