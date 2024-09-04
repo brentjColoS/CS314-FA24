@@ -12,7 +12,7 @@ export const teamData =
 
 export const memberData = [
     {
-        name: "Team Member 1",
+        name: "Tracy Thomas",
         bio: "Tracy is a computer science student set to graduate in Spring 2025 with a general computer science concentration. She is interested in becoming a software engineer and utilizing the skills she gained from university in personal creative pursuits. When she is not working as a Microbiology Lab Technician, she can be found exploring Colorado or hunkered inside with a good book.",
         homeTown: "Hometown",
         imagePath: memberPic
