@@ -1,5 +1,6 @@
 import memberPic from "@static/images/Placeholder.jpg";
 import member2Pic from "@static/images/Paul_600x600.jpg";
+import member5Pic from "@static/images/cs314 taylor image.jpg";
 import teamPic from "@static/images/PlaceholderTeam.jpg";
 
 export const teamData =
@@ -39,6 +40,6 @@ export const memberData = [
         name: "Taylor Dallas",
         bio: "Bio Here",
         homeTown: "Hometown",
-        imagePath: memberPic
+        imagePath: member5Pic
     },
 ];
