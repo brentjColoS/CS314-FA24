@@ -30,7 +30,7 @@ export const memberData = [
     {
         name: "Team Member 3",
         bio: "Bio Here",
-        homeTown: "Colorado Springs",
+        homeTown: "Colorado Springs, CO",
         imagePath: member3Pic
     },
     {
