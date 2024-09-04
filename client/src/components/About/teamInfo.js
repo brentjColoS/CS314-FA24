@@ -1,13 +1,15 @@
 import memberPic from "@static/images/Placeholder.jpg";
 import member2Pic from "@static/images/Paul_600x600.jpg";
 import member5Pic from "@static/images/cs314 taylor image.jpg";
+import member1Pic from "@static/images/tracymemberpic.jpg"; 
 import teamPic from "@static/images/PlaceholderTeam.jpg";
 import member4Pic from "@static/images/0C8BFDB1-9E4C-4F17-A80A-DA0F04B16405 (1).jpg"
+import member3Pic from "@static/images/600x600_Headshot.png";
 
 export const teamData =
     {
         teamName: "Git This Bread",
-        missionStatement: "Mission Statement",
+        missionStatement: "Our mission is to grow as a team, by expanding our skills to help each other and create something amazing.",
         imagePath: teamPic,
     };
 
@@ -16,8 +18,8 @@ export const memberData = [
     {
         name: "Tracy Thomas",
         bio: "Tracy is a computer science student set to graduate in Spring 2025 with a general computer science concentration. She is interested in becoming a software engineer and utilizing the skills she gained from university in personal creative pursuits. When she is not working as a Microbiology Lab Technician, she can be found exploring Colorado or hunkered inside with a good book.",
-        homeTown: "Parker, Colorado",
-        imagePath: memberPic
+        homeTown: "Parker, CO",
+        imagePath: member1Pic
     },
     {
         name: "Paul Braford",
@@ -29,7 +31,7 @@ export const memberData = [
         name: "Team Member 3",
         bio: "Bio Here",
         homeTown: "Hometown",
-        imagePath: memberPic
+        imagePath: member3Pic
     },
     {
         name: "Ilse Amaro",
