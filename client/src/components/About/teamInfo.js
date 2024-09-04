@@ -31,7 +31,7 @@ export const memberData = [
     },
     {
         name: "Ilse Amaro",
-        bio: "Bio Here",
+        bio: "Ilse is a student at Colorado State University majoring in computer science, with a concentration on general computer science. Ilse has a plan to graduate in Spring 2026, and find a job in either software engineering or cybersecurity. Ilse's hobbies include painting, traveling, spending time outdoors, and exploring different places.",
         homeTown: "Hometown",
         imagePath: memberPic
     },
