@@ -27,7 +27,7 @@ export const memberData = [
         imagePath: member2Pic
     },
     {
-        name: "Team Member 3",
+        name: "Brent Jackson",
         bio: "Bio Here",
         homeTown: "Hometown",
         imagePath: member3Pic
