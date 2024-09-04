@@ -30,14 +30,14 @@ export const memberData = [
     {
         name: "Brent Jackson",
         bio: "Brent is currently attending Colorado State University as a Computer Science major with hopes to work in industry as a Software Engineer. As it stands he is on track to graduate Spring 2025! Though computers take up a large part of his life, he also love the outdoors whether it is hiking, camping, or snowboarding. If he is not doing any of that, he can probably be found at home learning how to embroider.",
-        homeTown: "Hometown",
+        homeTown: "Colorado Springs, CO",
         imagePath: member3Pic
     },
     {
         name: "Ilse Amaro",
         bio: "Ilse is a student at Colorado State University majoring in computer science, with a concentration on general computer science. Ilse has a plan to graduate in Spring 2026, and find a job in either software engineering or cybersecurity. Ilse's hobbies include painting, traveling, spending time outdoors, and exploring different places.",
         homeTown: "Aurora, CO",
-        imagePath: memberPic
+        imagePath: member4Pic
     },
     {
 
