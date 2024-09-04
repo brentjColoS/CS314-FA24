@@ -13,13 +13,13 @@ export const teamData =
 export const memberData = [
     {
         name: "Tracy Thomas",
-        bio: "Bio Here",
+        bio: "Tracy is a computer science student set to graduate in Spring 2025 with a general computer science concentration. She is interested in becoming a software engineer and utilizing the skills she gained from university in personal creative pursuits. When she is not working as a Microbiology Lab Technician, she can be found exploring Colorado or hunkered inside with a good book.",
         homeTown: "Hometown",
         imagePath: memberPic
     },
     {
         name: "Paul Braford",
-        bio: "Bio Here",
+        bio: "Paul is a computer science student with a focus in AI and machine learning. He will be finishing his degree in Spring 2025 and hopes to use it to work with AI based big data analysis. Outside of programming he is an avid bird photographer, moviegoer and board gamer currently working as a bartender on the weekends.",
         homeTown: "Hometown",
         imagePath: member2Pic
     },
@@ -30,13 +30,13 @@ export const memberData = [
         imagePath: memberPic
     },
     {
-        name: "Team Member 4",
+        name: "Ilse Amaro",
         bio: "Bio Here",
         homeTown: "Hometown",
         imagePath: memberPic
     },
     {
-        name: "Team Member 5",
+        name: "Taylor Dallas",
         bio: "Bio Here",
         homeTown: "Hometown",
         imagePath: memberPic
