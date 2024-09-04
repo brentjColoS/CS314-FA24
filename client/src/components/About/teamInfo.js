@@ -29,7 +29,7 @@ export const memberData = [
     },
     {
         name: "Brent Jackson",
-        bio: "Bio Here",
+        bio: "Brent is currently attending Colorado State University as a Computer Science major with hopes to work in industry as a Software Engineer. As it stands he is on track to graduate Spring 2025! Though computers take up a large part of his life, he also love the outdoors whether it is hiking, camping, or snowboarding. If he is not doing any of that, he can probably be found at home learning how to embroider.",
         homeTown: "Hometown",
         imagePath: member3Pic
     },
