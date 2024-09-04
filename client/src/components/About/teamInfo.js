@@ -5,7 +5,7 @@ import teamPic from "@static/images/PlaceholderTeam.jpg";
 export const teamData =
     {
         teamName: "Team Name",
-        missionStatement: "Mission Statement",
+        missionStatement: "Our mission is to grow as a team, by expanding our skills to help each other and create something amazing.",
         imagePath: teamPic,
     };
 
