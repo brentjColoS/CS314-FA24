@@ -6,7 +6,7 @@ import member4Pic from "@static/images/0C8BFDB1-9E4C-4F17-A80A-DA0F04B16405 (1).
 
 export const teamData =
     {
-        teamName: "Team Name",
+        teamName: "Git This Bread",
         missionStatement: "Mission Statement",
         imagePath: teamPic,
     };
