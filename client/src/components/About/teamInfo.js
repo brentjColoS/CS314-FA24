@@ -40,10 +40,9 @@ export const memberData = [
         imagePath: member4Pic
     },
     {
-
         name: "Taylor Dallas",
         bio: "Taylor Dallas is a computer science major with a minor in zoology who is graduating at the end of the fall semester of 2024. When she graduates she would love to work somewhere where she can be a programmer. This is because she loves problem solving which is what she feels a lot of programming is. Taylor hopes to improve her programming and software engineering skills in this class this semester so she can do better in whatever job she gets.",
-        homeTown: "Hometown",
+        homeTown: "Superior, CO",
         imagePath: member5Pic
     },
 ];
