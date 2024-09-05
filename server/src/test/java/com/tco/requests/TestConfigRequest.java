@@ -34,6 +34,6 @@ public class TestConfigRequest {
     @DisplayName("base: Team name is correct")
     public void testServerName() {
         String name = conf.getServerName();
-        assertEquals("t20 Git This Bread", name);
+        assertEquals("t00 team name", name);
     }
 }
