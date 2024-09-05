@@ -15,7 +15,7 @@ public class ConfigRequest extends Request {
 
     @Override
     public void buildResponse() {
-        serverName = "T20 Git This Bread";
+        serverName = "t20 Git This Bread";
         features = new ArrayList<>();
         features.add("config");
         log.trace("buildResponse -> {}", this);
