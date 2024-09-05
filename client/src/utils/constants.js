@@ -16,7 +16,7 @@ setLogLevelIfDefault();
 
 export const LOG = ulog("App");
 
-export const CLIENT_TEAM_NAME = "T20 Git This Bread";
+export const CLIENT_TEAM_NAME = "t20 Git This Bread";
 
 export const EARTH_RADIUS_UNITS_DEFAULT = { "miles": 3959 };
 
