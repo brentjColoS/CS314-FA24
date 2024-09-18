@@ -24,7 +24,7 @@ public class DistancesRequest extends Request {
   /* The following methods exist only for testing purposes and are not used
   during normal execution, including the constructor. */
 
-    public ConfigRequest() {
+    public void ConfigRequest() {
         this.requestType = "distances";
     }
 
