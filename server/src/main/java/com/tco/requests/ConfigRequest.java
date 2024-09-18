@@ -18,7 +18,7 @@ public class ConfigRequest extends Request {
         serverName = "t20 Git This Bread";
         features = new ArrayList<>();
         features.add("config");
-        features.add("DistancesRequest");
+        features.add("distances");
         log.trace("buildResponse -> {}", this);
     }
 
