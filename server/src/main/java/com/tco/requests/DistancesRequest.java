@@ -18,7 +18,7 @@ public class DistancesRequest extends Request {
     public void buildResponse() {
         distances = new ArrayList<>();
         places = new ArrayList<>();
-        features = new ArrayList<>();
+        formulas = new ArrayList<>();
         //TODO add in formulas when they are built!
         //formulas.add("haversine");
         noPlaceChecker(places);
