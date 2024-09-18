@@ -10,54 +10,28 @@ public class DistancesRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
-    private List<Double> distances;
-    private List<String> places;
-    private List<String> formulas;
+    private final Places places;
+    private final Double earthRadius;
+    private final String formula;
+    private Distances distances;
 
     @Override
     public void buildResponse() {
-        distances = new ArrayList<>();
-        places = new ArrayList<>();
-        formulas = new ArrayList<>();
-        //TODO add in formulas when they are built!
-        //formulas.add("haversine");
-        noPlaceChecker(places);
+            distances = buildDistanceList();
+            if(places.isEmpty() || places == null){
+                //TODO the if statement needs clarification depending on object places
+                //TODO need to wait for Distances object to be built to properly implement this
+                distances = null;
+            }
+        })
         log.trace("buildResponse -> {}", this);
     }
 
   /* The following methods exist only for testing purposes and are not used
   during normal execution, including the constructor. */
 
-    public void ConfigRequest() {
-        this.requestType = "distances";
-    }
-
-    public List<Double> getDistances() {
-        return distances;
-    }
-
-    public void setDistances(List<Double> distanceList) {
-        distances = distanceList;
-    }
-
-    public List<String> getPlaces() {
-        return places;
-    }
-
-    public void setPlaces(List<String> placesList) {
-        places = placesList;
-    }
-
-    public boolean validFormula(String formula){
-        return formulas.contains(formula);
-    }
-
-    public boolean noPlaceChecker(List<String> places){
-        if(places.isEmpty() == true){
-            places.add("None found.");
-            return true;
-        } else {
-            return false;
-        }
+    private Distances buildDistanceList() {
+        Distances distances = new Distances();
+        //TODO Waiting for distances object
     }
 }
