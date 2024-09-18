@@ -10,7 +10,7 @@ public class DistancesRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
-    private List<double> distances;
+    private List<Double> distances;
     private List<String> features;
 
     @Override
@@ -28,7 +28,7 @@ public class DistancesRequest extends Request {
         this.requestType = "distances";
     }
 
-    public List<double> getDistances() {
+    public List<Double> getDistances() {
         return distances;
     }
 
