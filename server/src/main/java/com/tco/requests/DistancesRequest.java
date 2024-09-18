@@ -29,7 +29,7 @@ public class DistancesRequest extends Request {
   during normal execution, including the constructor. */
 
     public void ConfigRequest() {
-        this.requestType = "DistancesRequest";
+        this.requestType = "distances";
     }
 
     public List<Double> getDistances() {
