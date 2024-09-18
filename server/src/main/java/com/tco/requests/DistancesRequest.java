@@ -28,7 +28,7 @@ public class DistancesRequest extends Request {
         this.requestType = "distances";
     }
 
-    public String getDistances() {
+    public List<double> getDistances() {
         return distances;
     }
 
