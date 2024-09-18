@@ -1,5 +1,5 @@
 package com.tco.request;
-import java.util.ArrayLists;
+import java.util.ArrayList;
 
 public class Places {
 }
