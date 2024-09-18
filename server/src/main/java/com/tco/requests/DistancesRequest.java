@@ -17,13 +17,12 @@ public class DistancesRequest extends Request {
 
     @Override
     public void buildResponse() {
-            distances = buildDistanceList();
-            if(places.isEmpty() || places == null){
-                //TODO the if statement needs clarification depending on object places
-                //TODO need to wait for Distances object to be built to properly implement this
-                distances = null;
-            }
-        })
+        distances = buildDistanceList();
+        if(places.isEmpty() || places == null){
+        //TODO the if statement needs clarification depending on object places
+            //TODO need to wait for Distances object to be built to properly implement this
+            distances = null;
+        }
         log.trace("buildResponse -> {}", this);
     }
 
