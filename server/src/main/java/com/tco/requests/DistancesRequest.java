@@ -1,6 +1,5 @@
 package com.tco.requests;
 
-import com.tco.misc;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -11,18 +10,20 @@ public class DistancesRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
-    private final Places places;
+    //private final Places places;
+    private final List<String> places_PLACEHOLDER;
     private final Double earthRadius;
     private final String formula;
     //private Distances distances; Needs Distances implementation
+    private List<Double, Double> distances_PLACEHOLDER;
 
     @Override
     public void buildResponse() {
         //distances = buildDistanceList();
-        if(places.isEmpty() || places == null){
+        if(places_PLACEHOLDER.isEmpty() || places_PLACEHOLDER == null){
         //TODO the if statement needs clarification depending on object places
             //TODO need to wait for Distances object to be built to properly implement this
-            //distances = null;
+            distances_PLACEHOLDER = null;
         }
         log.trace("buildResponse -> {}", this);
     }
