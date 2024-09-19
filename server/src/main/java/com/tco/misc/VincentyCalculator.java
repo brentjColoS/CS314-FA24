@@ -11,14 +11,18 @@ public class VincentyCalculator implements DistanceCalculator {
     }
 
     public Double vincentyCalculator(Double lat1, Double lon1, Double lat2, Double lon2) {
+
+        Place place1 = new Place(lat1, lon1);
+        Place place2 = new Place(lat2, lat1); 
+        
         // constants 
         Double semiMajorAxisMT = 6378137; //radius at the equator
         Double semiMinorAxisMT = 6356752.314245; //radius at poles
         Double flattening = 1 / 298.257223563;
         Double errorTolerence = 1e-12;
 
-        Double U1 = Math.atan((1 - flattening) * Math.tan(lat1.latRadians()));
-        Double U2 = Math.atan((1 - flattening) * Math.tan(lat2.latRadians()));
+        Double U1 = Math.atan((1 - flattening) * Math.tan(place1.latRadians()));
+        Double U2 = Math.atan((1 - flattening) * Math.tan(place2.latRadians()));
 
         Double sinU1 = Math.sin(U1);
         Double cosU1 = Math.cos(U1);
