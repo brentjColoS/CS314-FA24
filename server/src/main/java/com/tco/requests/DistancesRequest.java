@@ -12,7 +12,7 @@ public class DistancesRequest extends Request {
 
     //private final Places places;
     private final List<String> places_PLACEHOLDER = new ArrayList<>();
-    private final Double earthRadius = 6357;
+    private final Double earthRadius = 6357.0;
     private final String formula = "Vincenty";
     //private Distances distances; Needs Distances implementation
     private List<Double> distances_PLACEHOLDER = new ArrayList<>();
