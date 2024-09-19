@@ -1,5 +1,7 @@
 package com.tco.misc; 
+import java.lang.Math;
 import com.tco.misc.DistanceCalculator;
+import com.tco.misc.Place;
 
 public class HaversineCalculator implements DistanceCalculator {
 
@@ -21,7 +23,7 @@ public class HaversineCalculator implements DistanceCalculator {
         Double lat2InRadians = place2.latRadians();
 
         Double a = Math.pow(Math.sin(diffLat / 2), 2) + Math.pow(Math.sin(diffLon / 2), 2) * Math.cos(lat1InRadians) * Math.cos(lat2InRadians);
-        Double rad = 6371;
+        Double rad = 6371.0;
         Double c = 2 * Math.asin(Math.sqrt(a));
 
         return rad * c;
