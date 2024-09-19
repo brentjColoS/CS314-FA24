@@ -1,4 +1,5 @@
 package com.tco.misc;
+import com.tco.misc.Place;
 import com.tco.misc.DistanceCalculator;
 import java.lang.Math;
 
