@@ -4,7 +4,7 @@ import com.tco.misc.DistanceCalculator;
 public class VincentyCalculator implements DistanceCalculator {
 
     //constructor
-    Public VincentyCalculator(){
+    public VincentyCalculator(){
         //build and complete
     }
 
