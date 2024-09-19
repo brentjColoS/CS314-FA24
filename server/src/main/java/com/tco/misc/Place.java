@@ -8,10 +8,14 @@ public class Place extends HashMap<String,String> implements GeographicCoordinat
   private Double lat;
   private Double lon;
 
+  Place (String lat, String lon) {
+    this(Double.parseDouble(lat), Double.parseDouble(lon));
+  }
+
   Place (double lat, double lon) {
-        this.lat = lat;
-        this.lon = lon;
-    }
+    this.lat = lat;
+    this.lon = lon;
+  }
 
   public Double latRadians() {
     Double latInRadians = this.lat * Math.PI / 180;
