@@ -9,7 +9,7 @@ public class Place extends HashMap<String,String> implements GeographicCoordinat
   private Double lon;
 
   Place (String lat, String lon) {
-    Place(Double.parseDouble(lat), Double.parseDouble(lon));
+    this(Double.parseDouble(lat), Double.parseDouble(lon));
   }
 
   Place (double lat, double lon) {
