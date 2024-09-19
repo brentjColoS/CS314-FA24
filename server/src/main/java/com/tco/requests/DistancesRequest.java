@@ -15,7 +15,7 @@ public class DistancesRequest extends Request {
     private final Double earthRadius;
     private final String formula;
     //private Distances distances; Needs Distances implementation
-    private List<Double, Double> distances_PLACEHOLDER;
+    private List<Double> distances_PLACEHOLDER;
 
     @Override
     public void buildResponse() {
