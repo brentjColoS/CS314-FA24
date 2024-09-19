@@ -19,10 +19,10 @@ public class DistancesRequest extends Request {
 
     @Override
     public void buildResponse() {
-        places_PLACEHOLDER = new ArrayList<>;
+        places_PLACEHOLDER = new ArrayList<>();
         earthRadius = 6357;
         formula = "Vincenty";
-        distances_PLACEHOLDER = new ArrayList<>;
+        distances_PLACEHOLDER = new ArrayList<>();
         
         //distances = buildDistanceList();
         if(places_PLACEHOLDER.isEmpty() || places_PLACEHOLDER == null){
