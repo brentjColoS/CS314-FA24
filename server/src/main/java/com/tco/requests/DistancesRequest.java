@@ -13,15 +13,15 @@ public class DistancesRequest extends Request {
     private final Places places;
     private final Double earthRadius;
     private final String formula;
-    private Distances distances;
+    //private Distances distances; Needs Distances implementation
 
     @Override
     public void buildResponse() {
-        distances = buildDistanceList();
+        //distances = buildDistanceList();
         if(places.isEmpty() || places == null){
         //TODO the if statement needs clarification depending on object places
             //TODO need to wait for Distances object to be built to properly implement this
-            distances = null;
+            //distances = null;
         }
         log.trace("buildResponse -> {}", this);
     }
@@ -29,8 +29,8 @@ public class DistancesRequest extends Request {
   /* The following methods exist only for testing purposes and are not used
   during normal execution, including the constructor. */
 
-    private Distances buildDistanceList() {
-        Distances distances = new Distances();
-        //TODO Waiting for distances object
-    }
+    // private Distances buildDistanceList() {
+    //     Distances distances = new Distances();
+    //     //TODO Waiting for distances object
+    // }
 }
