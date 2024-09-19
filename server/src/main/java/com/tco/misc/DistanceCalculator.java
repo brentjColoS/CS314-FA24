@@ -7,4 +7,6 @@ public interface DistanceCalculator {
         double earthRadius){
         return 0L;
     }
+
 }
+
