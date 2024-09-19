@@ -1,5 +1,10 @@
 package com.tco.misc; 
 
 public interface DistanceCalculator {
-    public void between(GeographicCoordinate placeOne, GeographicCoordinate placeTwo, float earthRadius); 
+    public static Long between(
+        GeographicCoordinate from,
+        GeographicCoordinate to,
+        double earthRadius){
+        return 0L;
+    }
 }
