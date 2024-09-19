@@ -16,7 +16,7 @@ public class VincentyCalculator implements DistanceCalculator {
         Place place2 = new Place(lat2, lat1); 
         
         // constants 
-        Double semiMajorAxisMT = 6378137; //radius at the equator
+        Double semiMajorAxisMT = 6378137.0; //radius at the equator
         Double semiMinorAxisMT = 6356752.314245; //radius at poles
         Double flattening = 1 / 298.257223563;
         Double errorTolerence = 1e-12;
@@ -43,7 +43,7 @@ public class VincentyCalculator implements DistanceCalculator {
           cosSqAlpha = 1 - Math.pow(sinAlpha, 2);
           cos2SigmaM = cosSigma - 2 * sinU1 * sinU2 / cosSqAlpha;
           if (Double.isNaN(cos2SigmaM)) {
-            cos2SigmaM = 0;
+            cos2SigmaM = 0.0;
           }
           previousLonDifference = lonDifference;
           Double C = flattening / 16 * cosSqAlpha * (4 + flattening * (4 - 3 * cosSqAlpha));
