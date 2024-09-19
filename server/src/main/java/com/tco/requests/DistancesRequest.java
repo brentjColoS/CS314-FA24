@@ -10,29 +10,29 @@ public class DistancesRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
-    private List<Double> distances;
-    private List<String> features;
+    //private final Places places;
+    private final List<String> places_PLACEHOLDER = new ArrayList<>();
+    private final Double earthRadius = 6357.0;
+    private final String formula = "Vincenty";
+    //private Distances distances; Needs Distances implementation
+    private List<Double> distances_PLACEHOLDER = new ArrayList<>();
 
     @Override
-    public void buildResponse() {
-        distances = new ArrayList<>();
-        features = new ArrayList<>();
-        features.add("haversine");
+    public void buildResponse() {        
+        //distances = buildDistanceList();
+        if(places_PLACEHOLDER.isEmpty() || places_PLACEHOLDER == null){
+        //TODO the if statement needs clarification depending on object places
+            //TODO need to wait for Distances object to be built to properly implement this
+            distances_PLACEHOLDER = null;
+        }
         log.trace("buildResponse -> {}", this);
     }
 
   /* The following methods exist only for testing purposes and are not used
   during normal execution, including the constructor. */
 
-    public void ConfigRequest() {
-        this.requestType = "distances";
-    }
-
-    public List<Double> getDistances() {
-        return distances;
-    }
-
-    public boolean validFeature(String feature){
-        return features.contains(feature);
-    }
+    // private Distances buildDistanceList() {
+    //     Distances distances = new Distances();
+    //     //TODO Waiting for distances object
+    // }
 }
