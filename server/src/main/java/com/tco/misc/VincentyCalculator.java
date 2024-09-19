@@ -30,7 +30,7 @@ public class VincentyCalculator implements DistanceCalculator {
         Double cosU2 = Math.cos(U2);
 
         Double diff = (lon2 - lon1);
-        Double lonDifference = diff.lonRadians();
+        Double lonDifference = diff * Math.PI / 180;
         Double previousLonDifference;
 
         Double sinSigma, cosSigma, sigma, sinAlpha, cosSqAlpha, cos2SigmaM;
