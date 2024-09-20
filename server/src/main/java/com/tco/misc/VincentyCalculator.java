@@ -57,7 +57,7 @@ public class VincentyCalculator implements DistanceCalculator {
   
         double result =  distanceMT / 1000;
 
-      return Double.longValue(result); 
+        return Math.round(result);
       
     }
 
