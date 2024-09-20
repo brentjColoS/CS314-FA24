@@ -1,6 +1,6 @@
 package com.tco.request;
 import java.util.HashMap;
-import java.lang.Math.toRadians;
+import static java.lang.Math.toRadians;
 import com.tco.misc.GeographicCoordinate;
 
 public class Place extends HashMap<String,String> implements GeographicCoordinate {
