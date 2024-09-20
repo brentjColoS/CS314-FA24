@@ -55,7 +55,7 @@ public class VincentyCalculator implements DistanceCalculator {
   
         Double distanceMT = semiMinorAxisMT * a * (sigma - deltaSigma);
   
-        double result =  distanceMT / 1000;
+        double result =  distanceMT;
 
         return Math.round(result);
       
