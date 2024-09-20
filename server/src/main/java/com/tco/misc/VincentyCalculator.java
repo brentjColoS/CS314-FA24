@@ -18,8 +18,8 @@ public class VincentyCalculator implements DistanceCalculator {
         Double flattening = 1 / 298.257223563;
         Double errorTolerence = 1e-12;
   
-        Double U1 = Math.atan((1 - flattening) * Math.tan(place1.latRadians()));
-        Double U2 = Math.atan((1 - flattening) * Math.tan(place2.latRadians()));
+        Double U1 = Math.atan((1 - flattening) * Math.tan(lat1));
+        Double U2 = Math.atan((1 - flattening) * Math.tan(lat2));
   
         Double sinU1 = Math.sin(U1);
         Double cosU1 = Math.cos(U1);
