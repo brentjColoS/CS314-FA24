@@ -38,7 +38,7 @@ public class VincentyCalculator implements DistanceCalculator {
           cosSqAlpha = 1 - Math.pow(sinAlpha, 2);
           cos2SigmaM = cosSigma - 2 * sinU1 * sinU2 / cosSqAlpha;
           if (Double.isNaN(cos2SigmaM)) {
-            cos2SigmaM = 0;
+            cos2SigmaM = 0.0;
           }
           previousLonDifference = lonDifference;
           Double C = flattening / 16 * cosSqAlpha * (4 + flattening * (4 - 3 * cosSqAlpha));
