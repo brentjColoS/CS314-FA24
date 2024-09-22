@@ -48,7 +48,7 @@ public class VincentyCalculator implements DistanceCalculator {
         Double cosLatOne = Math.cos(lat1);
         Double cosLatTwo = Math.cos(lat2);
         Double cosDeltaLon = Math.cos((lon2 -lon1));
-        Double allTogether = sinLatOne * sinLatTwo + cosLatOne * cosLatTwo + cosDeltaLon;
+        Double allTogether = sinLatOne * sinLatTwo + cosLatOne * cosLatTwo * cosDeltaLon;
         return allTogether;
     }
 
@@ -71,7 +71,9 @@ public class VincentyCalculator implements DistanceCalculator {
         Double sqrtPartOnePlusPartTwo = sqrtPartOnePlusPartTwo(cosLatTwoTimeSinDeltaLonSquared, cosTimesSinMinSinTimesCosTimesCosSquared);
         Double atan2 = Math.atan2(sqrtPartOnePlusPartTwo, sinTimesSinPlusCosTimesCosTimesCos);
 
-        return Math.round(atan2);
+        Double dist = atan2 * earthRadius; 
+
+        return Math.round(dist);
     }
 
 }
