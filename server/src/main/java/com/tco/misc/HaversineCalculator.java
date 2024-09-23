@@ -39,7 +39,7 @@ public class HaversineCalculator implements DistanceCalculator {
 
     static public Double sinSqrdDeltaLonsDivTwo(Double lon1, Double lon2) {
       Double deltaLons = lon2 - lon1;
-      Double sinSqrdDelta = Math.sin(deltalons/2) * Math.sin(deltaLons/2);
+      Double sinSqrdDelta = Math.sin(deltaLons/2) * Math.sin(deltaLons/2);
       return sinSqrdDelta;
     }
 
