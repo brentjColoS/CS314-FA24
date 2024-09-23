@@ -1,4 +1,4 @@
-package com.tco.request;
+package com.tco.misc;
 import java.util.HashMap;
 import static java.lang.Math.toRadians;
 import com.tco.misc.GeographicCoordinate;
