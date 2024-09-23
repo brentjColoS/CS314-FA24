@@ -4,7 +4,7 @@ import com.tco.misc.DistanceCalculator;
 
 public class HaversineCalculator implements DistanceCalculator {
 
-    tatic public Double getLatOneInRadians(GeographicCoordinate from) {
+    static public Double getLatOneInRadians(GeographicCoordinate from) {
         Double lat = from.latRadians();
         return lat;
     }
