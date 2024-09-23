@@ -14,12 +14,12 @@ public class HaversineCalculator implements DistanceCalculator {
         return lat;
     }
     static public Double getLonOneInRadians(GeographicCoordinate from) {
-        Double lon = to.lonRadians();
+        Double lon = from.lonRadians();
         return lon;
     }
 
     static public Double getLonTwoInRadians(GeographicCoordinate to) {
-        Double lon = from.lonRadians();
+        Double lon = to.lonRadians();
         return lon;
     }
     
