@@ -64,7 +64,7 @@ public class HaversineCalculator implements DistanceCalculator {
 
         Double twoTimesArcsinSqrt = 2 * arcsinSqrt;
 
-        return Math.round(twoTimesArcsinSqrt);
+        return earthRadius * Math.round(twoTimesArcsinSqrt);
     }
 
 }
