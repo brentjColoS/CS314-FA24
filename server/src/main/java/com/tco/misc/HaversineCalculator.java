@@ -1,36 +1,70 @@
 package com.tco.misc; 
 import java.lang.Math;
 import com.tco.misc.DistanceCalculator;
-import com.tco.misc.Place;
 
 public class HaversineCalculator implements DistanceCalculator {
 
-    //constructor
-    public HaversineCalculator(){
-        //Build
+    tatic public Double getLatOneInRadians(GeographicCoordinate from) {
+        Double lat = from.latRadians();
+        return lat;
     }
 
-    public Double haversineCalculator(Double lat1, Double lon1, Double lat2, Double lon2){
-        //Build
+    static public Double getLatTwoInRadians(GeographicCoordinate to) {
+        Double lat = to.latRadians();
+        return lat;
+    }
+    static public Double getLonOneInRadians(GeographicCoordinate from) {
+        Double lon = to.lonRadians();
+        return lon;
+    }
 
-        Place place1 = new Place(lat1, lon1);
-        Place place2 = new Place(lat2, lat1); 
-
-        Double diffLat = place2.latRadians() - place1.latRadians();
-        Double diffLon = place2.lonRadians() - place1.lonRadians();
-
-        Double lat1InRadians = place1.latRadians();
-        Double lat2InRadians = place2.latRadians();
-
-        Double a = Math.pow(Math.sin(diffLat / 2), 2) + Math.pow(Math.sin(diffLon / 2), 2) * Math.cos(lat1InRadians) * Math.cos(lat2InRadians);
-        Double rad = 6371.0;
-        Double c = 2 * Math.asin(Math.sqrt(a));
-
-        return rad * c;
+    static public Double getLonTwoInRadians(GeographicCoordinate to) {
+        Double lon = from.lonRadians();
+        return lon;
     }
     
-    public static Long between (GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
-        return 0L;
+    static public Double sinSqrdDeltaLatDivTwo(Double lat1, Double lat2) {
+        Double deltaLats = lat2 - lat1;
+        Double sinSqrdDelta = Math.sin(deltaLats/2) * Math.sin(deltaLats/2);
+        return sinSqrdDelta;
+    }
+
+    static public Double cosSqrdMinusSinSqrd(Double lat1, Double lat2) {
+        Double deltaLats = lat2 - lat1;
+        Double cosSqrdLatsDivTwo = Math.cos((lat1 + lat2)/2) * Math.cos((lat1 + lat2)/2);
+        Double sinSqrdDelta = Math.sin(deltaLats/2) * Math.sin(deltaLats/2);
+        Double cosSqrdMinusSinSqrd = cosSqrdLatsDivTwo - sinSqrdDelta;
+        return cosSqrdMinusSinSqrd;
+    }
+
+    static public Double sinSqrdDeltaLonsDivTwo(Double lon1, Double lon2) {
+      Double deltaLons = lon2 - lon1;
+      Double sinSqrdDelta = Math.sin(deltalons/2) * Math.sin(deltaLons/2);
+      return sinSqrdDelta;
+    }
+
+    static public Double arcsinSqrt(Double sinSqrdDeltaLatDivTwo, Double cosSqrdMinusSinSqrd, Double sinSqrdDeltaLonsDivTwo) {
+      Double underSqrt = sinSqrdDeltaLatDivTwo + cosSqrdMinusSinSqrd * sinSqrdDeltaLonsDivTwo;
+      Double sqrt = Math.sqrt(underSqrt);
+      Double acrsin = Math.asin(sqrt);
+      return acrsin;
+    }
+    
+    public static Long between(GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
+        Double lat1, lon1, lat2, lon2;
+        lat1 = getLatOneInRadians(from);
+        lon1 = getLonOneInRadians(from);
+        lat2 = getLatTwoInRadians(to);
+        lon2 = getLonTwoInRadians(to);
+        
+        Double sinSqrdDeltaLatDivTwo = sinSqrdDeltaLatDivTwo(lat1, lat2);
+        Double cosSqrdMinusSinSqrd = cosSqrdMinusSinSqrd(lat1, lat2);
+        Double sinSqrdDeltaLonsDivTwo = sinSqrdDeltaLonsDivTwo(lon1, lon2);
+        Double arcsinSqrt = arcsinSqrt(sinSqrdDeltaLatDivTwo, cosSqrdMinusSinSqrd, sinSqrdDeltaLonsDivTwo);
+
+        Double twoTimesArcsinSqrt = 2 * arcsinSqrt;
+
+        return Math.round(twoTimesArcsinSqrt);
     }
 
 }
