@@ -1,5 +1,9 @@
 package com.tco.misc;
 import java.util.ArrayList;
 
-public class Distances {
+public class Distances extends ArrayList<Long> {
+
+    public Distances() {
+        super();
+    }
 }
