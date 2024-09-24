@@ -32,86 +32,88 @@ public class TestVincentyCalculator {
 
     // Geo points for testing
     final Geo origin = new Geo(0., 0.); 
+    final Geo originAnti = new Geo(0., 180); 
     final Geo northPole = new Geo(90., 0.);
     final Geo southPole = new Geo(-90., 0);  
     final Geo equator = new Geo(0., 90); 
-    final Geo antipodeNZ = new Geo(-40.6333, 175.2667);
-    final Geo antipodeSpain = new Geo(40.65688, -4.68185); 
+    final Geo northEast = new Geo(45, 90);
+    final Geo northWest = new Geo(45, -90);
+    final Geo southEast = new Geo(-45, 90);
+    final Geo southWest = new Geo(-45, -90);
+
     final Geo foCo = new Geo(40.58679, -105.08071); 
     final Geo boCo = new Geo(40.01429, -105.27328); 
     final Geo evergreenOne = new Geo(39.63328, -105.32023);
     final Geo evergreenTwo = new Geo(39.63201, -105.33124); 
-//small lon/lat values
     final Geo libGabon = new Geo(0.39000, 9.45420);
     final Geo AccGhana = new Geo(5.55602, -0.19690);
-    //large lon/lat values
     final Geo lilDiomede = new Geo(65.75806, -168.95336);
     final Geo BigDiomede = new Geo(65.76666, 169.03229);
 
     // Different radii for testing
-    final static double zeroRadius = 0; 
+    final static double zeroRadius = 0.; 
     final static double earthRadiusMi = 3958.8; 
     final static double randomRadius = 123456.7898765; 
+    final static double smallRad = 1.; 
+    final static double largeRad = 1000000000000000000000.; 
 
-    // TODO - Add more tests with very small and very large radii and lat/lon values.
-    // TODO - Add tests from class distances tests assignment
-
-    // Testing 
     @Test
     @DisplayName("tlthomas: Distance from same place should be 0")
     public void testSamePlaceDistance() {
         assertEquals(0, between(origin, origin, earthRadiusMi)); 
+        assertEquals(0, between(origin, origin, smallRad));
+        assertEquals(0, between(origin, origin, largeRad)); 
+        assertEquals(0, between(origin, origin, zeroRadius));
+        assertEquals(0, between(origin, origin, randomRadius));
     } 
 
-    // Test with large and small radii
     @Test
-    @DisplayName("tlthomas: Distance from poles should be 12437")
-    public void testPoles() {
-        assertEquals(12437, between(northPole, southPole, earthRadiusMi)); 
+    @DisplayName("tlthomas: Distance from antipodes should be 12437")
+    public void testAntipodes() {
+        assertEquals(12437, between(northPole, southPole, earthRadiusMi));
+        assertEquals(12437, between(northEast, southWest, earthRadiusMi)); 
+        assertEquals(12437, between(northWest, southEast, earthRadiusMi)); 
     }
 
-    // Test with large and small radii
+    @Test
+    @DisplayName("tlthomas: Distance from antipodes with small radius should be 3")
+    public void testAntipodesSmallRad() {
+        assertEquals(3, between(northPole, southPole, smallRad));
+        assertEquals(3, between(northEast, southWest, smallRad)); 
+        assertEquals(3, between(northWest, southEast, smallRad)); 
+    }
+
     @Test
     @DisplayName("tlthomas: Distance from equatorial points should be 193925")
     public void testEquatorPoints() {
         assertEquals(193925, between(origin, equator, randomRadius)); 
     }
 
-    // Test with large and small radii
-    @Test
-    @DisplayName("tlthomas: Distance from antipodal points should be 387753")
-    public void testAntipodalPoints() {
-        assertEquals(387753, between(antipodeNZ, antipodeSpain, randomRadius)); 
-    }
-
-    @Test
-    @DisplayName("tlthomas: Distance from antipodal points with radius zero should be zero")
-    public void testAntipodalPointsZeroRadius() {
-        assertEquals(0, between(antipodeNZ, antipodeSpain, zeroRadius)); 
-    }
-
+    // Same state
     @Test
     @DisplayName("tlthomas: Distance from Fort Collins to Boulder should be 41")
     public void testSameState() {
         assertEquals(41, between(foCo, boCo, earthRadiusMi)); 
     }
 
+    // Same city 
     @Test
     @DisplayName("tlthomas: Distance from two points in same town should be 18")
     public void testSameTown() {
         assertEquals(18, between(evergreenOne, evergreenTwo, randomRadius)); 
     }
 
-    //test with small lon/lat values
     @Test
     @DisplayName("ilse2004: Distance from Libreville, Gabon to Accra, Ghana should be 755")
     public void testSmallValues(){
         assertEquals(755 ,between(libGabon, AccGhana, earthRadiusMi));
     }
-    //test with larger lon/lat values
+
     @Test
     @DisplayName("ilse2004: Distance from Little Diomede to Big Diomede should be 621")
     public void testLargeValues(){
         assertEquals(621 ,between(lilDiomede, BigDiomede, earthRadiusMi));
     }
+
+    //TODO - add distances tests from classmates we chose
 }
