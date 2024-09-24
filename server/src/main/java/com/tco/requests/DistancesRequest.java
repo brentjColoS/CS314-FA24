@@ -26,7 +26,7 @@ public class DistancesRequest extends Request {
         
         // Test if Places is empty, if so return distance 0
         if(places == null || places.isEmpty()){
-            distances.add(0);
+            distances.add(0L);
         }
 
         log.trace("buildResponse -> {}", this);
