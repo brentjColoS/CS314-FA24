@@ -1,12 +1,10 @@
 package com.tco.requests;
 
-import java.util.List;
-import java.util.ArrayList;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.tco.misc.*;
+import com.tco.misc.Distances;
+import com.tco.misc.Places;
 
 public class DistancesRequest extends Request {
 
@@ -23,10 +21,27 @@ public class DistancesRequest extends Request {
     public void buildResponse() {        
         distances = new Distances();
         // Need to implement filling distances for places
-        
+
         // Test if Places is empty, if so return distance 0
-        if(places == null || places.isEmpty()){
+        if (places == null || places.isEmpty()) {
             distances.add(0L);
+        }
+
+        // Formula switch case
+        String formattedFormula = formula.toLowerCase();
+        //TODO Implement calculator calls for each formula
+        if (formattedFormula.contains("vincenty")) {
+            log.info("Using Vincenty for distance calculations.");
+
+        } else if (formattedFormula.contains("haversine")) {
+            log.info("Using Haversine for distance calculations.");
+
+        } else if (formattedFormula.contains("cosine")) {
+            log.info("Using Cosine for distance calculations.");
+
+        } else {
+            log.warn("Unknown formula input '{}', defaulting to Vincenty.", formula);
+
         }
 
         log.trace("buildResponse -> {}", this);
