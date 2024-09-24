@@ -32,4 +32,14 @@ public class TestCosinesCalculator {
         }
     }
 
+    // Basic geo points for testing
+    final Geo origin = new Geo(0, 0);
+    final Geo originAnti = new Geo(0, 180); 
+    final Geo northPole = new Geo(90, 0);
+    final Geo southPole = new Geo(-90, 0);
+    final Geo northEast = new Geo(45, 90);
+    final Geo northWest = new Geo(45, -90);
+    final Geo southEast = new Geo(-45, 90);
+    final Geo southWest = new Geo(-45, -90);
+
 }
