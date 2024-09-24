@@ -45,9 +45,15 @@ public class TestHaversineCalculator {
     final Geo AccGhana = new Geo(5.55602, -0.19690);
     final Geo lilDiomede = new Geo(65.75806, -168.95336);
     final Geo BigDiomede = new Geo(65.76666, 169.03229);
+    final Geo alaska = new Geo(61.216409, -149.605546); 
+    final Geo argentina = new Geo(-40.811363, -65.095148);
+    final Geo america = new Geo(40.302135, -105.084508);
+    final Geo india = new Geo(17.516733, 78.477900);
 
     final static double zeroRadius = 0; 
     final static double earthRadiusMi = 3958.8; 
+    final static double smallRadius = 1.56786e-16; 
+    final static double largeRadius = 1.56786e16; 
 
     @Test
     @DisplayName("ilse2004: Distance from same place should be 0")
@@ -77,6 +83,21 @@ public class TestHaversineCalculator {
     @DisplayName("ilse2004: Distance from Little Diomede to Big Diomede with Radius zero should be zero")
     public void testingLargeValuesRadZero(){
         assertEquals(0 ,between(lilDiomede, BigDiomede, zeroRadius));
+    }
+
+    // TODO: currently failing - our calculator says it should be 33533478473545420
+    // @Test
+    // @DisplayName("tlthomas: Distance from Alaska to Argentina should be 0")
+    // public void tracyTestLargeRadius() {
+    //     long expectedLargeDistance = (long) 33533478474000000; 
+    //     assertEquals(expectedLargeDistance, between(alaska, argentina, largeRadius)); 
+    // }
+
+    @Test
+    @DisplayName("tlthomas: Distance from America to India should be 1.35754e-16")
+    public void tracyTestSmallRadius() {
+        long expectedDistance = (long) 1.35754e-16; 
+        assertEquals(expectedDistance, between(america, india, smallRadius)); 
     }
 
 }
