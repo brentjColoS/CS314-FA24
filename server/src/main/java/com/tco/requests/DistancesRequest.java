@@ -21,7 +21,7 @@ public class DistancesRequest extends Request {
         distances = new Distances();
 
         // If places is not empty, build distances list
-        if (!places.isEmpty()) {
+        if (places.size() > 1) {
             buildDistances();
         }
 
