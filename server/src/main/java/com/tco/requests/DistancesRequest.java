@@ -6,33 +6,40 @@ import java.util.ArrayList;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.tco.misc.*;
+
 public class DistancesRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
     //private final Places places;
-    private final List<String> places_PLACEHOLDER = new ArrayList<>();
-    private final Double earthRadius = 6357.0;
-    private final String formula = "Vincenty";
+    private String formula;
+    private Places places;
+    private Double earthRadius;
     //private Distances distances; Needs Distances implementation
-    private List<Double> distances_PLACEHOLDER = new ArrayList<>();
+    private Distances distances;
 
     @Override
     public void buildResponse() {        
-        //distances = buildDistanceList();
-        if(places_PLACEHOLDER.isEmpty() || places_PLACEHOLDER == null){
-        //TODO the if statement needs clarification depending on object places
-            //TODO need to wait for Distances object to be built to properly implement this
-            distances_PLACEHOLDER = null;
-        }
+        distances = new Distances();
+        // Need to implement filling distances for places
         log.trace("buildResponse -> {}", this);
     }
 
   /* The following methods exist only for testing purposes and are not used
   during normal execution, including the constructor. */
 
-    // private Distances buildDistanceList() {
-    //     Distances distances = new Distances();
-    //     //TODO Waiting for distances object
-    // }
+    public DistancesRequest() {
+        this.formula = "vincenty";
+        this.places = new Places();
+        this.earthRadius = 3958.8;
+        this.distances = new Distances();
+    }
+    public DistancesRequest(String formula, Places places, Double earthRadius, Distances distances) {
+        this.formula = formula;
+        this.places = places;
+        this.earthRadius = earthRadius;
+        this.distances = distances;
+    }
+    
 }
