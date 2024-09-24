@@ -3,7 +3,7 @@ package com.tco.misc;
 // importing junit testing things
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 // importing the method to be tested
 import static com.tco.misc.CosinesCalculator.between;
@@ -41,5 +41,19 @@ public class TestCosinesCalculator {
     final Geo northWest = new Geo(45, -90);
     final Geo southEast = new Geo(-45, 90);
     final Geo southWest = new Geo(-45, -90);
+
+    // Different radii for testing
+    final static double zeroRadius = 0; 
+    final static double earthRadiusMi = 3958.8; 
+    // TODO Small radius
+    // TODO Large radius
+
+
+    // Same distance test
+    @Test
+    @DisplayName("tlthomas: Distance from same place should be 0")
+    public void testSamePlaceDistanceCosines() {
+        assertEquals(0, between(origin, origin, earthRadiusMi)); 
+    } 
 
 }
