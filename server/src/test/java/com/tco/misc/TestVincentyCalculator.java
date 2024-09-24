@@ -41,6 +41,12 @@ public class TestVincentyCalculator {
     final Geo boCo = new Geo(40.01429, -105.27328); 
     final Geo evergreenOne = new Geo(39.63328, -105.32023);
     final Geo evergreenTwo = new Geo(39.63201, -105.33124); 
+//small lon/lat values
+    final Geo libGabon = new Geo(0.39000, 9.45420);
+    final Geo AccGhana = new Geo(5.55602, -0.19690);
+    //large lon/lat values
+    final Geo lilDiomede = new Geo(65.75806, -168.95336);
+    final Geo BigDiomede = new Geo(65.76666, 169.03229);
 
     // Different radii for testing
     final static double zeroRadius = 0; 
@@ -96,4 +102,16 @@ public class TestVincentyCalculator {
         assertEquals(18, between(evergreenOne, evergreenTwo, randomRadius)); 
     }
 
+    //test with small lon/lat values
+    @Test
+    @DisplayName("ilse2004: Distance from Libreville, Gabon to Accra, Ghana should be 755")
+    public void testSmallValues(){
+        assertEquals(755 ,between(libGabon, AccGhana, earthRadiusMi));
+    }
+    //test with larger lon/lat values
+    @Test
+    @DisplayName("ilse2004: Distance from Little Diomede to Big Diomede should be 621")
+    public void testLargeValues(){
+        assertEquals(621 ,between(lilDiomede, BigDiomede, earthRadiusMi));
+    }
 }
