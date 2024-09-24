@@ -3,8 +3,7 @@ package com.tco.requests;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.tco.misc.Distances;
-import com.tco.misc.Places;
+import com.tco.misc.*;
 
 public class DistancesRequest extends Request {
 
@@ -20,31 +19,41 @@ public class DistancesRequest extends Request {
     @Override
     public void buildResponse() {        
         distances = new Distances();
-        // Need to implement filling distances for places
 
-        // Test if Places is empty, if so return distance 0
-        if (places == null || places.isEmpty()) {
-            distances.add(0L);
-        }
-
-        // Formula switch case
-        String formattedFormula = formula.toLowerCase();
-        //TODO Implement calculator calls for each formula
-        if (formattedFormula.contains("vincenty")) {
-            log.info("Using Vincenty for distance calculations.");
-
-        } else if (formattedFormula.contains("haversine")) {
-            log.info("Using Haversine for distance calculations.");
-
-        } else if (formattedFormula.contains("cosine")) {
-            log.info("Using Cosine for distance calculations.");
-
-        } else {
-            log.warn("Unknown formula input '{}', defaulting to Vincenty.", formula);
-
+        // If places is not empty, build distances list
+        if (!places.isEmpty()) {
+            buildDistances();
         }
 
         log.trace("buildResponse -> {}", this);
+    }
+
+    public void buildDistances() {
+        // Find which calculator to use
+        DistanceCalculator calculator = buildCalculator();
+
+        // TODO loop through places, call calculator
+        // on each pair of places and add dist to list
+    }
+
+    public DistanceCalculator buildCalculator() {
+        DistanceCalculator calculator;
+        // Formula switch case
+        String formattedFormula = this.formula.toLowerCase();
+        if (formattedFormula.contains("vincenty")) {
+            log.info("Using Vincenty for distance calculations.");
+            calculator = new VincentyCalculator();
+        } else if (formattedFormula.contains("haversine")) {
+            log.info("Using Haversine for distance calculations.");
+            calculator = new HaversineCalculator();
+        } else if (formattedFormula.contains("cosine")) {
+            log.info("Using Cosines for distance calculations.");
+            calculator = new CosinesCalculator();
+        } else {
+            log.warn("Unknown formula input '{}', defaulting to Vincenty.", formula);
+            calculator = new VincentyCalculator();
+        }
+        return calculator;
     }
 
   /* The following methods exist only for testing purposes and are not used
