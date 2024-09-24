@@ -23,6 +23,12 @@ public class DistancesRequest extends Request {
     public void buildResponse() {        
         distances = new Distances();
         // Need to implement filling distances for places
+        
+        // Test if Places is empty, if so return distance 0
+        if(places == null || places.isEmpty()){
+            distances.add(0L);
+        }
+
         log.trace("buildResponse -> {}", this);
     }
 
