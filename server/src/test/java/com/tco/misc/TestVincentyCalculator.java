@@ -5,8 +5,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-// importing the method to be tested
-import static com.tco.misc.VincentyCalculator.between;
+// importing the calculator to be tested
+import com.tco.misc.VincentyCalculator;
 import static java.lang.Math.toRadians;
 
 public class TestVincentyCalculator {
@@ -57,62 +57,65 @@ public class TestVincentyCalculator {
     final static double smallRad = 1.; 
     final static double largeRad = 1000000000000000000000.; 
 
+    // declare calculator object to call between method from
+    private VincentyCalculator calculator = new VincentyCalculator();
+
     @Test
     @DisplayName("tlthomas: Distance from same place should be 0")
     public void testSamePlaceDistance() {
-        assertEquals(0, between(origin, origin, earthRadiusMi)); 
-        assertEquals(0, between(origin, origin, smallRad));
-        assertEquals(0, between(origin, origin, largeRad)); 
-        assertEquals(0, between(origin, origin, zeroRadius));
-        assertEquals(0, between(origin, origin, randomRadius));
+        assertEquals(0, calculator.between(origin, origin, earthRadiusMi)); 
+        assertEquals(0, calculator.between(origin, origin, smallRad));
+        assertEquals(0, calculator.between(origin, origin, largeRad)); 
+        assertEquals(0, calculator.between(origin, origin, zeroRadius));
+        assertEquals(0, calculator.between(origin, origin, randomRadius));
     } 
 
     @Test
     @DisplayName("tlthomas: Distance from antipodes should be 12437")
     public void testAntipodes() {
-        assertEquals(12437, between(northPole, southPole, earthRadiusMi));
-        assertEquals(12437, between(northEast, southWest, earthRadiusMi)); 
-        assertEquals(12437, between(northWest, southEast, earthRadiusMi)); 
+        assertEquals(12437, calculator.between(northPole, southPole, earthRadiusMi));
+        assertEquals(12437, calculator.between(northEast, southWest, earthRadiusMi)); 
+        assertEquals(12437, calculator.between(northWest, southEast, earthRadiusMi)); 
     }
 
     @Test
     @DisplayName("tlthomas: Distance from antipodes with small radius should be 3")
     public void testAntipodesSmallRad() {
-        assertEquals(3, between(northPole, southPole, smallRad));
-        assertEquals(3, between(northEast, southWest, smallRad)); 
-        assertEquals(3, between(northWest, southEast, smallRad)); 
+        assertEquals(3, calculator.between(northPole, southPole, smallRad));
+        assertEquals(3, calculator.between(northEast, southWest, smallRad)); 
+        assertEquals(3, calculator.between(northWest, southEast, smallRad)); 
     }
 
     @Test
     @DisplayName("tlthomas: Distance from equatorial points should be 193925")
     public void testEquatorPoints() {
-        assertEquals(193925, between(origin, equator, randomRadius)); 
+        assertEquals(193925, calculator.between(origin, equator, randomRadius)); 
     }
 
     // Same state
     @Test
     @DisplayName("tlthomas: Distance from Fort Collins to Boulder should be 41")
     public void testSameState() {
-        assertEquals(41, between(foCo, boCo, earthRadiusMi)); 
+        assertEquals(41, calculator.between(foCo, boCo, earthRadiusMi)); 
     }
 
     // Same city 
     @Test
     @DisplayName("tlthomas: Distance from two points in same town should be 18")
     public void testSameTown() {
-        assertEquals(18, between(evergreenOne, evergreenTwo, randomRadius)); 
+        assertEquals(18, calculator.between(evergreenOne, evergreenTwo, randomRadius)); 
     }
 
     @Test
     @DisplayName("ilse2004: Distance from Libreville, Gabon to Accra, Ghana should be 755")
     public void testSmallValues(){
-        assertEquals(755 ,between(libGabon, AccGhana, earthRadiusMi));
+        assertEquals(755, calculator.between(libGabon, AccGhana, earthRadiusMi));
     }
 
     @Test
     @DisplayName("ilse2004: Distance from Little Diomede to Big Diomede should be 621")
     public void testLargeValues(){
-        assertEquals(621 ,between(lilDiomede, BigDiomede, earthRadiusMi));
+        assertEquals(621, calculator.between(lilDiomede, BigDiomede, earthRadiusMi));
     }
 
     //TODO - add distances tests from classmates we chose

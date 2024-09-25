@@ -9,11 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestDistancesRequest {
 
-    private DistancesRequest dist;
 
-    @BeforeEach
-    public void createDistancesForTestCases() {
-        dist = new DistancesRequest();
-        dist.buildResponse();
-    }
+    
 }
