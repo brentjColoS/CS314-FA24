@@ -27,9 +27,14 @@ public class DistancesRequest extends Request {
         if (places.size() > 1) {
             // Find which calculator to use
             DistanceCalculator calculator = buildCalculator();
-        
-            // TODO loop through places, call calculator
-            // on each pair of places and add dist to list
+
+            // For place in places call calculator.between on that place and the next
+            // and add to distances
+            for (int i = 0; i < places.size() - 1; i++) {
+                distances.add(calculator.between(places.get(i), places.get(i+1), earthRadius));
+            }
+            // Add distance between last place and first
+            distances.add(calculator.between(places.get(places.size() - 1), places.get(0), earthRadius));
         }
     }
 
@@ -66,5 +71,5 @@ public class DistancesRequest extends Request {
         this.earthRadius = earthRadius;
         this.distances = distances;
     }
-    
+
 }
