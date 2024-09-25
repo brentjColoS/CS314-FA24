@@ -26,11 +26,6 @@ public class HaversineCalculator implements DistanceCalculator {
         return lon;
     }
     
-    /* static public Double sinSqrdDeltaLatDivTwo(Double lat1, Double lat2) {
-        Double deltaLats = lat2 - lat1;
-        Double sinSqrdDelta = Math.sin(deltaLats/2) * Math.sin(deltaLats/2);
-        return sinSqrdDelta;
-    } */
 
     static public Double cosSqrdMinusSinSqrd(Double lat1, Double lat2) {
         Double deltaLats = lat2 - lat1;
