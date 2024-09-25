@@ -12,13 +12,18 @@ public class ConfigRequest extends Request {
 
     private String serverName;
     private List<String> features;
+    private List<String> formulae; 
 
     @Override
     public void buildResponse() {
         serverName = "t20 Git This Bread";
         features = new ArrayList<>();
+        formulae = new ArrayList<>(); 
         features.add("config");
         features.add("distances");
+        formulae.add("vincenty");
+        formulae.add("haversine");
+        formulae.add("cosines"); 
         log.trace("buildResponse -> {}", this);
     }
 
