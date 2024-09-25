@@ -14,7 +14,7 @@ async function reverseGeocode(latLng) {
         const newPlace = new Place({...formattedLatLng, ...dataJSON.address});
         return newPlace;
     } else {
-        const unknownPlace = new Place({name: 'Unkown', ...formattedLatLng});
+        const unknownPlace = new Place({name: 'Unknown', ...formattedLatLng});
         return unknownPlace;
     }
 }
