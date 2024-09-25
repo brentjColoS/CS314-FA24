@@ -9,11 +9,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.tco.misc.Places;
+import com.tco.misc.Place;
 import com.tco.misc.Distances;
 
 public class TestDistancesRequest {
 
     private DistancesRequest dist;
+    private DistancesRequest request;
+    Places places;
 
     @BeforeEach
     public void createConfigurationForTestCases() {
@@ -53,6 +56,44 @@ public class TestDistancesRequest {
     public void testDistances() {
         Distances distances = dist.getDistances();
         assertNotNull(distances);
+    }
+
+    @BeforeEach
+    public void beforeEach() {
+        places = new Places(); 
+        request = new DistancesRequest(); 
+    }
+
+    @Test
+    @DisplayName("tlthomas: No places")
+    public void noPlace() {
+        assertEquals(0, places.size());
+    }
+
+    @Test
+    @DisplayName("tlthomas: One place list length")
+    public void testOnePlace() {
+        places.add(new Place("0", "90"));
+        assertEquals(1, places.size()); 
+    }
+
+    @Test
+    @DisplayName("tlthomas: Two place list length")
+    public void testTwoPlaces() {
+        places.add(new Place("0", "90"));
+        places.add(new Place("0", "-90")); 
+        assertEquals(2, places.size());
+    }
+
+    @Test
+    @DisplayName("tlthomas: Five places list length")
+    public void testFivePlaces() {
+        places.add(new Place("0", "90"));
+        places.add(new Place("0", "-90")); 
+        places.add(new Place("0", "180"));
+        places.add(new Place("0", "-180"));
+        places.add(new Place("0", "45")); 
+        assertEquals(5, places.size());
     }
     
 }
