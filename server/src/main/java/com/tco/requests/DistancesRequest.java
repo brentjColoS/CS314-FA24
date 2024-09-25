@@ -60,16 +60,34 @@ public class DistancesRequest extends Request {
   during normal execution, including the constructor. */
 
     public DistancesRequest() {
+        this.requestType = "distances";
         this.formula = "vincenty";
         this.places = new Places();
-        this.earthRadius = 3958.8;
+        this.earthRadius = 10000;
         this.distances = new Distances();
     }
     public DistancesRequest(String formula, Places places, Double earthRadius, Distances distances) {
+        this.requestType = "distances";
         this.formula = formula;
         this.places = places;
         this.earthRadius = earthRadius;
         this.distances = distances;
+    }
+
+    public String getFormula() {
+        return this.formula;
+    }
+
+    public double getEarthRadius() {
+        return this.earthRadius;
+    }
+
+    public Places getPlaces() {
+        return this.places;
+    }
+
+    public Distances getDistances() {
+        return this.distances;
     }
 
 }
