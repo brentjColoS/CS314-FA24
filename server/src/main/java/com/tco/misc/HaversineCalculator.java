@@ -26,11 +26,11 @@ public class HaversineCalculator implements DistanceCalculator {
         return lon;
     }
     
-    static public Double sinSqrdDeltaLatDivTwo(Double lat1, Double lat2) {
+    /* static public Double sinSqrdDeltaLatDivTwo(Double lat1, Double lat2) {
         Double deltaLats = lat2 - lat1;
         Double sinSqrdDelta = Math.sin(deltaLats/2) * Math.sin(deltaLats/2);
         return sinSqrdDelta;
-    }
+    } */
 
     static public Double cosSqrdMinusSinSqrd(Double lat1, Double lat2) {
         Double deltaLats = lat2 - lat1;
@@ -40,7 +40,7 @@ public class HaversineCalculator implements DistanceCalculator {
         return cosSqrdMinusSinSqrd;
     }
 
-    static public Double sinSqrdDeltaLonsDivTwo(Double lon1, Double lon2) {
+    static public Double sinSqrdDeltaDivTwo(Double lon1, Double lon2) {
       Double deltaLons = lon2 - lon1;
       Double sinSqrdDelta = Math.sin(deltaLons/2) * Math.sin(deltaLons/2);
       return sinSqrdDelta;
@@ -60,9 +60,9 @@ public class HaversineCalculator implements DistanceCalculator {
         lat2 = getLatTwoInRadians(to);
         lon2 = getLonTwoInRadians(to);
         
-        Double sinSqrdDeltaLatDivTwo = sinSqrdDeltaLatDivTwo(lat1, lat2);
+        Double sinSqrdDeltaLatDivTwo = sinSqrdDeltaDivTwo(lat1, lat2);
         Double cosSqrdMinusSinSqrd = cosSqrdMinusSinSqrd(lat1, lat2);
-        Double sinSqrdDeltaLonsDivTwo = sinSqrdDeltaLonsDivTwo(lon1, lon2);
+        Double sinSqrdDeltaLonsDivTwo = sinSqrdDeltaDivTwo(lon1, lon2);
         Double arcsinSqrt = arcsinSqrt(sinSqrdDeltaLatDivTwo, cosSqrdMinusSinSqrd, sinSqrdDeltaLonsDivTwo);
 
         Double twoTimesArcsinSqrt = 2 * arcsinSqrt;
