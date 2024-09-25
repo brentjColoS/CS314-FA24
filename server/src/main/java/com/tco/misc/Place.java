@@ -5,6 +5,8 @@ import com.tco.misc.GeographicCoordinate;
 
 public class Place extends HashMap<String,String> implements GeographicCoordinate {
 
+  public Place() {}
+
   public Place (String lat, String lon) {
     this.put("latitude", lat);
     this.put("longitude", lon);
