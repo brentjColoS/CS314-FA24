@@ -4,6 +4,9 @@ import com.tco.misc.DistanceCalculator;
 
 public class HaversineCalculator implements DistanceCalculator {
 
+    // constructor
+    public HaversineCalculator() {}
+    
     static public Double getLatOneInRadians(GeographicCoordinate from) {
         Double lat = from.latRadians();
         return lat;
@@ -50,7 +53,7 @@ public class HaversineCalculator implements DistanceCalculator {
       return acrsin;
     }
     
-    public static Long between(GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
+    public Long between(GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
         Double lat1, lon1, lat2, lon2;
         lat1 = getLatOneInRadians(from);
         lon1 = getLonOneInRadians(from);

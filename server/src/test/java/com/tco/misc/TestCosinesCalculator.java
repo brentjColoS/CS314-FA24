@@ -5,8 +5,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-// importing the method to be tested
-import static com.tco.misc.CosinesCalculator.between;
+// importing the calculator to be tested
+import com.tco.misc.CosinesCalculator;
 
 // import math toRadians
 import static java.lang.Math.toRadians;
@@ -48,12 +48,14 @@ public class TestCosinesCalculator {
     // TODO Small radius
     // TODO Large radius
 
+    // declare calculator object to call between method from
+    CosinesCalculator calculator = new CosinesCalculator();
 
     // Same distance test
     @Test
     @DisplayName("tlthomas: Distance from same place should be 0")
     public void testSamePlaceDistanceCosines() {
-        assertEquals(0, between(origin, origin, earthRadiusMi)); 
+        assertEquals(0, calculator.between(origin, origin, earthRadiusMi)); 
     } 
 
 }

@@ -4,12 +4,10 @@ import java.lang.Math;
 
 public class CosinesCalculator implements DistanceCalculator {
 
-    //Constructor to Start
-    public CosinesCalculator(){
-        //implement
-    }
+    // constructor
+    public CosinesCalculator() {}
 
-    static public Long between (GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
+    public Long between (GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
         double lat1 = from.latRadians();
         double lon1 = from.lonRadians();
         double lat2 = to.latRadians();

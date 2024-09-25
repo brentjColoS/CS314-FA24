@@ -4,6 +4,9 @@ import java.lang.Math;
 
 public class VincentyCalculator implements DistanceCalculator {
 
+    // constructor
+    public VincentyCalculator() {}
+
     static public Double getLatOneInRadians(GeographicCoordinate from) {
         Double lat = from.latRadians();
         return lat;
@@ -57,7 +60,7 @@ public class VincentyCalculator implements DistanceCalculator {
         return sqrtAll;
     }
 
-    static public Long between(GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
+    public Long between(GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {
       
         Double lat1, lon1, lat2, lon2;
         lat1 = getLatOneInRadians(from);
