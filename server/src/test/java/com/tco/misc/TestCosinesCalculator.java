@@ -123,6 +123,6 @@ public class TestCosinesCalculator {
         assertEquals(expectedDistanceTwo, calculator.between(place2, place3, 62706692.9));
         assertEquals(expectedDistanceThree, calculator.between(place3, place4, 62706692.9));
         assertEquals(expectedDistanceFour, calculator.between(place4, place5, 62706692.9));
-        assertEquals(expectedDistanceFour, calculator.between(place5, place1, 62706692.9));
+        assertEquals(expectedDistanceFive, calculator.between(place5, place1, 62706692.9));
     }
 }
