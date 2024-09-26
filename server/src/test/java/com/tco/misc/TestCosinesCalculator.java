@@ -52,6 +52,8 @@ public class TestCosinesCalculator {
     final Geo place3 = new Geo(-0.9, 8.0);
     final Geo place4 = new Geo(-76, -67);
     final Geo place5 = new Geo(5, 5.1);
+    final Geo alaska = new Geo(61.216409, -149.605546); 
+    final Geo argentina = new Geo(-40.811363, -65.095148);
 
     // Different radii for testing
     final static double zeroRadius = 0; 
@@ -102,6 +104,14 @@ public class TestCosinesCalculator {
         long expectedDistance = (long) 1.35754e-16; 
         assertEquals(expectedDistance, calculator.between(america, india, smallRadius)); 
     }
+
+    @Test
+    @DisplayName("ilse2004: Distance from Alaska to Argentina should be 33533478473545420")
+    public void TestLargeRadiusCos() {
+        long expectedLargeDistanceCos = (long) 33533478473545420L; 
+        assertEquals(expectedLargeDistanceCos, calculator.between(alaska, argentina, largeRadius)); 
+    }
+
     //large radius test
     //tried this but its failing, gonna double check math
     // @Test

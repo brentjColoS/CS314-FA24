@@ -119,5 +119,11 @@ public class TestHaversineCalculator {
         assertEquals(expectedDistanceThree, calculator.between(Sydney, ChubutProvince, 1.56786e-16));
         assertEquals(expectedDistanceFour, calculator.between(ChubutProvince, Colorado, 1.56786e-16));
     }
-
+    //recalculated and got correct answer for large Radius
+    @Test
+    @DisplayName("ilse2004: Distance from Alaska to Argentina should be 33533478473545420")
+    public void TestLargeRadiusHaversine() {
+        long expectedLargeDistanceHav = (long) 33533478473545420L; 
+        assertEquals(expectedLargeDistanceHav, calculator.between(alaska, argentina, largeRadius)); 
+    }
 }
