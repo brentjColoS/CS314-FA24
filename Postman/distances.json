@@ -102,6 +102,57 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "brentj: Test distances null",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3cecb1fb-c54b-47a0-9266-717803d3319c",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const distances = pmResponse.distances;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Distances has length of 8\", function () {",
+							"    pm.expect(distances.length).to.eql(8);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "643f1ef9-c922-4f9f-937f-0debd424a84f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\"    : \"distances\",\n    \"places\"         : [{\"name\": \"Madrid, Spain\", \"latitude\":  \"40.4167\",  \"longitude\": \"-3.7033\"},\n                        {\"name\": \"Weber, New Zealand \", \"latitude\":  \"-40.3713\", \"longitude\": \"176.2813\"},\n                        {\"name\": \"Greenwich, UK\", \"latitude\":  \"51.4934\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Gao, Mali\", \"latitude\":  \"16.2640\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Pontianak, Indonesia\", \"latitude\":  \"0.00\", \"longitude\": \"109.3425\"},\n                        {\"name\": \"Null Island\", \"latitude\":  \"0.00\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Sao Paulo, Brazil\", \"latitude\":  \"-23.5558\", \"longitude\": \"-46.6396\"},\n                        {\"name\": \"Manila, Philipines\", \"latitude\":  \"14.5995\", \"longitude\": \"120.9842\"}],\n    \"earthRadius\"    : 80085,\n    \"formula\"         : \"haversine\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
