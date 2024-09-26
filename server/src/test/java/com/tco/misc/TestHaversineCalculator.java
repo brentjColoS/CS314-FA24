@@ -110,10 +110,14 @@ public class TestHaversineCalculator {
     @Test 
     @DisplayName("tgadllas: adding test case from another student from kushalre.json")
     public void testClassmatesTest() {
-        assertEquals(1.35754e-16, calculator.between(Colorado, Telangana, 1.56786e-16));
-        assertEquals(9.5773e-15, calculator.between(Telangana, Sydney, 1.56786e-16));
-        assertEquals(1.05716e-16, calculator.between(Sydney, ChubutProvince, 1.56786e-16));
-        assertEquals(1.34209e-16, calculator.between(ChubutProvince, Colorado, 1.56786e-16));
+        long expectedDistance = (long) 1.35754e-16;
+        long expectedDistanceTwo = (long) 9.5773e-15;
+        long expectedDistanceThree = (long) 1.05716e-16;
+        long expectedDistanceFour = (long) 1.34209e-16;
+        assertEquals(expectedDistance, calculator.between(Colorado, Telangana, 1.56786e-16));
+        assertEquals(expectedDistanceTwo, calculator.between(Telangana, Sydney, 1.56786e-16));
+        assertEquals(expectedDistanceThree, calculator.between(Sydney, ChubutProvince, 1.56786e-16));
+        assertEquals(expectedDistanceFour, calculator.between(ChubutProvince, Colorado, 1.56786e-16));
     }
 
 }
