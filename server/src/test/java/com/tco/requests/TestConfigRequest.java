@@ -27,13 +27,13 @@ public class TestConfigRequest {
     @Test
     @DisplayName("brentj: base: Features is not null")
     public void testFeaturesNotNull(){
-        assertNotNull(conf.getFeatures());
+        assertNotNull(conf.getFeatures);
     }
 
     @Test
     @DisplayName("brentj: base: Formulae is not null")
     public void testFormulaeNotNull(){
-        assertNotNull(conf.getFormulae());
+        assertNotNull(conf.getFormulae);
     }
 
     @Test
