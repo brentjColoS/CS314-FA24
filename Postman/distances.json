@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "57059c3e-ae10-4c7c-94a0-0709d5ecc9eb",
+		"_postman_id": "569658e5-c4f4-4aea-a3ae-3ce43484df08",
 		"name": "distances",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_uid": "25276659-57059c3e-ae10-4c7c-94a0-0709d5ecc9eb"
+		"_uid": "38360607-569658e5-c4f4-4aea-a3ae-3ce43484df08"
 	},
 	"item": [
 		{
@@ -12,7 +12,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "329f0df7-f0a5-4297-9a01-43960c3cc4d1",
+						"id": "cdf142ca-e843-429c-a54c-9244d21002ab",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {",
 							"    pm.response.to.have.status(200);",
@@ -23,7 +23,7 @@
 					}
 				}
 			],
-			"id": "19943e0e-3b2d-4952-a0db-84a5d0184e26",
+			"id": "329b8817-2594-42fb-9859-95e118f2f902",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -33,6 +33,57 @@
 				"body": {
 					"mode": "raw",
 					"raw": "{\n    \"requestType\": \"distances\",\n    \"places\": [],\n    \"earthRadius\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tlthomas: Test distances length",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3cecb1fb-c54b-47a0-9266-717803d3319c",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const distances = pmResponse.distances;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Distances has length of 8\", function () {",
+							"    pm.expect(distances.length).to.eql(8);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "68c97655-9ab7-4a53-8457-e02d2261c2c4",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\"    : \"distances\",\n    \"places\"         : [{\"name\": \"Madrid, Spain\", \"latitude\":  \"40.4167\",  \"longitude\": \"-3.7033\"},\n                        {\"name\": \"Weber, New Zealand \", \"latitude\":  \"-40.3713\", \"longitude\": \"176.2813\"},\n                        {\"name\": \"Greenwich, UK\", \"latitude\":  \"51.4934\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Gao, Mali\", \"latitude\":  \"16.2640\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Pontianak, Indonesia\", \"latitude\":  \"0.00\", \"longitude\": \"109.3425\"},\n                        {\"name\": \"Null Island\", \"latitude\":  \"0.00\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Sao Paulo, Brazil\", \"latitude\":  \"-23.5558\", \"longitude\": \"-46.6396\"},\n                        {\"name\": \"Manila, Philipines\", \"latitude\":  \"14.5995\", \"longitude\": \"120.9842\"}],\n    \"earthRadius\"    : 80085,\n    \"formula\"         : \"haversine\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"

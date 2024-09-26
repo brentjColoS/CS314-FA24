@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "e988b4e3-2571-43cd-977d-11b6401e3b2e",
+		"_postman_id": "1d199e9a-fa81-4b97-81ca-41ca853b4151",
 		"name": "config",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_uid": "25883428-e988b4e3-2571-43cd-977d-11b6401e3b2e"
+		"_uid": "38360607-1d199e9a-fa81-4b97-81ca-41ca853b4151"
 	},
 	"item": [
 		{
@@ -12,7 +12,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "37e94052-7478-42fa-ae5b-abce4a7638fb",
+						"id": "22040306-834e-4703-b763-363f15460582",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {",
 							"    pm.response.to.have.status(200);",
@@ -20,16 +20,28 @@
 							"",
 							"pm.test(\"Server-side team name is correct\", () => {",
 							"    const response = pm.response.json();",
+							"    ",
 							"pm.collectionVariables.set(\"TEAM_NAME\", \"t20 Git This Bread\");",
 							"    const expectedTeamName = pm.collectionVariables.get(\"TEAM_NAME\");",
 							"    pm.expect(response.serverName).to.eql(expectedTeamName);",
+							"});",
+							"",
+							"pm.test(\"tlthomas: JSON test\", function () {",
+							"    pm.response.to.be.withBody;",
+							"    pm.response.to.be.json;",
+							"});",
+							"",
+							"pm.test(\"tlthomas: requestType test\", function(){",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.requestType).to.eql(\"config\");",
 							"});"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
-			"id": "0090a80b-d7a0-48a9-875d-3322ecc0d216",
+			"id": "adb1e30e-072e-424b-96de-170f0a6b175e",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -61,7 +73,7 @@
 	],
 	"variable": [
 		{
-			"id": "bee34078-af05-4e1b-9e8a-df0f0506785f",
+			"id": "890df262-6f1b-4e3a-90bd-77e359a8d2fe",
 			"key": "TEAM_NAME",
 			"value": ""
 		}
