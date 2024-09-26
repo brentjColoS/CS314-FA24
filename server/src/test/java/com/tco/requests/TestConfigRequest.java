@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class TestConfigRequest {
 
@@ -25,9 +26,45 @@ public class TestConfigRequest {
     }
 
     @Test
+    @DisplayName("brentj: base: Features is not null")
+    public void testFeaturesNotNull(){
+        assertNotNull(conf.getFeatures());
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae is not null")
+    public void testFormulaeNotNull(){
+        assertNotNull(conf.getFormulae());
+    }
+
+    @Test
     @DisplayName("base: Features includes \"config\"")
     public void testFeatures(){
         assertTrue(conf.validFeature("config"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Features includes \"distances\"")
+    public void testFeaturesDistances(){
+        assertTrue(conf.validFeature("distances"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae includes \"vincenty\"")
+    public void testFormulaeVincenty(){
+        assertTrue(conf.validFormula("vincenty"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae includes \"haversine\"")
+    public void testFormulaeHaversine(){
+        assertTrue(conf.validFormula("haversine"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae includes \"cosines\"")
+    public void testFormulaeCosine(){
+        assertTrue(conf.validFormula("cosines"));
     }
 
     @Test

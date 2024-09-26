@@ -95,5 +95,21 @@ public class TestDistancesRequest {
         places.add(new Place("0", "45")); 
         assertEquals(5, places.size());
     }
+
+    @Test
+    @DisplayName("brentj: Ten places with duplicates")
+    public void testTenPlaces() {
+        places.add(new Place("0", "90"));
+        places.add(new Place("0", "-90")); 
+        places.add(new Place("0", "180"));
+        places.add(new Place("0", "-180"));
+        places.add(new Place("0", "45"));
+        places.add(new Place("0", "-45"));
+        places.add(new Place("0", "-180"));
+        places.add(new Place("0", "180"));
+        places.add(new Place("0", "-90"));
+        places.add(new Place("0", "90"));
+        assertEquals(10, places.size());
+    }
     
 }
