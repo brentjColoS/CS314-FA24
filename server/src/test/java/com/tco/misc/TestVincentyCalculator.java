@@ -49,6 +49,11 @@ public class TestVincentyCalculator {
     final Geo AccGhana = new Geo(5.55602, -0.19690);
     final Geo lilDiomede = new Geo(65.75806, -168.95336);
     final Geo BigDiomede = new Geo(65.76666, 169.03229);
+    final Geo Chicago = new Geo(41.88, -87.63);
+    final Geo Berlin = new Geo(52.52, 13.41);
+    final Geo BuenosAries = new Geo(-34.60, 13.42);
+    final Geo Tokyo = new Geo(35.69, 139.69);
+    final Geo PrimeMeridian = new Geo(51.51, 0.0);
 
     // Different radii for testing
     final static double zeroRadius = 0.; 
@@ -116,6 +121,17 @@ public class TestVincentyCalculator {
     @DisplayName("ilse2004: Distance from Little Diomede to Big Diomede should be 621")
     public void testLargeValues(){
         assertEquals(621, calculator.between(lilDiomede, BigDiomede, earthRadiusMi));
+    }
+
+    @Test 
+    @DisplayName("tgdallas: Distance test from classmates")
+    public void testClassmatesTest(){
+        assertEquals(8481, calculator.between(Chicago, Berlin, 6500.0));
+        assertEquals(12108, calculator.between(Berlin, BuenosAries, 6500.0));
+        assertEquals(18532, calculator.between(BuenosAries, Tokyo, 6500.0));
+        assertEquals(1854, calculator.between(Tokyo, equator, 6500.0));
+        assertEquals(11434, calculator.between(equator, PrimeMeridian, 6500.0));
+        assertEquals(8476, calculator.between(PrimeMeridian, Chicago, 6500.0));
     }
 
     //TODO - add distances tests from classmates we chose
