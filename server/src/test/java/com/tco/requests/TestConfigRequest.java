@@ -62,9 +62,9 @@ public class TestConfigRequest {
     }
 
     @Test
-    @DisplayName("brentj: base: Formulae includes \"cosine\"")
+    @DisplayName("brentj: base: Formulae includes \"cosines\"")
     public void testFormulaeCosine(){
-        assertTrue(conf.validFormula("cosine"));
+        assertTrue(conf.validFormula("cosines"));
     }
 
     @Test
