@@ -128,15 +128,20 @@
 					"script": {
 						"id": "22040306-834e-4703-b763-363f15460582",
 						"exec": [
-							"pm.test(\"brentj: Features test\", function() {",
+							"pm.test(\"tgdallas: requestType test\", function() {",
 							"    var jsonData = pm.response.json();",
-							"    pm.expect(jsonData.features).to.not.equal(null);",
-							"    pm.expect(jsonData.features).to.contain(\"config\");",
-							"    pm.expect(jsonData.features).to.contain(\"distances\");",
+							"    pm.expect(jsonData.requestType).to.eql(\"config\");",
 							"});"
 						],
 						"type": "text/javascript",
 						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"packages": {},
+						"type": "text/javascript"
 					}
 				}
 			],
