@@ -44,7 +44,6 @@ public class TestVincentyCalculator {
     final Geo northAtlantic = new Geo(45.0, -45.0);
     final Geo southAtlantic = new Geo(-45.0, -45.0);
     final Geo indianOcean = new Geo(-45.0, 45.0);
-
     final Geo foCo = new Geo(40.58679, -105.08071); 
     final Geo boCo = new Geo(40.01429, -105.27328); 
     final Geo evergreenOne = new Geo(39.63328, -105.32023);
