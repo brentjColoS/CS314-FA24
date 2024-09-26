@@ -54,6 +54,9 @@ public class TestCosinesCalculator {
     final Geo place5 = new Geo(5, 5.1);
     final Geo alaska = new Geo(61.216409, -149.605546); 
     final Geo argentina = new Geo(-40.811363, -65.095148);
+    final Geo island = new Geo(0., 0.);
+    final Geo brazil = new Geo(-23.5558, -46.639); 
+
 
     // Different radii for testing
     final static double zeroRadius = 0; 
@@ -69,6 +72,9 @@ public class TestCosinesCalculator {
     @DisplayName("tlthomas: Distance from same place should be 0")
     public void testSamePlaceDistanceCosines() {
         assertEquals(0, calculator.between(origin, origin, earthRadiusMi)); 
+        assertEquals(0, calculator.between(origin, origin, zeroRadius));
+        assertEquals(0, calculator.between(origin, origin, smallRadius));
+        assertEquals(0, calculator.between(origin, origin, largeRadius));
     } 
 
     @Test
@@ -121,5 +127,11 @@ public class TestCosinesCalculator {
         assertEquals(expectedDistanceThree, calculator.between(place3, place4, 62706692.9));
         assertEquals(expectedDistanceFour, calculator.between(place4, place5, 62706692.9));
         assertEquals(expectedDistanceFive, calculator.between(place5, place1, 62706692.9));
+    }
+
+    @Test@DisplayName("tlthomas: adding classmate test case from paivaz.json")
+    public void testClassmatesTestTwo() {
+        long expectedDistance = 71279; 
+        assertEquals(expectedDistance, calculator.between(island, brazil, 80085)); 
     }
 }

@@ -92,14 +92,6 @@ public class TestHaversineCalculator {
         assertEquals(0 , calculator.between(lilDiomede, BigDiomede, zeroRadius));
     }
 
-    // TODO: currently failing - our calculator says it should be 33533478473545420
-    // @Test
-    // @DisplayName("tlthomas: Distance from Alaska to Argentina should be 0")
-    // public void tracyTestLargeRadius() {
-    //     long expectedLargeDistance = (long) 33533478474000000; 
-    //     assertEquals(expectedLargeDistance, calculator.between(alaska, argentina, largeRadius)); 
-    // }
-
     @Test
     @DisplayName("tlthomas: Distance from America to India should be 1.35754e-16")
     public void tracyTestSmallRadius() {
@@ -119,7 +111,7 @@ public class TestHaversineCalculator {
         assertEquals(expectedDistanceThree, calculator.between(Sydney, ChubutProvince, 1.56786e-16));
         assertEquals(expectedDistanceFour, calculator.between(ChubutProvince, Colorado, 1.56786e-16));
     }
-    //recalculated and got correct answer for large Radius
+    
     @Test
     @DisplayName("ilse2004: Distance from Alaska to Argentina should be 33533478473545420")
     public void TestLargeRadiusHaversine() {
