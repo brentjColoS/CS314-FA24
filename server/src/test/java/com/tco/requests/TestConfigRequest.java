@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class TestConfigRequest {
 
@@ -27,13 +28,13 @@ public class TestConfigRequest {
     @Test
     @DisplayName("brentj: base: Features is not null")
     public void testFeaturesNotNull(){
-        assertNotNull(conf.getFeatures);
+        assertNotNull(conf.getFeatures());
     }
 
     @Test
     @DisplayName("brentj: base: Formulae is not null")
     public void testFormulaeNotNull(){
-        assertNotNull(conf.getFormulae);
+        assertNotNull(conf.getFormulae());
     }
 
     @Test
