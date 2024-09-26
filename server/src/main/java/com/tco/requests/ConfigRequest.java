@@ -41,4 +41,8 @@ public class ConfigRequest extends Request {
     public boolean validFeature(String feature){
         return features.contains(feature);
     }
+
+    public boolean validFormula(String formula){
+        return formulae.contains(formula);
+    }
 }
