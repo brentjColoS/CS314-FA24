@@ -40,6 +40,10 @@ public class TestVincentyCalculator {
     final Geo northWest = new Geo(45, -90);
     final Geo southEast = new Geo(-45, 90);
     final Geo southWest = new Geo(-45, -90);
+    final Geo pacficOcean = new Geo(-0.0, 180.0);
+    final Geo northAtlantic = new Geo(45.0, -45.0);
+    final Geo southAtlantic = new Geo(-45.0, -45.0);
+    final Geo indianOcean = new Geo(-45.0, 45.0);
 
     final Geo foCo = new Geo(40.58679, -105.08071); 
     final Geo boCo = new Geo(40.01429, -105.27328); 
@@ -49,6 +53,7 @@ public class TestVincentyCalculator {
     final Geo AccGhana = new Geo(5.55602, -0.19690);
     final Geo lilDiomede = new Geo(65.75806, -168.95336);
     final Geo BigDiomede = new Geo(65.76666, 169.03229);
+    final Geo Russia = new Geo(45.0, 45.0);
 
     // Different radii for testing
     final static double zeroRadius = 0.; 
@@ -122,12 +127,15 @@ public class TestVincentyCalculator {
     @DisplayName("tgdallas: Distance test from classmates from lilibet0.json file")
     public void testClassmatesTest(){
         assertEquals(98500541, calculator.between(origin, northPole, 62707392));
-        //assertEquals(12108, calculator.between(Berlin, BuenosAries, 6500.0));
-        //assertEquals(18532, calculator.between(BuenosAries, Tokyo, 6500.0));
-        //assertEquals(1854, calculator.between(Tokyo, equator, 6500.0));
-        //assertEquals(11434, calculator.between(equator, PrimeMeridian, 6500.0));
-        //assertEquals(8476, calculator.between(PrimeMeridian, Chicago, 6500.0));
+        assertEquals(197001082, calculator.between(northPole, southPole, 62707392));
+        assertEquals(98500541, calculator.between(southPole, pacficOcean, 62707392));
+        assertEquals(0, calculator.between(pacficOcean, pacficOcean, 62707392));
+        assertEquals(131334055, calculator.between(pacficOcean, Russia, 62707392));
+        assertEquals(65667027, calculator.between(Russia, northAtlantic, 62707392));
+        assertEquals(98500541, calculator.between(northAtlantic, southAtlantic, 62707392));
+        assertEquals(65667027, calculator.between(southAtlantic, indianOcean, 62707392));
+        assertEquals(65667027, calculator.between(indianOcean, origin, 62707392));
     }
 
-    //TODO - add distances tests from classmates we chose
+    //TODO - add disatances tests from classmates we chose
 }
