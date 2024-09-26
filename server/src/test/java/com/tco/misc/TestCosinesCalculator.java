@@ -47,6 +47,11 @@ public class TestCosinesCalculator {
     final Geo BigDiomede = new Geo(65.76666, 169.03229);
     final Geo america = new Geo(40.302135, -105.084508);
     final Geo india = new Geo(17.516733, 78.477900);
+    final Geo place1 = new Geo(90.0, 90.0);
+    final Geo place2 = new Geo(45.0, -45.0);
+    final Geo place3 = new Geo(-0.9, 8.0);
+    final Geo place4 = new Geo(-76, -67);
+    final Geo place5 = new Geo(5, 5.1);
 
     // Different radii for testing
     final static double zeroRadius = 0; 
@@ -105,4 +110,19 @@ public class TestCosinesCalculator {
     //     long expectedLargeDistance= (long) 2.4627381989e16;
     //     assertEquals(expectedLargeDistance, calculator.between(northEast, northWest, largeRadius)); 
     // }
+
+    @Test
+    @DisplayName("tgdallas: adding classmates test case from cesar16.json")
+    public void testClassmatesTest() {
+        long expectedDistance = (long) 49249721;
+        long expectedDistanceTwo = (long) 71706723;
+        long expectedDistanceThree = (long) 93612970;
+        long expectedDistanceFour = (long) 99157467;
+        long expectedDistanceFive = (long) 93027252;
+        assertEquals(expectedDistance, calculator.between(place1, place2, 62706692.9));
+        assertEquals(expectedDistanceTwo, calculator.between(place2, place3, 62706692.9));
+        assertEquals(expectedDistanceThree, calculator.between(place3, place4, 62706692.9));
+        assertEquals(expectedDistanceFour, calculator.between(place4, place5, 62706692.9));
+        assertEquals(expectedDistanceFive, calculator.between(place5, place1, 62706692.9));
+    }
 }
