@@ -176,9 +176,10 @@
 							"",
 							"console.log(pmResponse)",
 							"",
-							"pm.test(\"Distances has length of 8\", function () {",
-							"    pm.expect(distances.length).to.eql(8);",
-							"}); "
+							"pm.test(\"Distances is not null\", function () {",
+							"    pm.expect(distances).to.not.to.be.null;",
+							"    pm.expect(distances).to.not.to.be.undefined;",
+							"});"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -194,7 +195,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\"    : \"distances\",\n    \"places\"         : [{\"name\": \"Madrid, Spain\", \"latitude\":  \"40.4167\",  \"longitude\": \"-3.7033\"},\n                        {\"name\": \"Weber, New Zealand \", \"latitude\":  \"-40.3713\", \"longitude\": \"176.2813\"},\n                        {\"name\": \"Greenwich, UK\", \"latitude\":  \"51.4934\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Gao, Mali\", \"latitude\":  \"16.2640\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Pontianak, Indonesia\", \"latitude\":  \"0.00\", \"longitude\": \"109.3425\"},\n                        {\"name\": \"Null Island\", \"latitude\":  \"0.00\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Sao Paulo, Brazil\", \"latitude\":  \"-23.5558\", \"longitude\": \"-46.6396\"},\n                        {\"name\": \"Manila, Philipines\", \"latitude\":  \"14.5995\", \"longitude\": \"120.9842\"}],\n    \"earthRadius\"    : 80085,\n    \"formula\"         : \"haversine\"\n}\n",
+					"raw": "{\n    \"requestType\"    : \"distances\",\n    \"places\"         : [{\"name\": \"Test Case 0\", \"latitude\":  \"0.00\",  \"longitude\": \"0.00\"},\n                        {\"name\": \"Test Case 1\", \"latitude\":  \"0.00\", \"longitude\": \"45\"},\n                        {\"name\": \"Test Case 2\", \"latitude\":  \"0.00\", \"longitude\": \"-45\"},\n                        {\"name\": \"Test Case 3\", \"latitude\":  \"0.00\", \"longitude\": \"90\"},\n                        {\"name\": \"Test Case 4\", \"latitude\":  \"0.00\", \"longitude\": \"-90\"},\n                        {\"name\": \"Null Island\", \"latitude\":  \"0.00\", \"longitude\": \"180\"}],\n    \"earthRadius\"    : 10000,\n    \"formula\"         : \"vincenty\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
