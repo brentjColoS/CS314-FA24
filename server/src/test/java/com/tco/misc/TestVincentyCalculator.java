@@ -44,6 +44,8 @@ public class TestVincentyCalculator {
     final Geo northAtlantic = new Geo(45.0, -45.0);
     final Geo southAtlantic = new Geo(-45.0, -45.0);
     final Geo indianOcean = new Geo(-45.0, 45.0);
+    final Geo alaska = new Geo(61.216409, -149.605546); 
+    final Geo argentina = new Geo(-40.811363, -65.095148);
     final Geo foCo = new Geo(40.58679, -105.08071); 
     final Geo boCo = new Geo(40.01429, -105.27328); 
     final Geo evergreenOne = new Geo(39.63328, -105.32023);
@@ -60,6 +62,8 @@ public class TestVincentyCalculator {
     final static double randomRadius = 123456.7898765; 
     final static double smallRad = 1.; 
     final static double largeRad = 1000000000000000000000.; 
+    final static double largeRadius = 1.56786e16; 
+
 
     // declare calculator object to call between method from
     private VincentyCalculator calculator = new VincentyCalculator();
@@ -121,7 +125,12 @@ public class TestVincentyCalculator {
     public void testLargeValues(){
         assertEquals(621, calculator.between(lilDiomede, BigDiomede, earthRadiusMi));
     }
-
+    @Test
+    @DisplayName("ilse2004: Distance from Alaska to Argentina should be 33533478473545420")
+    public void TestLargeRadiusVincenty() {
+        long expectedLargeDistanceVin = (long) 33533478473545420L; 
+        assertEquals(expectedLargeDistanceVin, calculator.between(alaska, argentina, largeRadius)); 
+    }
     @Test 
     @DisplayName("tgdallas: Distance test from classmates from lilibet0.json file")
     public void testClassmatesTest(){
@@ -136,5 +145,4 @@ public class TestVincentyCalculator {
         assertEquals(65667027, calculator.between(indianOcean, origin, 62707392));
     }
 
-    //TODO - add disatances tests from classmates we chose
 }
