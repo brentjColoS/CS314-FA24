@@ -223,13 +223,14 @@
 						"id": "3cecb1fb-c54b-47a0-9266-717803d3319c",
 						"exec": [
 							"const pmResponse = pm.response.json();",
-							"const distances = pmResponse.distances;",
+							"const responseDistances = pmResponse.distances;",
+							"const distances = [31416, 0, 31416, 0];",
 							"",
 							"console.log(pmResponse)",
 							"",
-							"pm.test(\"Distances has length of 8\", function () {",
-							"    pm.expect(distances.length).to.eql(8);",
-							"}); "
+							"pm.test(\"Distances array is correct\", function () {",
+							"    pm.expect(responseDistances).to.eql(distances);",
+							"});"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -245,7 +246,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\"    : \"distances\",\n    \"places\"         : [{\"name\": \"Madrid, Spain\", \"latitude\":  \"40.4167\",  \"longitude\": \"-3.7033\"},\n                        {\"name\": \"Weber, New Zealand \", \"latitude\":  \"-40.3713\", \"longitude\": \"176.2813\"},\n                        {\"name\": \"Greenwich, UK\", \"latitude\":  \"51.4934\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Gao, Mali\", \"latitude\":  \"16.2640\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Pontianak, Indonesia\", \"latitude\":  \"0.00\", \"longitude\": \"109.3425\"},\n                        {\"name\": \"Null Island\", \"latitude\":  \"0.00\", \"longitude\": \"0.00\"},\n                        {\"name\": \"Sao Paulo, Brazil\", \"latitude\":  \"-23.5558\", \"longitude\": \"-46.6396\"},\n                        {\"name\": \"Manila, Philipines\", \"latitude\":  \"14.5995\", \"longitude\": \"120.9842\"}],\n    \"earthRadius\"    : 80085,\n    \"formula\"         : \"haversine\"\n}\n",
+					"raw": "{\n    \"requestType\": \"distances\",\n    \"places\":\n    [\n      {\n        \"name\": \"Null Island North East\",\n        \"latitude\": \"0\",\n        \"longitude\": \"0\"\n      },\n      {\n        \"name\": \"Null Island Antipode East\",\n        \"latitude\": \"0\",\n        \"longitude\": \"180\"\n      },\n      {\n        \"name\": \"Null Island Antipode West\",\n        \"latitude\": \"-0\",\n        \"longitude\": \"-180\"\n      },\n      {\n        \"name\": \"Null Island South West\",\n        \"latitude\": \"-0\",\n        \"longitude\": \"-0\"\n      }\n    ],\n    \"earthRadius\": 10000,\n    \"formula\": \"haversine\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
