@@ -25,9 +25,45 @@ public class TestConfigRequest {
     }
 
     @Test
+    @DisplayName("brentj: base: Features is not null")
+    public void testFeaturesNotNull(){
+        assertNotNull(conf.features);
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae is not null")
+    public void testFormulaeNotNull(){
+        assertNotNull(conf.formulae);
+    }
+
+    @Test
     @DisplayName("base: Features includes \"config\"")
     public void testFeatures(){
         assertTrue(conf.validFeature("config"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Features includes \"distances\"")
+    public void testFeaturesDistances(){
+        assertTrue(conf.validFeature("distances"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae includes \"vincenty\"")
+    public void testFormulaeVincenty(){
+        assertTrue(conf.validFormulae("vincenty"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae includes \"haversine\"")
+    public void testFormulaeHaversine(){
+        assertTrue(conf.validFormulae("haversine"));
+    }
+
+    @Test
+    @DisplayName("brentj: base: Formulae includes \"cosine\"")
+    public void testFormulaeCosine(){
+        assertTrue(conf.validFormulae("cosine"));
     }
 
     @Test
