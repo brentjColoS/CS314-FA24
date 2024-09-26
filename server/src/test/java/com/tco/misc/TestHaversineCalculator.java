@@ -49,6 +49,10 @@ public class TestHaversineCalculator {
     final Geo argentina = new Geo(-40.811363, -65.095148);
     final Geo america = new Geo(40.302135, -105.084508);
     final Geo india = new Geo(17.516733, 78.477900);
+    final Geo Colorado = new Geo(40.302135, -105.084508);
+    final Geo Telangana = new Geo(17.516733, 78.477900);
+    final Geo Sydney = new Geo(-33.857387, 151.202419);
+    final Geo ChubutProvince = new Geo(-43.781303, -66.574488);
 
     final static double zeroRadius = 0; 
     final static double earthRadiusMi = 3958.8; 
@@ -101,6 +105,19 @@ public class TestHaversineCalculator {
     public void tracyTestSmallRadius() {
         long expectedDistance = (long) 1.35754e-16; 
         assertEquals(expectedDistance, calculator.between(america, india, smallRadius)); 
+    }
+
+    @Test 
+    @DisplayName("tgadllas: adding test case from another student from kushalre.json")
+    public void testClassmatesTest() {
+        long expectedDistance = (long) 1.35754e-16;
+        long expectedDistanceTwo = (long) 9.5773e-15;
+        long expectedDistanceThree = (long) 1.05716e-16;
+        long expectedDistanceFour = (long) 1.34209e-16;
+        assertEquals(expectedDistance, calculator.between(Colorado, Telangana, 1.56786e-16));
+        assertEquals(expectedDistanceTwo, calculator.between(Telangana, Sydney, 1.56786e-16));
+        assertEquals(expectedDistanceThree, calculator.between(Sydney, ChubutProvince, 1.56786e-16));
+        assertEquals(expectedDistanceFour, calculator.between(ChubutProvince, Colorado, 1.56786e-16));
     }
 
 }
