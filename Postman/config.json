@@ -34,7 +34,8 @@
 							"pm.test(\"tlthomas: requestType test\", function(){",
 							"    var jsonData = pm.response.json();",
 							"    pm.expect(jsonData.requestType).to.eql(\"config\");",
-							"});"
+							"});",
+							""
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -42,6 +43,105 @@
 				}
 			],
 			"id": "adb1e30e-072e-424b-96de-170f0a6b175e",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"config\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/config",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"config"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "brentj: Features test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "22040306-834e-4703-b763-363f15460582",
+						"exec": [
+							"pm.test(\"brentj: Features test\", function() {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.features).to.not.equal(null);",
+							"    pm.expect(jsonData.features).to.contain(\"config\");",
+							"    pm.expect(jsonData.features).to.contain(\"distances\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "15f4b3d4-19e1-4b14-9573-ac5e773cb9f4",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"config\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/config",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"config"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "brentj: Formulae test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "22040306-834e-4703-b763-363f15460582",
+						"exec": [
+							"pm.test(\"brentj: Formula test\", function() {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.formulae).to.not.equal(null);",
+							"    pm.expect(jsonData.formulae).to.contain(\"vincenty\");",
+							"    pm.expect(jsonData.formulae).to.contain(\"haversine\");",
+							"    pm.expect(jsonData.formulae).to.contain(\"cosines\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "b2c75c9f-57a2-45b4-9c1a-e33b0d9e3124",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
