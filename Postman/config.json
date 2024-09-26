@@ -121,6 +121,60 @@
 			"response": []
 		},
 		{
+			"name": "tgdallas: Request Type test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "22040306-834e-4703-b763-363f15460582",
+						"exec": [
+							"pm.test(\"tgdallas: requestType test\", function() {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.requestType).to.eql(\"config\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"packages": {},
+						"type": "text/javascript"
+					}
+				}
+			],
+			"id": "ed1614f2-ee8e-452b-b13a-873827682dc2",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"config\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/config",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"config"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "brentj: Formulae test",
 			"event": [
 				{
