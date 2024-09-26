@@ -104,6 +104,66 @@
 			"response": []
 		},
 		{
+			"name": "tgdallas: Test distance length",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3cecb1fb-c54b-47a0-9266-717803d3319c",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const distances = pmResponse.distances;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Distances has length of 8\", function () {",
+							"    pm.expect(distances[0]).to.eql(199847);",
+							"    pm.expect(distances[1]).to.eql(139132);",
+							"    pm.expect(distances[2]).to.eql(39208);",
+							"    pm.expect(distances[3]).to.eql(217847);",
+							"    pm.expect(distances[4]).to.eql(39709);",
+							"    pm.expect(distances[5]).to.eql(226028);",
+							"    pm.expect(distances[6]).to.eql(111604);",
+							"    pm.expect(distances[7]).to.eql(77973);",
+							"    pm.expect(distances[8]).to.eql(135455);",
+							"    pm.expect(distances[9]).to.eql(77416);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "b48363ff-cea8-404c-b727-39330a457c47",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\": \"distances\",\n  \"places\": [\n    {\"name\": \"New York City, NY, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\"},\n    {\"name\": \"Tokyo, Japan\", \"latitude\": \"35.6762\", \"longitude\": \"139.6839\" },\n    {\"name\": \"Vancouver, BC, Canada\", \"latitude\": \"49.2827\", \"longitude\": \"-123.1207\"},\n    {\"name\": \"Anchorage, AK, USA\", \"latitude\": \"61.2181\", \"longitude\": \"-149.9002\"},\n    {\"name\": \"Sydney, Australia\", \"latitude\": \"-33.8651\", \"longitude\": \"151.2099\"},\n    {\"name\": \"Auckland, New Zealand\", \"latitude\": \"-36.8485\", \"longitude\": \"174.7633\"},\n    {\"name\": \"Rio de Janeiro, Brazil\", \"latitude\": \"-22.9035\", \"longitude\": \"-43.1729\"},\n    {\"name\": \"Cape Town, South Africa\", \"latitude\": \"-33.9258\", \"longitude\": \"18.4232\"},\n    {\"name\": \"Equator, Prime Meridian\", \"latitude\": \"0\", \"longitude\": \"0\"},\n    {\"name\": \"Reykjavik, Iceland\", \"latitude\": \"64.1461\", \"longitude\": \"-21.9333\"}\n  ],\n  \"earthRadius\": 117343.07,\n  \"formula\": \"haversine\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "brentj: Test distances null",
 			"event": [
 				{
