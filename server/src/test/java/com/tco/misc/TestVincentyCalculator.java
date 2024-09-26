@@ -119,7 +119,7 @@ public class TestVincentyCalculator {
     }
 
     @Test 
-    @DisplayName("tgdallas: Distance test from classmates from kantene.json file")
+    @DisplayName("tgdallas: Distance test from classmates from lilibet0.json file")
     public void testClassmatesTest(){
         assertEquals(98500541, calculator.between(origin, northPole, 62707392));
         //assertEquals(12108, calculator.between(Berlin, BuenosAries, 6500.0));
