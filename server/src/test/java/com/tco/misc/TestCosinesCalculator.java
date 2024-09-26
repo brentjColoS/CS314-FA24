@@ -118,7 +118,7 @@ public class TestCosinesCalculator {
         long expectedDistanceTwo = (long) 71706723;
         long expectedDistanceThree = (long) 93612970;
         long expectedDistanceFour = (long) 99157467;
-        long expectedDistanceFive = (long) 99157467;
+        long expectedDistanceFive = (long) 93027252;
         assertEquals(expectedDistance, calculator.between(place1, place2, 62706692.9));
         assertEquals(expectedDistanceTwo, calculator.between(place2, place3, 62706692.9));
         assertEquals(expectedDistanceThree, calculator.between(place3, place4, 62706692.9));
