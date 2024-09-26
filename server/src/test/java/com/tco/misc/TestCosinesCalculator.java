@@ -47,10 +47,11 @@ public class TestCosinesCalculator {
     final Geo BigDiomede = new Geo(65.76666, 169.03229);
     final Geo america = new Geo(40.302135, -105.084508);
     final Geo india = new Geo(17.516733, 78.477900);
-    final Geo paris = new Geo(48.8566, 2.3522);
-    final Geo losAngeles = new Geo(34.0522, -118.2437);
-    final Geo saoPaulo = new Geo(-23.5505, -46.6333);
-    final Geo sydeny = new Geo(-33.8688, 151.2093);
+    final Geo place1 = new Geo(90.0, 90.0);
+    final Geo place2 = new Geo(45.0, -45.0);
+    final Geo place3 = new Geo(-0.9, 8.0);
+    final Geo place4 = new Geo(-76, -67);
+    final Geo place5 = new Geo(5, 5.1);
 
     // Different radii for testing
     final static double zeroRadius = 0; 
@@ -111,15 +112,17 @@ public class TestCosinesCalculator {
     // }
 
     @Test
-    @DisplayName("tgdallas: adding classmates test case from aaron16.json")
+    @DisplayName("tgdallas: adding classmates test case from cesar16.json")
     public void testClassmatesTest() {
-        long expectedDistance = (long) 1934013;
-        long expectedDistanceTwo = (long) 2110291;
-        long expectedDistanceThree = (long) 2848410;
-        long expectedDistanceFour = (long) 3622399;
-        assertEquals(expectedDistance, calculator.between(paris, losAngeles, 1357644.25));
-        assertEquals(expectedDistanceTwo, calculator.between(losAngeles, saoPaulo, 1357644.25));
-        assertEquals(expectedDistanceThree, calculator.between(saoPaulo, sydeny, 1357644.25));
-        assertEquals(expectedDistanceFour, calculator.between(sydeny, paris, 1357644.25));
+        long expectedDistance = (long) 49249721;
+        long expectedDistanceTwo = (long) 71706723;
+        long expectedDistanceThree = (long) 93612970;
+        long expectedDistanceFour = (long) 99157467;
+        long expectedDistanceFive = (long) 93027252;
+        assertEquals(expectedDistance, calculator.between(place1, place2, 62706692.9));
+        assertEquals(expectedDistanceTwo, calculator.between(place2, place3, 62706692.9));
+        assertEquals(expectedDistanceThree, calculator.between(place3, place4, 62706692.9));
+        assertEquals(expectedDistanceFour, calculator.between(place4, place5, 62706692.9));
+        assertEquals(expectedDistanceFour, calculator.between(place5, place1, 62706692.9));
     }
 }
