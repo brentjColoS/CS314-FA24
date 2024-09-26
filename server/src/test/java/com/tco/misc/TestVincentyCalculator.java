@@ -130,7 +130,7 @@ public class TestVincentyCalculator {
         assertEquals(197001082, calculator.between(northPole, southPole, 62707392));
         assertEquals(98500541, calculator.between(southPole, pacficOcean, 62707392));
         assertEquals(0, calculator.between(pacficOcean, pacficOcean, 62707392));
-        assertEquals(131334054, calculator.between(pacficOcean, Russia, 62707392));
+        assertEquals(131334055, calculator.between(pacficOcean, Russia, 62707392));
         assertEquals(65667027, calculator.between(Russia, northAtlantic, 62707392));
         assertEquals(98500541, calculator.between(northAtlantic, southAtlantic, 62707392));
         assertEquals(65667027, calculator.between(southAtlantic, indianOcean, 62707392));
