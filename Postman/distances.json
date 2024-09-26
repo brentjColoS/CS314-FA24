@@ -104,7 +104,7 @@
 			"response": []
 		},
 		{
-			"name": "tgdallas: Test distance length",
+			"name": "tgdallas: Test distance test from zey.json",
 			"event": [
 				{
 					"listen": "test",
