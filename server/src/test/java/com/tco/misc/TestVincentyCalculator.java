@@ -118,5 +118,16 @@ public class TestVincentyCalculator {
         assertEquals(621, calculator.between(lilDiomede, BigDiomede, earthRadiusMi));
     }
 
+    @Test 
+    @DisplayName("tgdallas: Distance test from classmates from lilibet0.json file")
+    public void testClassmatesTest(){
+        assertEquals(98500541, calculator.between(origin, northPole, 62707392));
+        //assertEquals(12108, calculator.between(Berlin, BuenosAries, 6500.0));
+        //assertEquals(18532, calculator.between(BuenosAries, Tokyo, 6500.0));
+        //assertEquals(1854, calculator.between(Tokyo, equator, 6500.0));
+        //assertEquals(11434, calculator.between(equator, PrimeMeridian, 6500.0));
+        //assertEquals(8476, calculator.between(PrimeMeridian, Chicago, 6500.0));
+    }
+
     //TODO - add distances tests from classmates we chose
 }
