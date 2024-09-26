@@ -60,8 +60,6 @@ public class TestCosinesCalculator {
     final static double earthRadiusMi = 3958.8; 
     final static double smallRadius =1.56786e-16;
     final static double largeRadius= 1.56786e16; 
-    // TODO Small radius
-    // TODO Large radius
 
     // declare calculator object to call between method from
     CosinesCalculator calculator = new CosinesCalculator();
@@ -72,7 +70,7 @@ public class TestCosinesCalculator {
     public void testSamePlaceDistanceCosines() {
         assertEquals(0, calculator.between(origin, origin, earthRadiusMi)); 
     } 
-    //test for radius zero
+
     @Test
     @DisplayName("ilse2004: Distance from anywhere to anywhere with Radius zero should be zero")
     public void testingLargeValuesRadZeroCos(){
@@ -97,29 +95,18 @@ public class TestCosinesCalculator {
     public void testingLargeValuesRadZero(){
         assertEquals(0 , calculator.between(lilDiomede, BigDiomede, zeroRadius));
     }
-    //small radius test
     @Test
     @DisplayName("ilse2004: Distance from America to India should be 1.35754e-16 with small radius")
     public void TestingSmallRadius() {
         long expectedDistance = (long) 1.35754e-16; 
         assertEquals(expectedDistance, calculator.between(america, india, smallRadius)); 
     }
-
     @Test
     @DisplayName("ilse2004: Distance from Alaska to Argentina should be 33533478473545420")
     public void TestLargeRadiusCos() {
         long expectedLargeDistanceCos = (long) 33533478473545420L; 
         assertEquals(expectedLargeDistanceCos, calculator.between(alaska, argentina, largeRadius)); 
     }
-
-    //large radius test
-    //tried this but its failing, gonna double check math
-    // @Test
-    // @DisplayName("ilse2004: Distance from northEast to northWest should be 2.4627381989e16 ")
-    // public void testNEtoNWBigRadius() {
-    //     long expectedLargeDistance= (long) 2.4627381989e16;
-    //     assertEquals(expectedLargeDistance, calculator.between(northEast, northWest, largeRadius)); 
-    // }
 
     @Test
     @DisplayName("tgdallas: adding classmates test case from cesar16.json")

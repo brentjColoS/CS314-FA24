@@ -46,7 +46,6 @@ public class TestVincentyCalculator {
     final Geo indianOcean = new Geo(-45.0, 45.0);
     final Geo alaska = new Geo(61.216409, -149.605546); 
     final Geo argentina = new Geo(-40.811363, -65.095148);
-
     final Geo foCo = new Geo(40.58679, -105.08071); 
     final Geo boCo = new Geo(40.01429, -105.27328); 
     final Geo evergreenOne = new Geo(39.63328, -105.32023);
@@ -146,5 +145,4 @@ public class TestVincentyCalculator {
         assertEquals(65667027, calculator.between(indianOcean, origin, 62707392));
     }
 
-    //TODO - add disatances tests from classmates we chose
 }
