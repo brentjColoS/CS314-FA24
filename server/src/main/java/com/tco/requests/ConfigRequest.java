@@ -1,7 +1,7 @@
 package com.tco.requests;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,6 +36,14 @@ public class ConfigRequest extends Request {
 
     public String getServerName() {
         return serverName;
+    }
+
+    public List<String> getFeatures() {
+        return features;
+    }
+
+    public List<String> getFormulae() {
+        return formulae;
     }
 
     public boolean validFeature(String feature){
