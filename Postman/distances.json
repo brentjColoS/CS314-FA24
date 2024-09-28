@@ -266,6 +266,58 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "ilse2004: ilse2004 test distances",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3cecb1fb-c54b-47a0-9266-717803d3319c",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const responseDistances = pmResponse.distances;",
+							"const distances = [9199,7332,9663,8202];",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Distances array is correct\", function () {",
+							"    pm.expect(responseDistances).to.eql(distances);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "3e6bbbc0-c7d3-46d0-bf54-49a3fc37cf16",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\": \"distances\",\n  \"places\":\n  [\n    {\n      \"name\": \"Hong Kong\",\n      \"latitude\": \"22.3193\",\n      \"longitude\": \"114.16936\"\n    },\n    {\n      \"name\": \"Vancouver, Canada\",\n      \"latitude\": \"49.282729\",\n      \"longitude\": \"-123.120738\"\n    },\n    {\n      \"name\": \"Lima, Peru\",\n      \"latitude\": \"-12.046374\",\n      \"longitude\": \"-77.042793\"\n    },\n    {\n      \"name\": \"Auckland, New Zealand\",\n      \"latitude\": \"-36.84846\",\n      \"longitude\": \"174.763336\"\n    }\n  ],\n  \"earthRadius\": 5717,\n  \"formula\": \"haversine\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
