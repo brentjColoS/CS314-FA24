@@ -24,7 +24,7 @@ public class DistancesRequest extends Request {
 
     public void buildDistances() {
         // if places has more than one place, build distances list
-        if (places.size() > 1) {
+        if (places.size() > 0) {
             // Find which calculator to use
             DistanceCalculator calculator = buildCalculator();
 
