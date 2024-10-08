@@ -8,6 +8,16 @@ import com.tco.misc.CosinesCalculator;
 public class CalculatorFactory {
 
     public DistanceCalculator get (String formula) {
-        return null;
+        // return proper calculator from formula
+        String formattedFormula = formula.toLowerCase();
+        if (formattedFormula.contains("vincenty")) {
+            return new VincentyCalculator();
+        } else if (formattedFormula.contains("haversine")) {
+            return new HaversineCalculator();
+        } else if (formattedFormula.contains("cosine")) {
+            return new CosinesCalculator();
+        } else { // default to Vincenty
+            return new VincentyCalculator();
+        }
     }
 }
