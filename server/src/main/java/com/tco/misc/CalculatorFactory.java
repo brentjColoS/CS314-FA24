@@ -7,7 +7,7 @@ import com.tco.misc.CosinesCalculator;
 
 public class CalculatorFactory {
 
-    public DistanceCalculator get (String formula) {
+    public static DistanceCalculator get (String formula) {
         // return proper calculator from formula
         String formattedFormula = formula.toLowerCase();
         if (formattedFormula.contains("vincenty")) {

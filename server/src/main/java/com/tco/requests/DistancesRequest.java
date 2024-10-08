@@ -25,8 +25,8 @@ public class DistancesRequest extends Request {
     public void buildDistances() {
         // if places has more than one place, build distances list
         if (places.size() > 0) {
-            // Find which calculator to use
-            DistanceCalculator calculator = buildCalculator();
+            // Find which calculator to use with CalculatorFactory get method
+            DistanceCalculator calculator = CalculatorFactory.get(formula);
 
             // For place in places call calculator.between on that place and the next
             // and add to distances
@@ -35,24 +35,6 @@ public class DistancesRequest extends Request {
             }
             // Add distance between last place and first
             distances.add(calculator.between(places.get(places.size() - 1), places.get(0), earthRadius));
-        }
-    }
-
-    public DistanceCalculator buildCalculator() {
-        // Formula switch case
-        String formattedFormula = formula.toLowerCase();
-        if (formattedFormula.contains("vincenty")) {
-            log.info("Using Vincenty for distance calculations.");
-            return new VincentyCalculator();
-        } else if (formattedFormula.contains("haversine")) {
-            log.info("Using Haversine for distance calculations.");
-            return new HaversineCalculator();
-        } else if (formattedFormula.contains("cosine")) {
-            log.info("Using Cosines for distance calculations.");
-            return new CosinesCalculator();
-        } else {
-            log.warn("Unknown formula input '{}', defaulting to Vincenty.", formula);
-            return new VincentyCalculator();
         }
     }
 
