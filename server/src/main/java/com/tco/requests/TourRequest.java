@@ -11,7 +11,6 @@ public class TourRequest extends Request{
     private String formula;
     private Places places;
     private Double earthRadius;
-    private Distances distances;
     private Double response;
     //private TourRequest tour;
 
@@ -20,8 +19,8 @@ public class TourRequest extends Request{
         log.trace("buildResponse -> {}", this);
     }
 
-    public void buildTour(Distances distances) {
-        
+    public void buildTour() {
+      
     }
 
 }
