@@ -6,11 +6,21 @@ import org.slf4j.LoggerFactory;
 
 public class TourRequest extends Request{
 
-  private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
+    private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
-  @Override
-    public void buildResponse() {        
+    private String formula;
+    private Places places;
+    private Double earthRadius;
+    private Double response;
+    //private TourRequest tour;
+
+    @Override
+    public void buildResponse() {
         log.trace("buildResponse -> {}", this);
     }
-  
+
+    public void buildTour() {
+      
+    }
+
 }
