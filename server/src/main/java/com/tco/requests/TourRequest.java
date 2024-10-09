@@ -23,4 +23,18 @@ public class TourRequest extends Request{
       
     }
 
+    // creating getters for all variables
+    public String getFormula(){
+        return formula;
+    }
+    public Places getPlaces(){
+        return places;
+    }
+    public Double getEarthRadius(){
+        return earthRadius;
+    }
+    public Double getResponse(){
+        return response;
+    }
+
 }
