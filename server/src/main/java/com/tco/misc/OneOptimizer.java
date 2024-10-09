@@ -13,7 +13,8 @@ public class OneOptimizer extends TourConstruction {
         // initialize placesCount, Place[] placesArray from Places, boolean[] of visited indices,
         // route for final Places
         int placesCount = places.size();
-        Place[] placesArray = (Place[]) places.toArray();
+        Place[] placesArray = new Place[placesCount];
+        placesArray = places.toArray(placesArray);
         boolean[] visited = new boolean[placesCount];
         Places route = new Places();
         // set current Place, mark visited, add to final route
