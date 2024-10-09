@@ -12,10 +12,10 @@ public class TourRequest extends Request{
     private Places places;
     private Double earthRadius;
     private Double response;
+    //private TourRequest tour;
 
     @Override
     public void buildResponse() {
-        buildTour();
         log.trace("buildResponse -> {}", this);
     }
 
