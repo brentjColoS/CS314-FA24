@@ -16,12 +16,12 @@ public class TourRequest extends Request{
 
     @Override
     public void buildResponse() {
+        TourConstruction optimizer = OptimizerFactory.get(places.size(), response);
+        this.places = optimizer.construct(places, earthRadius, formula, response);
         log.trace("buildResponse -> {}", this);
     }
 
-    public void buildTour() {
-      
-    }
+    // Methods below here will not be used except within testing
 
     // creating getters for all variables
     public String getFormula(){
