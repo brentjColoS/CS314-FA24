@@ -21,6 +21,7 @@ public class ConfigRequest extends Request {
         formulae = new ArrayList<>(); 
         features.add("config");
         features.add("distances");
+        features.add("tour");
         formulae.add("vincenty");
         formulae.add("haversine");
         formulae.add("cosines"); 
