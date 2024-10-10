@@ -14,12 +14,13 @@
 					"script": {
 						"id": "c2630080-6e74-468a-9a26-646b46aac786",
 						"exec": [
-							"pm.test(\"Response is HTTP400 status\", () => {",
-							"    pm.response.to.have.status(400);",
+							"pm.test(\"tlthomas: Response is HTTP200 status\", () => {",
+							"    pm.response.to.have.status(200);",
 							"});",
 							""
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -32,7 +33,205 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"tour\"\n}",
+					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 3959.0,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\":\"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\", \"notes\":\"The big city\"},\n                      {\"name\":\"Boulder\", \"latitude\": \"40.0\", \"longitude\": \"-105.4\", \"notes\":\"Home of CU\"},\n                      {\"name\":\"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\", \"notes\":\"Home of CSU\"}]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tlthomas: Test 10 places in same state",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "79d4958b-3673-4fe0-aca7-a756ef0b0cec",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const tour = pmResponse.tour;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"let expectedPlaces = ",
+							"                    [{\"name\": \"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},",
+							"                    {\"name\": \"Boulder\", \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},",
+							"                    {\"name\": \"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},",
+							"                    {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"},",
+							"                    {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},",
+							"                    {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},",
+							"                    {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},",
+							"                    {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},",
+							"                    {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},",
+							"                    {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"}]",
+							"",
+							"pm.test(\"Tour gave correct order\", function() {",
+							"    for (let i = 0; i < pmResponse.places.length; i++) {",
+							"        pm.expect(pmResponse.places[i].name).to.eql(expectedPlaces[i].name); ",
+							"    }",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "e4e12ef6-a13a-4ef7-a417-74ba32a199e0",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 1000,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\":\"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},\n                      {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"},\n                      {\"name\":\"Boulder\",      \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},\n                      {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},\n                      {\"name\":\"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},\n                      {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},\n                      {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},\n                      {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},\n                      {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},\n                      {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"}]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tlthomas: Test 10 places in same country",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "cfc5ec23-f2f4-4a63-a446-a6b55085847f",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"let expectedPlaces = ",
+							"[{\"name\":\"Denver, Colorado\",\"latitude\": \"39.74\", \"longitude\": \"-105.36\"},",
+							"                      {\"name\":\"Moab, Utah\", \"latitude\": \"38.54\", \"longitude\": \"-109.36\"},",
+							"                      {\"name\": \"Las Vegas, Nevada\", \"latitude\": \"36.28\", \"longitude\": \"-113.41\"},",
+							"                      {\"name\":\"San Francisco, California\", \"latitude\": \"37.89\", \"longitude\": \"-119.16\"},",
+							"                      {\"name\": \"Bozeman, Montana\", \"latitude\": \"45.68\", \"longitude\": \"-110.29\"},",
+							"                      {\"name\": \"Minneapolis, Minnesota\", \"latitude\": \"45.12\", \"longitude\": \"-94.73\"},",
+							"                      {\"name\": \"Chicago, Illinois\", \"latitude\": \"41.84\", \"longitude\": \"-86.20\"},",
+							"                      {\"name\": \"Brooklyn, New York\", \"latitude\": \"40.69\", \"longitude\": \"-73.94\"},",
+							"                      {\"name\": \"Pensacola, Florida\", \"latitude\": \"30.46\", \"longitude\": \"-87.48\"},",
+							"                      {\"name\": \"New Orlean, Louisiana\", \"latitude\": \"29.84\", \"longitude\": \"-88.66\"}",
+							"                      ]",
+							"               ",
+							"pm.test(\"Tour gave correct order\", function() {",
+							"    for (let i = 0; i < pmResponse.places.length; i++) {",
+							"        pm.expect(pmResponse.places[i].name).to.eql(expectedPlaces[i].name); ",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "a419ccbb-8683-4355-94f4-e4b521e18b1b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 3959.0,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\":\"Denver, Colorado\",\"latitude\": \"39.74\", \"longitude\": \"-105.36\"},\n                      {\"name\": \"Pensacola, Florida\", \"latitude\": \"30.46\", \"longitude\": \"-87.48\"},\n                      {\"name\":\"Moab, Utah\", \"latitude\": \"38.54\", \"longitude\": \"-109.36\"},\n                      {\"name\": \"Brooklyn, New York\", \"latitude\": \"40.69\", \"longitude\": \"-73.94\"},\n                      {\"name\":\"San Francisco, California\", \"latitude\": \"37.89\", \"longitude\": \"-119.16\"},\n                      {\"name\": \"New Orlean, Louisiana\", \"latitude\": \"29.84\", \"longitude\": \"-88.66\"},\n                      {\"name\": \"Chicago, Illinois\", \"latitude\": \"41.84\", \"longitude\": \"-86.20\"},\n                      {\"name\": \"Bozeman, Montana\", \"latitude\": \"45.68\", \"longitude\": \"-110.29\"},\n                      {\"name\": \"Las Vegas, Nevada\", \"latitude\": \"36.28\", \"longitude\": \"-113.41\"},\n                      {\"name\": \"Minneapolis, Minnesota\", \"latitude\": \"45.12\", \"longitude\": \"-94.73\"}]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tlthomas: Test 10 places in the world",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "bfce6fa7-90c8-45e5-9d01-5e13defb3bff",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"let expectedPlaces = ",
+							"",
+							"[{\"name\":\"Colorado, USA\", \"latitude\": \"39.34\", \"longitude\": \"-105.57\"},",
+							"{\"name\": \"Ontario, Canada\", \"latitude\": \"51.59\", \"longitude\": \"-86.59\"},",
+							"                      {\"name\": \"Edinburgh, Scotland\", \"latitude\": \"55.96\", \"longitude\": \"-2.91\"},",
+							"                      {\"name\": \"Paris, France\", \"latitude\": \"48.91\", \"longitude\": \"2.94\"},",
+							"                      {\"name\": \"Mumbai, India\", \"latitude\": \"19.36\", \"longitude\": \"72.28\"},",
+							"                      {\"name\": \"Cape Town, South Africa\", \"latitude\": \"-33.86\", \"longitude\": \"19.22\"},",
+							"                      {\"name\": \"Lima, Peru\", \"latitude\": \"-12.06\", \"longitude\": \"-76.85\"},",
+							"                      {\"name\": \"Bogota, Colombia\", \"latitude\": \"4.77\", \"longitude\": \"-73.22\"},",
+							"                      {\"name\":\"Aukland, New Zealand\", \"latitude\": \"-36.81\", \"longitude\": \"175.49\"},",
+							"                      {\"name\":\"Melbourne, Australia\", \"latitude\": \"-37.85\", \"longitude\": \"145.42\"}]",
+							"               ",
+							"pm.test(\"Tour gave correct order\", function() {",
+							"    for (let i = 0; i < pmResponse.places.length; i++) {",
+							"        pm.expect(pmResponse.places[i].name).to.eql(expectedPlaces[i].name); ",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "0556ba30-48fd-4e4a-b43c-93864f9a4fc6",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 1000,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\":\"Colorado, USA\", \"latitude\": \"39.34\", \"longitude\": \"-105.57\"},\n                      {\"name\": \"Edinburgh, Scotland\", \"latitude\": \"55.96\", \"longitude\": \"-2.91\"},\n                      {\"name\":\"Melbourne, Australia\", \"latitude\": \"-37.85\", \"longitude\": \"145.42\"},\n                      {\"name\": \"Bogota, Colombia\", \"latitude\": \"4.77\", \"longitude\": \"-73.22\"},\n                      {\"name\":\"Aukland, New Zealand\", \"latitude\": \"-36.81\", \"longitude\": \"175.49\"},\n                      {\"name\": \"Cape Town, South Africa\", \"latitude\": \"-33.86\", \"longitude\": \"19.22\"},\n                      {\"name\": \"Ontario, Canada\", \"latitude\": \"51.59\", \"longitude\": \"-86.59\"},\n                      {\"name\": \"Lima, Peru\", \"latitude\": \"-12.06\", \"longitude\": \"-76.85\"},\n                      {\"name\": \"Paris, France\", \"latitude\": \"48.91\", \"longitude\": \"2.94\"},\n                      {\"name\": \"Mumbai, India\", \"latitude\": \"19.36\", \"longitude\": \"72.28\"}]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
