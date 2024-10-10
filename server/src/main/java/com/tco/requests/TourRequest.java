@@ -15,7 +15,6 @@ public class TourRequest extends Request{
     private Places places;
     private Double earthRadius;
     private Double response;
-    private long speed;
 
     @Override
     public void buildResponse() {
@@ -44,7 +43,7 @@ public class TourRequest extends Request{
     public Double getResponse(){
         return response;
     }
-    public long getSpeed(){
-        return speed;
-    }
+    // public long getSpeed(){
+    //     return speed;
+    // }
 }
