@@ -1,13 +1,46 @@
 package com.tco.misc;
 
-// importing junit testing things
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 
 
 public class TestCalculatorFactory {
 
     // Tests to make sure DistanceCalculator returns the correct formula instances
+    
+    @Test
+    @DisplayName("tlthomas: Returned formula instance should be vincenty")
+    public void testVincentyCalculatorGet() {
+        DistanceCalculator calculator = CalculatorFactory.get("vincenty"); 
+        DistanceCalculator calculatorUppercase = CalculatorFactory.get("Vincenty"); 
+        DistanceCalculator calculatorCaps = CalculatorFactory.get("VINCENTY"); 
+        assertTrue(calculator instanceof VincentyCalculator); 
+        assertTrue(calculatorUppercase instanceof VincentyCalculator);
+        assertTrue(calculatorCaps instanceof VincentyCalculator); 
+    }
 
+    @Test
+    @DisplayName("tlthomas: Returned formula instance should be haversine")
+    public void testHaversineCalculatorGet() {
+        DistanceCalculator calculator = CalculatorFactory.get("haversine"); 
+        DistanceCalculator calculatorUppercase = CalculatorFactory.get("Haversine"); 
+        DistanceCalculator calculatorCaps = CalculatorFactory.get("HAVERSINE"); 
+        assertTrue(calculator instanceof HaversineCalculator); 
+        assertTrue(calculatorUppercase instanceof HaversineCalculator);
+        assertTrue(calculatorCaps instanceof HaversineCalculator); 
+    }
+
+    @Test
+    @DisplayName("tlthomas: Returned formula instance should be cosines")
+    public void testCosinesCalculatorGet() {
+        DistanceCalculator calculator = CalculatorFactory.get("cosines"); 
+        DistanceCalculator calculatorUppercase = CalculatorFactory.get("Cosines");
+        DistanceCalculator calculatorCaps = CalculatorFactory.get("COSINES");  
+        assertTrue(calculator instanceof CosinesCalculator); 
+        assertTrue(calculatorUppercase instanceof CosinesCalculator);
+        assertTrue(calculatorCaps instanceof CosinesCalculator); 
+    }
+
+    // Testing TODO's: null and empty string
 }
