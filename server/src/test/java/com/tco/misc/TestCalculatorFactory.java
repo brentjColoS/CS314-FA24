@@ -42,5 +42,13 @@ public class TestCalculatorFactory {
         assertTrue(calculatorCaps instanceof CosinesCalculator); 
     }
 
-    // Testing TODO's: null and empty string
+    @Test
+    @DisplayName("pbraford: null formula returns vincenty")
+    public void testNullCalculatorGet() {
+        DistanceCalculator calculator = CalculatorFactory.get(null);
+        assertTrue(calculator instanceof VincentyCalculator);
+    }
+
+    // Testing TODO's: empty string
+
 }
