@@ -18,12 +18,13 @@ public class TourRequest extends Request{
 
     @Override
     public void buildResponse() {
+        long speed;
         Instant start = Instant.now();
         TourConstruction optimizer = OptimizerFactory.get(places.size(), response);
         this.places = optimizer.construct(places, earthRadius, formula, response);
         Instant end = Instant.now();
         Duration timeElapsed = Duration.between(start, end);
-        this.speed = timeElapsed.toMillis();
+        speed = timeElapsed.toMillis();
         log.info("Time elapsed: {} milliseconds", speed);
         log.trace("buildResponse -> {}", this);
     }
