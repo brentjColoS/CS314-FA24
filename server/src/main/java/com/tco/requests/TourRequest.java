@@ -1,13 +1,11 @@
 package com.tco.requests;
+import com.tco.misc.*;
+
 import java.time.Duration;
 import java.time.Instant;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import com.tco.misc.OptimizerFactory;
-import com.tco.misc.Places;
-import com.tco.misc.TourConstruction;
 
 public class TourRequest extends Request{
 
