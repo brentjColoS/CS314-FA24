@@ -42,7 +42,7 @@ public class DistancesRequest extends Request {
 
     public DistancesRequest() {
         this.requestType = "distances";
-        this.formula = "vincenty";
+        this.formula = null;
         this.places = new Places();
         this.earthRadius = 10000.0;
         this.distances = new Distances();
