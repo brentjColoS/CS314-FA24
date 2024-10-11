@@ -31,6 +31,23 @@ public class TourRequest extends Request{
 
     // Methods below here will not be used except within testing
 
+    // constructors
+    public TourRequest() {
+        this.requestType = "tour";
+        this.formula = "vincenty";
+        this.places = new Places();
+        this.earthRadius = 1.0;
+        this.response = 1.0;
+    }
+
+    public TourRequest(String formula, Places places, double earthRadius, double response) {
+        this.requestType = "tour";
+        this.formula = formula;
+        this.places = places;
+        this.earthRadius = earthRadius;
+        this.response = response;
+    }
+
     // creating getters for all variables
     public String getFormula(){
         return formula;
