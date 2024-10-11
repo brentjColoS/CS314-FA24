@@ -17,7 +17,6 @@ public class DistancesRequest extends Request {
 
     @Override
     public void buildResponse() {        
-        distances = new Distances();
         buildDistances();
         log.trace("buildResponse -> {}", this);
     }
