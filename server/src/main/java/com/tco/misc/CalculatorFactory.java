@@ -7,7 +7,7 @@ import com.tco.misc.CosinesCalculator;
 
 public class CalculatorFactory {
 
-    public static DistanceCalculator get (String formula) {
+    public static DistanceCalculator get (String formula) throws BadRequestException {
         // return proper calculator from formula
         
         if (formula != null) {
@@ -19,7 +19,7 @@ public class CalculatorFactory {
             } else if (formattedFormula.contains("cosine")) {
                 return new CosinesCalculator();
             } else {
-                return new VincentyCalculator();
+                throw new BadRequestException();
             }
         } else {
             return new VincentyCalculator();
