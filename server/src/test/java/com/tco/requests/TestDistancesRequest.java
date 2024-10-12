@@ -32,9 +32,9 @@ public class TestDistancesRequest {
     }
 
     @Test
-    @DisplayName("pbraford: Default formula is \"vincenty\"")
+    @DisplayName("pbraford: Formula is null when none is given")
     public void testFormula() {
-        assertEquals("vincenty", dist.getFormula());
+        assertEquals(null, dist.getFormula());
     }
 
     @Test
