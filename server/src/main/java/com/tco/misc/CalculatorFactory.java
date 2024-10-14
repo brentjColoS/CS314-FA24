@@ -12,15 +12,7 @@ public class CalculatorFactory {
         
         if (formula != null) {
             String formattedFormula = formula.toLowerCase();
-            if (formattedFormula.contains("vincenty")) {
-                return new VincentyCalculator();
-            } else if (formattedFormula.contains("haversine")) {
-                return new HaversineCalculator();
-            } else if (formattedFormula.contains("cosine")) {
-                return new CosinesCalculator();
-            } else {
-                throw new BadRequestException();
-            }
+            return checkFormulaReturnCalc(formattedFormula);
         } else {
             return new VincentyCalculator();
         }
@@ -31,18 +23,16 @@ public class CalculatorFactory {
         return formattedFormula;
     }
 
-    public static DistanceCalculator checkFormulaReturnCalc(String formattedFormula) {
-
+    public static DistanceCalculator checkFormulaReturnCalc(String formattedFormula) throws BadRequestException{
         if (formattedFormula.contains("vincenty")) {
-            return returnVinCalc();
+            return new VincentyCalculator();
         } else if (formattedFormula.contains("haversine")) {
-            return returnHavCalc();
+            return new HaversineCalculator();
         } else if (formattedFormula.contains("cosine")) {
-            return returnCosCalc();
+            return new CosinesCalculator();
         } else {
-            return returnVinCalc();
+            throw new BadRequestException();
         }
-
     }
 
     public static DistanceCalculator returnVinCalc() {
