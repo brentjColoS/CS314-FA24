@@ -23,6 +23,30 @@ public abstract class TourConstruction {
         visited[0] = true;
         route.add(current);
         // loop through total amount of places
+        /* for (int i = 1; i < placesCount; i++) {
+            int nearestIndex = -1;
+            long nearestDist = Long.MAX_VALUE;
+            // loop through each place not in visited to find nearest neighbor
+            for (int j = 0; j < placesCount; j++) {
+                if (!visited[j]) {
+                    long currDist = calculator.between(current, placesArray[j], radius);
+                    if (currDist < nearestDist) {
+                        nearestIndex = j;
+                        nearestDist = currDist;
+                    }
+                }
+            }
+            // add nearest neighbor to final route, visited, and set as new current
+            route.add(placesArray[nearestIndex]);
+            visited[nearestIndex] = true;
+            current = placesArray[nearestIndex];
+        } */
+        return loopThroughPlaces(calculator, route, placesArray, placesCount, current, visited, radius);
+    }
+
+    public void improve() {}
+
+    public Places loopThroughPlaces(DistanceCalculator calculator, Places route, Place[] placesArray, int placesCount, Place current, boolean[] visited, double radius) {
         for (int i = 1; i < placesCount; i++) {
             int nearestIndex = -1;
             long nearestDist = Long.MAX_VALUE;
@@ -44,6 +68,6 @@ public abstract class TourConstruction {
         return route;
     }
 
-    public void improve() {}
+    
 
 }
