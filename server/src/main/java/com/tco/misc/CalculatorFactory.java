@@ -25,11 +25,11 @@ public class CalculatorFactory {
 
     public static DistanceCalculator checkFormulaReturnCalc(String formattedFormula) throws BadRequestException{
         if (formattedFormula.contains("vincenty")) {
-            return new VincentyCalculator();
+            return new returnVinCalc();
         } else if (formattedFormula.contains("haversine")) {
-            return new HaversineCalculator();
+            return new returnHavCalc();
         } else if (formattedFormula.contains("cosine")) {
-            return new CosinesCalculator();
+            return new returnCosCalc();
         } else {
             throw new BadRequestException();
         }
