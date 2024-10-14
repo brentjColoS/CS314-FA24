@@ -1,7 +1,9 @@
 export function latLngToText(latLng, precision = 2) {
 	const lat = latLng?.lat ?? latLng?.latitude;
 	const lng = latLng?.lng ?? latLng?.longitude;
-    return latLng && lat !== undefined && lng !== undefined ? `${lat.toFixed(precision)}°${evaluateLat(lat)}, ${lng.toFixed(precision)}°${evaluateLng(lng)}` : "";
+	let latitude = "latitude";
+	let longitude = "longitude";
+    return latLng && lat !== undefined && lng !== undefined ? `${lat.toFixed(precision)}°${evaluateCoordinate(lat, latitude)}, ${lng.toFixed(precision)}°${evaluateCoordinate(lng, longitude)}` : "";
 }
 
 export function placeToLatLng(place) {
@@ -12,22 +14,21 @@ export function latLngToPlace(latLng) {
     return latLng && latLng.lat !== undefined && latLng.lng !== undefined ? { latitude: latLng.lat.toString(), longitude: latLng.lng.toString() } : latLng;
 }
 
-function evaluateLat(lat) {
-	if (lat > 0) {
-		return 'N';
-	} else if (lat < 0) {
-		return 'S';
-	} else {
-		return '';
+function evaluateCoordinate(value, type) {
+	// Check if the type is 'lat' for latitude or 'lng' for longitude
+	if (type === 'latitude') {
+			if (value > 0) {
+					return 'N';
+			} else if (value < 0) {
+					return 'S';
+			}
+	} else if (type === 'longitude') {
+			if (value > 0) {
+					return 'E';
+			} else if (value < 0) {
+					return 'W';
+			}
 	}
-}
-
-function evaluateLng(lng) {
-	if (lng > 0) {
-		return 'E';
-	} else if (lng < 0) {
-		return 'W';
-	} else {
-		return '';
-	}
+	// Return an empty string if value is 0 or type is invalid
+	return '';
 }
