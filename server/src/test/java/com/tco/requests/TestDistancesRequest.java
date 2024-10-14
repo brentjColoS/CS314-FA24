@@ -19,7 +19,7 @@ public class TestDistancesRequest {
     Places places;
 
     @BeforeEach
-    public void createConfigurationForTestCases() {
+    public void createConfigurationForTestCases() throws BadRequestException {
         dist = new DistancesRequest();
         dist.buildResponse();
     }
