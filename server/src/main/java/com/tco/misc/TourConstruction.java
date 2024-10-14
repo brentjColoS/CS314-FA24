@@ -1,4 +1,5 @@
 package com.tco.misc;
+import com.tco.misc.BadRequestException;
 
 public abstract class TourConstruction {
 
@@ -7,7 +8,7 @@ public abstract class TourConstruction {
     this implementation can be changed to run for every possible starting place and find which
     final route is shortest
     */
-    public Places construct (Places places, double radius, String formula, double response) {
+    public Places construct (Places places, double radius, String formula, double response) throws BadRequestException{
         // initialize proper calculator
         DistanceCalculator calculator = CalculatorFactory.get(formula);
         // initialize placesCount, Place[] placesArray from Places, boolean[] of visited indices,
