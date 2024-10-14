@@ -11,7 +11,7 @@ public class CalculatorFactory {
         // return proper calculator from formula
         
         if (formula != null) {
-            String formattedFormula = formula.toLowerCase();
+            String formattedFormula = formatString(formula);
             if (formattedFormula.contains("vincenty")) {
                 return new VincentyCalculator();
             } else if (formattedFormula.contains("haversine")) {
@@ -25,4 +25,10 @@ public class CalculatorFactory {
             return new VincentyCalculator();
         }
     }
+
+    public static String formatString(String formula) {
+        String formattedFormula = formula.toLowerCase();
+        return formattedFormula;
+    }
+
 }
