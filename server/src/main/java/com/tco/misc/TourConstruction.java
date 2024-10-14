@@ -2,7 +2,6 @@ package com.tco.misc;
 
 public abstract class TourConstruction {
 
-    public abstract Places construct(Places places, double radius, String formula, double response) throws BadRequestException ;
     /*
     implements nearest neighbor and returns reordered Places starting from first place
     this implementation can be changed to run for every possible starting place and find which
