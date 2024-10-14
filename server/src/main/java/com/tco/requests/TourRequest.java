@@ -17,7 +17,7 @@ public class TourRequest extends Request{
     private Double response;
 
     @Override
-    public void buildResponse() {
+    public void buildResponse() throws BadRequestException {
         long speed;
         Instant start = Instant.now();
         TourConstruction optimizer = OptimizerFactory.get(places.size(), response);
