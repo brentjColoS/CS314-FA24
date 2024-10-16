@@ -2,47 +2,4 @@ package com.tco.misc;
 
 public class OneOptimizer extends TourConstruction {
     
-    /*
-    implements nearest neighbor and returns reordered Places starting from first place
-    this implementation can be changed to run for every possible starting place and find which
-    final route is shortest
-    */
-    public Places construct (Places places, double radius, String formula, double response) {
-        // initialize proper calculator
-        DistanceCalculator calculator = CalculatorFactory.get(formula);
-        // initialize placesCount, Place[] placesArray from Places, boolean[] of visited indices,
-        // route for final Places
-        //int placesCount = places.size();
-        Place[] placesArray = new Place[places.size()];
-        placesArray = places.toArray(placesArray);
-        boolean[] visited = new boolean[places.size()];
-        Places route = new Places();
-        // set current Place, mark visited, add to final route
-        Place current = placesArray[0];
-        visited[0] = true;
-        route.add(current);
-        // loop through total amount of places
-        for (int i = 1; i < places.size(); i++) {
-            int nearestIndex = -1;
-            long nearestDist = Long.MAX_VALUE;
-            // loop through each place not in visited to find nearest neighbor
-            for (int j = 0; j < places.size(); j++) {
-                if (!visited[j]) {
-                    long currDist = calculator.between(current, placesArray[j], radius);
-                    if (currDist < nearestDist) {
-                        nearestIndex = j;
-                        nearestDist = currDist;
-                    }
-                }
-            }
-            // add nearest neighbor to final route, visited, and set as new current
-            route.add(placesArray[nearestIndex]);
-            visited[nearestIndex] = true;
-            current = placesArray[nearestIndex];
-        }
-        return route;
-    }
-
-    public void improve () {}
-
 }

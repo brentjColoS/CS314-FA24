@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import com.tco.misc.Places;
 import com.tco.misc.Place;
 import com.tco.misc.Distances;
+import com.tco.misc.BadRequestException;
 
 public class TestDistancesRequest {
 
@@ -19,7 +20,7 @@ public class TestDistancesRequest {
     Places places;
 
     @BeforeEach
-    public void createConfigurationForTestCases() {
+    public void createConfigurationForTestCases() throws BadRequestException {
         dist = new DistancesRequest();
         dist.buildResponse();
     }
@@ -32,9 +33,9 @@ public class TestDistancesRequest {
     }
 
     @Test
-    @DisplayName("pbraford: Default formula is \"vincenty\"")
+    @DisplayName("pbraford: Formula is null when none is given")
     public void testFormula() {
-        assertEquals("vincenty", dist.getFormula());
+        assertEquals(null, dist.getFormula());
     }
 
     @Test

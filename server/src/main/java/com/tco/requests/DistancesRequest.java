@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.tco.misc.*;
+import com.tco.misc.BadRequestException;
 
 public class DistancesRequest extends Request {
 
@@ -16,12 +17,12 @@ public class DistancesRequest extends Request {
     private Distances distances;
 
     @Override
-    public void buildResponse() {        
+    public void buildResponse() throws BadRequestException {        
         buildDistances();
         log.trace("buildResponse -> {}", this);
     }
 
-    public void buildDistances() {
+    public void buildDistances() throws BadRequestException {
         // if places has more than one place, build distances list
         if (places.size() > 0) {
             // Find which calculator to use with CalculatorFactory get method
@@ -42,7 +43,7 @@ public class DistancesRequest extends Request {
 
     public DistancesRequest() {
         this.requestType = "distances";
-        this.formula = "vincenty";
+        this.formula = null;
         this.places = new Places();
         this.earthRadius = 10000.0;
         this.distances = new Distances();

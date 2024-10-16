@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.tco.misc.BadRequestException;
 
 public class TestCalculatorFactory {
 
@@ -11,7 +12,7 @@ public class TestCalculatorFactory {
     
     @Test
     @DisplayName("tlthomas: Returned formula instance should be vincenty")
-    public void testVincentyCalculatorGet() {
+    public void testVincentyCalculatorGet() throws BadRequestException {
         DistanceCalculator calculator = CalculatorFactory.get("vincenty"); 
         DistanceCalculator calculatorUppercase = CalculatorFactory.get("Vincenty"); 
         DistanceCalculator calculatorCaps = CalculatorFactory.get("VINCENTY"); 
@@ -22,7 +23,7 @@ public class TestCalculatorFactory {
 
     @Test
     @DisplayName("tlthomas: Returned formula instance should be haversine")
-    public void testHaversineCalculatorGet() {
+    public void testHaversineCalculatorGet() throws BadRequestException {
         DistanceCalculator calculator = CalculatorFactory.get("haversine"); 
         DistanceCalculator calculatorUppercase = CalculatorFactory.get("Haversine"); 
         DistanceCalculator calculatorCaps = CalculatorFactory.get("HAVERSINE"); 
@@ -33,7 +34,7 @@ public class TestCalculatorFactory {
 
     @Test
     @DisplayName("tlthomas: Returned formula instance should be cosines")
-    public void testCosinesCalculatorGet() {
+    public void testCosinesCalculatorGet() throws BadRequestException {
         DistanceCalculator calculator = CalculatorFactory.get("cosines"); 
         DistanceCalculator calculatorUppercase = CalculatorFactory.get("Cosines");
         DistanceCalculator calculatorCaps = CalculatorFactory.get("COSINES");  
@@ -44,8 +45,23 @@ public class TestCalculatorFactory {
 
     @Test
     @DisplayName("pbraford: null formula returns vincenty")
-    public void testNullCalculatorGet() {
+    public void testNullCalculatorGet() throws BadRequestException {
         DistanceCalculator calculator = CalculatorFactory.get(null);
+        assertTrue(calculator instanceof VincentyCalculator);
+    }
+
+    @Test
+    @DisplayName("brentj: throw BadRequestException for unknown formulas")
+    public void testGetUnknownFormula() throws BadRequestException {
+        Exception exception = assertThrows(BadRequestException.class, () -> {
+            CalculatorFactory.get("unknown");
+        });
+    }
+
+    @Test
+    @DisplayName("brentj: case insensitive reading")
+    public void testCaseInsensitivity() throws BadRequestException {
+        DistanceCalculator calculator = CalculatorFactory.get("vInCenTY");
         assertTrue(calculator instanceof VincentyCalculator);
     }
 
