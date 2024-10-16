@@ -50,6 +50,15 @@ public class TestCalculatorFactory {
         assertTrue(calculator instanceof VincentyCalculator);
     }
 
+    @Test
+    @DisplayName("brentj: throw BadRequestException for unknown formulas")
+    public void testGetUnknownFormula() throws BadRequestException {
+        Exception exception = assertThrows(BadRequestException.class, () -> {
+            CalculatorFactory.get("unknown");
+        });
+        assertEquals("Unknown formula: unknown", exception.getMessage());
+    }
+
     // Testing TODO's: empty string
 
 }
