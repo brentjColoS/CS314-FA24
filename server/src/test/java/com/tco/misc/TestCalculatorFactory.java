@@ -58,6 +58,13 @@ public class TestCalculatorFactory {
         });
     }
 
+    @Test
+    @DisplayName("brentj: case insensitive reading")
+    public void testCaseInsensitivity() throws BadRequestException {
+        DistanceCalculator calculator = CalculatorFactory.get("vInCenTY");
+        assertTrue(calculator instanceof VincentyCalculator);
+    }
+
     // Testing TODO's: empty string
 
 }
