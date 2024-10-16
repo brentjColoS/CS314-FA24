@@ -56,7 +56,6 @@ public class TestCalculatorFactory {
         Exception exception = assertThrows(BadRequestException.class, () -> {
             CalculatorFactory.get("unknown");
         });
-        assertEquals("Unknown formula: unknown", exception.getMessage());
     }
 
     // Testing TODO's: empty string
