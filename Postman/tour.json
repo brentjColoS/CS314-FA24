@@ -134,26 +134,20 @@
 							"",
 							"console.log(pmResponse)",
 							"",
-							"let expectedPlaces = ",
-							"                    [{\"name\": \"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},",
-							"                    {\"name\": \"Boulder\", \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},",
-							"                    {\"name\": \"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},",
-							"                    {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"},",
-							"                    {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},",
-							"                    {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},",
-							"                    {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},",
-							"                    {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},",
-							"                    {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},",
-							"                    {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"}]",
+							"let expectedPlaces = [{\"name\": \"C45 Artisan Brewery\", \"latitude\": \"26.233334\", \"longitude\": \"50.5425\"},",
+							"            {\"name\": \"Ma Che Siete Venuti A Fà\", \"latitude\": \"41.891751\", \"longitude\": \"12.469169\"},",
+							"            {\"name\": \"SFBT\", \"latitude\": \"36.810758\", \"longitude\": \"10.158757\"},",
+							"            {\"name\": \"Stallhagen\", \"latitude\": \"60.241933\", \"longitude\": \"19.96338\"},",
+							"            {\"name\": \"Colorado State University\", \"latitude\": \"40.5706567\", \"longitude\": \"-105.0853995\"},",
+							"            {\"name\": \"Steamworks Brewing Company\", \"latitude\": \"37.278887\", \"longitude\": \"-107.873908\"},",
+							"            {\"name\": \"Niebla Brewing Company\", \"latitude\": \"-16.65119\", \"longitude\": \"-68.30060\"},",
+							"            {\"name\": \"N'gola Beer Company\", \"latitude\": \"-14.891667\", \"longitude\": \"13.464722\"}]",
 							"",
 							"pm.test(\"Tour gave correct order\", function() {",
 							"    for (let i = 0; i < pmResponse.places.length; i++) {",
 							"        pm.expect(pmResponse.places[i].name).to.eql(expectedPlaces[i].name); ",
 							"    }",
-							"});",
-							"",
-							"",
-							""
+							"});"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -169,7 +163,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 1000,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\":\"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},\n                      {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"},\n                      {\"name\":\"Boulder\",      \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},\n                      {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},\n                      {\"name\":\"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},\n                      {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},\n                      {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},\n                      {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},\n                      {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},\n                      {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"}]\n}\n",
+					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 5280.0,\n  \"response\"       : 0.2,\n  \"formula\"        : \"vincenty\", \n  \"places\":[{\"name\": \"C45 Artisan Brewery\", \"latitude\": \"26.233334\", \"longitude\": \"50.5425\"},\n            {\"name\": \"Ma Che Siete Venuti A Fà\", \"latitude\": \"41.891751\", \"longitude\": \"12.469169\"},\n            {\"name\": \"Steamworks Brewing Company\", \"latitude\": \"37.278887\", \"longitude\": \"-107.873908\"},\n            {\"name\": \"Niebla Brewing Company\", \"latitude\": \"-16.65119\", \"longitude\": \"-68.30060\"},\n            {\"name\": \"Stallhagen\", \"latitude\": \"60.241933\", \"longitude\": \"19.96338\"},\n            {\"name\": \"N'gola Beer Company\", \"latitude\": \"-14.891667\", \"longitude\": \"13.464722\"},\n            {\"name\": \"Colorado State University\", \"latitude\": \"40.5706567\", \"longitude\": \"-105.0853995\"},\n            {\"name\": \"SFBT\", \"latitude\": \"36.810758\", \"longitude\": \"10.158757\"}]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
