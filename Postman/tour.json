@@ -122,6 +122,74 @@
 			"response": []
 		},
 		{
+			"name": "tgdallas: Test from tour tests",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "79d4958b-3673-4fe0-aca7-a756ef0b0cec",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const tour = pmResponse.tour;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"let expectedPlaces = ",
+							"                    [{\"name\": \"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},",
+							"                    {\"name\": \"Boulder\", \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},",
+							"                    {\"name\": \"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},",
+							"                    {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"},",
+							"                    {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},",
+							"                    {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},",
+							"                    {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},",
+							"                    {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},",
+							"                    {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},",
+							"                    {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"}]",
+							"",
+							"pm.test(\"Tour gave correct order\", function() {",
+							"    for (let i = 0; i < pmResponse.places.length; i++) {",
+							"        pm.expect(pmResponse.places[i].name).to.eql(expectedPlaces[i].name); ",
+							"    }",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "bd23e990-61a1-4c8f-bbc3-9aa566e5dc8d",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 1000,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\":\"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},\n                      {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"},\n                      {\"name\":\"Boulder\",      \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},\n                      {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},\n                      {\"name\":\"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},\n                      {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},\n                      {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},\n                      {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},\n                      {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},\n                      {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"}]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "tlthomas: Test 10 places in same country",
 			"event": [
 				{
