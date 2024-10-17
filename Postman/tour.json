@@ -511,6 +511,72 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "ilse2004: simple tour test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "301b812c-f3d5-4f18-bc93-6a466e8059cf",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const tour = pmResponse.tour;",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"let expectedPlaces = ",
+							"[",
+							"    {\"name\": \"SFBT\", \"municipality\": \"Tunis\", \"region\": \"Africa\", \"country\": \"Tunisia\", \"latitude\": \"36.810758\", \"longitude\": \"10.158757\"},",
+							"    {\"name\": \"Schnitt\", \"municipality\": \"Schnitt\", \"region\": \"Middle East\", \"country\": \"Israel\", \"latitude\": \"32.0703037\", \"longitude\": \"34.7841072\"},",
+							"    {\"name\": \"Labietis\", \"municipality\": \"Rīga\", \"region\": \"Europe\", \"country\": \"Latvia\", \"latitude\": \"56.965\", \"longitude\": \"24.130278\"},",
+							"    {\"name\": \"Vault City\", \"municipality\": \"Edinburgh\", \"region\": \"Europe\", \"country\": \"Scotland\", \"latitude\": \"55.9533\", \"longitude\": \"-3.1883\"},",
+							"    {\"name\": \"Pampa beer\", \"municipality\": \"Bissau\", \"region\": \"Africa\", \"country\": \"Guinea-Bissau\", \"latitude\": \"11.843202729136275\", \"longitude\": \"-15.598911109297262\"},",
+							"    {\"name\": \"Casa Bruja\", \"municipality\": \"Panama City\", \"region\": \"Central America\", \"country\": \"Panama\", \"latitude\": \"9.012123\", \"longitude\": \"-79.478853\"},",
+							"    {\"name\": \"The Iguana Brewery\", \"municipality\": \"Tola\", \"region\": \"Central America\", \"country\": \"Nicaragua\", \"latitude\": \"11.415\", \"longitude\": \"-86.0475\"},",
+							"    {\"name\": \"The Gem International\", \"municipality\": \"Ulaanbaatar\", \"region\": \"Asia\", \"country\": \"Mongolia\", \"latitude\": \"47.9183\", \"longitude\": \"106.9170\"},",
+							"    {\"name\": \"Star Brewing\", \"municipality\": \"Antsirabe\", \"region\": \"Africa\", \"country\": \"Madagascar\", \"latitude\": \"-19.35676994263483\", \"longitude\": \"46.81705817422838\"},",
+							"];",
+							"",
+							"pm.test(\"Tour gave correct order\", function() {",
+							"    for (let i = 0; i < pmResponse.places.length; i++) {",
+							"        pm.expect(pmResponse.places[i].name).to.eql(expectedPlaces[i].name); ",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "867ae83f-5475-4ae2-82cb-91f68f3db4b1",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\": \"tour\",\n  \"earthRadius\": 2020,\n  \"response\": 0.7,\n  \"places\": \n  [\n    {\n      \"name\": \"SFBT\",\n      \"municipality\": \"Tunis\",\n      \"region\": \"Africa\",\n      \"country\": \"Tunisia\",\n      \"latitude\": \"36.810758\",\n      \"longitude\": \"10.158757\"\n    },\n    \n    {\n      \"name\": \"Vault City\",\n      \"municipality\": \"Edinburgh\",\n      \"region\": \"Europe\",\n      \"country\": \"Scotland\",\n      \"latitude\": \"55.9533\",\n      \"longitude\": \"-3.1883\"\n    },\n    \n    {\n      \"name\": \"Casa Bruja\",\n      \"municipality\": \"Panama City\",\n      \"region\": \"Central America\",\n      \"country\": \"Panama\",\n      \"latitude\": \"9.012123\",\n      \"longitude\": \"-79.478853\"\n    },\n    \n    {\n      \"name\": \"The Iguana Brewery\",\n      \"municipality\": \"Tola\",\n      \"region\": \"Central America\",\n      \"country\": \"Nicaragua\",\n      \"latitude\": \"11.415\",\n      \"longitude\": \"-86.0475\"\n    },\n    \n    {\n      \"name\": \"The Gem International\",\n      \"municipality\": \"Ulaanbaatar\",\n      \"region\": \"Asia\",\n      \"country\": \"Mongolia\",\n      \"latitude\": \"47.9183\",\n      \"longitude\": \"106.9170\"\n    },\n    \n    {\n      \"name\": \"Star Brewing\",\n      \"municipality\": \"Antsirabe\",\n      \"region\": \"Africa\",\n      \"country\": \"Madagascar\",\n      \"latitude\": \"-19.35676994263483\",\n      \"longitude\": \"46.81705817422838\"\n    },\n    \n    {\n      \"name\": \"Labietis\",\n      \"municipality\": \"Rīga\",\n      \"region\": \"Europe\",\n      \"country\": \"Latvia\",\n      \"latitude\": \"56.965\",\n      \"longitude\": \"24.130278\"\n    },\n    \n    {\n      \"name\": \"Schnitt\",\n      \"municipality\": \"Schnitt\",\n      \"region\": \"Middle East\",\n      \"country\": \"Israel\",\n      \"latitude\": \"32.0703037\",\n      \"longitude\": \"34.7841072\"\n    },\n    \n    {\n      \"name\": \"Pampa beer\",\n      \"municipality\": \"Bissau\",\n      \"region\": \"Africa\",\n      \"country\": \"Guinea-Bissau\",\n      \"latitude\": \"11.843202729136275\",\n      \"longitude\": \"-15.598911109297262\"\n    }  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
