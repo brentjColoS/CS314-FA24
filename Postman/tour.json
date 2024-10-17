@@ -250,7 +250,112 @@
 			"response": []
 		},
 		{
-			"name": "tgdallas: Test from best tour tests of our group from nolschro.json",
+			"name": "brentj: Test from best tour tests - fukuda.json",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "79d4958b-3673-4fe0-aca7-a756ef0b0cec",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"let expectedNumberOfPlaces = 8; ",
+							"",
+							"pm.test(\"Correct number of places returned\", function() {",
+							"    pm.expect(pmResponse.places.length).to.eql(expectedNumberOfPlaces);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "a54710b7-da4a-48bd-842a-188ac6b06521",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"tour\",\n    \"earthRadius\": 4664.0,\n    \"response\": 0.9,\n    \"places\": [\n            {\"name\": \"Railroad Museum\", \"latitude\": \"38.58\", \"longitude\": \"-121.50\"},\n            {\"name\": \"Six Sigma Ranch\", \"latitude\": \"38.85\", \"longitude\": \"-122.53\"},\n            {\"name\": \"Auburn Skate Park\", \"latitude\": \"38.88\", \"longitude\": \"-121.06\"},\n            {\"name\": \"Hoots\", \"latitude\": \"39.29\", \"longitude\": \"-120.93\"},\n            {\"name\": \"Northstar California\", \"latitude\": \"39.26\", \"longitude\": \"-120.13\"},\n            {\"name\": \"Rocket Farms\", \"latitude\": \"37.48\", \"longitude\": \"-122.44\"},\n            {\"name\": \"Truckee Bike Park\", \"latitude\": \"39.32\", \"longitude\": \"-120.15\"},\n            {\"name\": \"Bradley Bike\", \"latitude\": \"33.13\", \"longitude\": \"-117.20\"}\n        ]\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "brentj: Test 50 random WW brews locations",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "79d4958b-3673-4fe0-aca7-a756ef0b0cec",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"let expectedNumberOfPlaces = 51;",
+							"",
+							"pm.test(\"Correct number of places returned\", function() {",
+							"    pm.expect(pmResponse.places.length).to.eql(expectedNumberOfPlaces);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "423d16a8-1d50-4b1f-be3d-84f522d846b2",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 3959.0,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\": \"AbdulAhmad Annabi Brewery\", \"latitude\": \"34.9632\", \"longitude\": \"68.8108\"},\n        {\"name\": \"Stallhagen\", \"latitude\": \"60.241933\", \"longitude\": \"19.963380\"},\n        {\"name\": \"Albion Brauhaus\", \"latitude\": \"41.314240\", \"longitude\": \"19.433694\"},\n        {\"name\": \"Brasserie D Oran\", \"latitude\": \"35.692695\", \"longitude\": \"-0.630887\"},\n        {\"name\": \"Flying Fox Gastropub\", \"latitude\": \"-14.33241\", \"longitude\": \"-170.74977\"},\n        {\"name\": \"Cervesa Alpha Andorra\", \"latitude\": \"42.569289\", \"longitude\": \"1.489232\"},\n        {\"name\": \"N'gola Beer Compnay\", \"latitude\": \"-14.891667\", \"longitude\": \"13.464722\"},\n        {\"name\": \"AXA Brewing Company\", \"latitude\": \"18.1210\", \"longitude\": \"-63.0453\"},\n        {\"name\": \"2SIX8 Craft Brewery\", \"latitude\": \"17.022739\", \"longitude\": \"-61.770096\"},\n        {\"name\": \"Buller Brewing Company\", \"latitude\": \"-34.3519\", \"longitude\": \"-58.2332\"},\n        {\"name\": \"Sevan Brewery\", \"latitude\": \"40.53683\", \"longitude\": \"44.94100\"},\n        {\"name\": \"Drunken Drone Brewery\", \"latitude\": \"-35.832518\", \"longitude\": \"137.564555\"},\n        {\"name\": \"1516 Brewing Company\", \"latitude\": \"48.203346\", \"longitude\": \"16.373129\"},\n        {\"name\": \"NZS\", \"latitude\": \"40.386925538857064\", \"longitude\": \"49.91408915424205\"},\n        {\"name\": \"Pirate Republic Brewing\", \"latitude\": \"25.078791\", \"longitude\": \"-77.342004\"},\n        {\"name\": \"C45 Artisan Brewery\", \"latitude\": \"26.233334\", \"longitude\": \"50.5425\"},\n        {\"name\": \"Crown Beverages Limited\", \"latitude\": \"23.7335\", \"longitude\": \"90.4182\"},\n        {\"name\": \"The Beer of Barbados\", \"latitude\": \"13.1\", \"longitude\": \"-59.61667\"},\n        {\"name\": \"Alivaria Brewery\", \"latitude\": \"53.916250\", \"longitude\": \"27.560770\"},\n        {\"name\": \"Anheuser-Busch InBev\", \"latitude\": \"50.66268478322371\", \"longitude\": \"5.621204211509651\"},\n        {\"name\": \"Strange Brew\", \"latitude\": \"16.518763\", \"longitude\": \"-88.369238\"},\n        {\"name\": \"Bhutan Brewery\", \"latitude\": \"26.85715\", \"longitude\": \"89.49772\"},\n        {\"name\": \"Niebla Brewing Company\", \"latitude\": \"-16.65119\", \"longitude\": \"-68.30060\"},\n        {\"name\": \"Pivara Tuzla\", \"latitude\": \"44.53489\", \"longitude\": \"18.68966\"},\n        {\"name\": \"Kgalagadi Breweries\", \"latitude\": \"-24.63111\", \"longitude\": \"25.919056\"},\n        {\"name\": \"Rivas Brewing Company\", \"latitude\": \"-23.603442\", \"longitude\": \"-46.658817\"},\n        {\"name\": \"Cooper Island Brewing Co\", \"latitude\": \"18.384670\", \"longitude\": \"-64.512897\"},\n        {\"name\": \"Glarus Craft Brewing\", \"latitude\": \"43.2478989\", \"longitude\": \"27.7066282\"},\n        {\"name\": \"Brasseries Libs\", \"latitude\": \"12.589136147187329\", \"longitude\": \"-1.4123849307876122\"},\n        {\"name\": \"Brarudi Brewery\", \"latitude\": \"-3.3718\", \"longitude\": \"29.3487\"},\n        {\"name\": \"Hanuman Beverages (Brewery)\", \"latitude\": \"11.50752\", \"longitude\": \"104.72522\"},\n        {\"name\": \"Guinness Cameroon\", \"latitude\": \"4.2040\", \"longitude\": \"9.7586\"},\n        {\"name\": \"70 Acre Brew Co\", \"latitude\": \"53.55167393\", \"longitude\": \"-113.31260338\"},\n        {\"name\": \"Afreecana\", \"latitude\": \"15.096111\", \"longitude\": \"-23.664444\"},\n        {\"name\": \"19-81 Brewing Co\", \"latitude\": \"19.296838\", \"longitude\": \"-81.366854\"},\n        {\"name\": \"MOCAF - Motte Cordonnier Afrique\", \"latitude\": \"3.8694894\", \"longitude\": \"17.98821\"},\n        {\"name\": \"Brasseries Du Tchad\", \"latitude\": \"8.551111\", \"longitude\": \"16.073333\"},\n        {\"name\": \"Cerveceria SpoH\", \"latitude\": \"-33.2755\", \"longitude\": \"-70.3905\"},\n        {\"name\": \"Peko Brewing\", \"latitude\": \"22.546142976823983\", \"longitude\": \"113.968886182537\"},\n        {\"name\": \"Bipolar Brewing\", \"latitude\": \"6.21778\", \"longitude\": \"-75.57167\"},\n        {\"name\": \"Rarotonga Brewery\", \"latitude\": \"-21.215343440046137\", \"longitude\": \"-159.82725119590248\"},\n        {\"name\": \"Costa Rica Meadery\", \"latitude\": \"10.00236\", \"longitude\": \"-84.11651\"},\n        {\"name\": \"Labona Craft Brewery\", \"latitude\": \"45.1222222222\", \"longitude\": \"-14.1247222222\"},\n        {\"name\": \"Buccaneer Brewery\", \"latitude\": \"20.86434\", \"longitude\": \"-76.27094\"},\n        {\"name\": \"Swinging Old Lady\", \"latitude\": \"12.107850\", \"longitude\": \"-68.935178\"},\n        {\"name\": \"Golem Brewhouse\", \"latitude\": \"35.174349\", \"longitude\": \"33.363377\"},\n        {\"name\": \"Restaurace U Zvonku\", \"latitude\": \"40.568077\", \"longitude\": \"-105.076368\"},\n        {\"name\": \"SOLIBRA\", \"latitude\": \"5.300577288278548\", \"longitude\": \"-3.9951748586539924\"},\n        {\"name\": \"Taedonggang Brewing Company\", \"latitude\": \"38.994487\", \"longitude\": \"125.806860\"},\n        {\"name\": \"Ganda Geleee\", \"latitude\": \"0.525303\", \"longitude\": \"25.219764\"},\n        {\"name\": \"Flying Couch Brewing\", \"latitude\": \"55.705645\", \"longitude\": \"12.534700\"}]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tgdallas: Test from best tour tests of our group from nolschro.json Copy",
 			"event": [
 				{
 					"listen": "test",
@@ -283,7 +388,7 @@
 					}
 				}
 			],
-			"id": "a54710b7-da4a-48bd-842a-188ac6b06521",
+			"id": "10bc8fb5-269e-45c7-9739-9d8e5aff1b8b",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
