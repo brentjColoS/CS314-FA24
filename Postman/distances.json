@@ -53,6 +53,57 @@
 			"response": []
 		},
 		{
+			"name": "pbraford: test no formula",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "cdf142ca-e843-429c-a54c-9244d21002ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const formula = pmResponse.formula;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Formula is null\", function () {",
+							"    pm.expect(formula).is.undefined;",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "e6f9e849-d6d8-4ec4-8de1-5d35744602bd",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"distances\",\n    \"places\": [],\n    \"earthRadius\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "tlthomas: Test distances length",
 			"event": [
 				{
