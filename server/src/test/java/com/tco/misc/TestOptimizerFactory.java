@@ -26,5 +26,12 @@ public class TestOptimizerFactory {
         TourConstruction optimizer = OptimizerFactory.get(150, 0.1);
         assertTrue(optimizer instanceof NoOptimizer);
     }
+
+    @Test
+    @DisplayName("brentj: return OneOptimizer for boundary value n = 99")
+    public void testGetOneOptimizerAtBoundary() {
+        TourConstruction optimizer = OptimizerFactory.get(99, 0.1);
+        assertTrue(optimizer instanceof OneOptimizer);
+    }
     
 }
