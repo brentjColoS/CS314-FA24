@@ -12,5 +12,12 @@ public class TestOptimizerFactory {
         TourConstruction optimizer = OptimizerFactory.get(50, 0.1);
         assertTrue(optimizer instanceof OneOptimizer);
     }
+
+    @Test
+    @DisplayName("brentj: return NoOptimizer for n >= 100")
+    public void testGetNoOptimizer() {
+        TourConstruction optimizer = OptimizerFactory.get(100, 0.1);
+        assertTrue(optimizer instanceof NoOptimizer);
+    }
     
 }
