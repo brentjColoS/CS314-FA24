@@ -197,25 +197,23 @@
 							"console.log(pmResponse)",
 							"",
 							"let expectedPlaces = ",
-							"                    [{\"name\": \"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},",
-							"                    {\"name\": \"Boulder\", \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},",
-							"                    {\"name\": \"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},",
-							"                    {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"},",
-							"                    {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},",
-							"                    {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},",
-							"                    {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},",
-							"                    {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},",
-							"                    {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},",
-							"                    {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"}]",
+							"                    [{\"name\": \"Flying Dreams Brewing\", \"latitude\": \"42.3486\", \"longitude\": \"-71.5530\"},",
+							"                    {\"name\": \"Bridge and Tunnel Brewery\", \"latitude\": \"40.693651\", \"longitude\": \"-73.902849\"},",
+							"                    {\"name\": \"Madison Square Garden\", \"latitude\": \"40.75028\", \"longitude\": \"-73.99167\"},",
+							"                    {\"name\": \"Lickinghole Creek Craft Brewery\", \"latitude\": \"37.673772\", \"longitude\": \"-77.866972\"},",
+							"                    {\"name\": \"Braxton Brewing Company\", \"latitude\": \"39.08290\", \"longitude\": \"-84.51092\"},",
+							"                    {\"name\": \"Grumpy Old Men Brewing\", \"latitude\": \"34.866215\", \"longitude\": \"-84.326248\"},",
+							"                    {\"name\": \"Legally Brewed\", \"latitude\": \"35.220390\", \"longitude\": \"-97.445002\"},",
+							"                    {\"name\": \"Miner Brewing Company\", \"latitude\": \"43.948559\", \"longitude\": \"-103.522443\"},",
+							"                    {\"name\": \"MAP Brewing Company\", \"latitude\": \"45.7031\", \"longitude\": \"-111.0402\"},",
+							"                    {\"name\": \"Brouwerij West\", \"latitude\": \"33.727451\", \"longitude\": \"-118.280331\"},",
+							"                    {\"name\": \"Bridge and Tunnel Brewery\", \"latitude\": \"40.693651\", \"longitude\": \"-73.902849\"}]",
 							"",
 							"pm.test(\"Tour gave correct order\", function() {",
 							"    for (let i = 0; i < pmResponse.places.length; i++) {",
 							"        pm.expect(pmResponse.places[i].name).to.eql(expectedPlaces[i].name); ",
 							"    }",
-							"});",
-							"",
-							"",
-							""
+							"});"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -231,7 +229,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requestType\"    : \"tour\",\n  \"earthRadius\"    : 1000,\n  \"response\"       : 1.0,\n  \"formula\"        : \"vincenty\",\n  \"places\"         : [{\"name\":\"Denver\", \"latitude\": \"39.7\", \"longitude\": \"-105.0\"},\n                      {\"name\": \"Pagosa Springs\", \"latitude\": \"37.29\", \"longitude\": \"-106.62\"},\n                      {\"name\":\"Boulder\",      \"latitude\": \"40.0\", \"longitude\": \"-105.4\"},\n                      {\"name\": \"Meeker\", \"latitude\": \"40.04\", \"longitude\": \"-107.93\"},\n                      {\"name\":\"Fort Collins\", \"latitude\": \"40.6\", \"longitude\": \"-105.1\"},\n                      {\"name\": \"Leadville\", \"latitude\": \"39.25\", \"longitude\": \"-106.29\"},\n                      {\"name\": \"Durango\", \"latitude\": \"37.28\", \"longitude\": \"-107.87\"},\n                      {\"name\": \"Grand Junction\", \"latitude\": \"39.08\", \"longitude\": \"-108.43\"},\n                      {\"name\": \"Pueblo\", \"latitude\": \"38.31\", \"longitude\": \"-104.28\"},\n                      {\"name\": \"Sterling\", \"latitude\": \"40.62\", \"longitude\": \"-103.19\"}]\n}\n",
+					"raw": "{\n    \"requestType\": \"tour\",\n    \"earthRadius\": 3243428,\n    \"response\": 0.4,\n    \"formula\"        : \"vincenty\",\n    \"places\": [\n        {\"name\": \"Flying Dreams Brewing\", \"latitude\": \"42.3486\", \"longitude\": \"-71.5530\"},\n        {\"name\": \"Lickinghole Creek Craft Brewery\", \"latitude\": \"37.673772\", \"longitude\": \"-77.866972\"},\n        {\"name\": \"Bridge and Tunnel Brewery\", \"latitude\": \"40.693651\", \"longitude\": \"-73.902849\"},\n        {\"name\": \"MAP Brewing Company\", \"latitude\": \"45.7031\", \"longitude\": \"-111.0402\"},\n        {\"name\": \"Braxton Brewing Company\", \"latitude\": \"39.08290\", \"longitude\": \"-84.51092\"},\n        {\"name\": \"Madison Square Garden\", \"latitude\": \"40.75028\", \"longitude\": \"-73.99167\"},\n        {\"name\": \"Grumpy Old Men Brewing\", \"latitude\": \"34.866215\", \"longitude\": \"-84.326248\"},\n        {\"name\": \"Brouwerij West\", \"latitude\": \"33.727451\", \"longitude\": \"-118.280331\"},\n        {\"name\": \"Miner Brewing Company\", \"latitude\": \"43.948559\", \"longitude\": \"-103.522443\"},\n        {\"name\": \"Legally Brewed\", \"latitude\": \"35.220390\", \"longitude\": \"-97.445002\"}\n    ]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
