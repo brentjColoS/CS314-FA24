@@ -13,6 +13,7 @@ files[] = {"id":"38360607-5ab8c4b8-2311-4ce7-b7f7-daea1411bf76","path":"base.jso
 files[] = {"id":"38360607-1d199e9a-fa81-4b97-81ca-41ca853b4151","path":"config.json","metaData":{}}
 files[] = {"id":"38360607-569658e5-c4f4-4aea-a3ae-3ce43484df08","path":"distances.json","metaData":{}}
 files[] = {"id":"38360607-4f007cae-c02e-45c9-8b42-3dbb5eb797e7","path":"find.json","metaData":{}}
+files[] = {"id":"38360607-10f40d87-b3bf-4fb0-926d-379e54c41074","path":"near.json","metaData":{}}
 files[] = {"id":"38360607-c851a1a7-fabc-45b7-b955-160cac803f86","path":"tour.json","metaData":{}}
 
 [config.relations.collections.metaData]
