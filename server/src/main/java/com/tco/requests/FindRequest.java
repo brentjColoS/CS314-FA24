@@ -28,4 +28,37 @@ public class FindRequest extends Request {
 
     /* The following methods exist only for testing purposes and are not used
     during normal execution, including the constructor. */
+    public FindRequest(String match, List<String> type, List<String> where, int limit, int found, Places places){
+        this.requestType = "find";
+        this.match = match;
+        this.type = type;
+        this.where = where;
+        this.limit = limit;
+        this.found = found;
+        this.places = places;
+    }
+
+    public String getMatch(){
+        return this.match;
+    }
+
+    public List<String> getType(){
+        return this.type;
+    }
+
+    public List<String> getWhere(){
+        return this.where;
+    }
+
+    public int getLimit(){
+        return this.limit;
+    }
+
+    public int getFound(){
+        return this.found;
+    }
+
+    public Places getPlaces(){
+        return this.places;
+    }
 }
