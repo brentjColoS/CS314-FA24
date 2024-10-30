@@ -26,4 +26,29 @@ public class NearRequest extends Request {
 
     /* The following methods exist only for testing purposes and are not used
     during normal execution, including the constructor. */
+    public NearRequest(Place place, int distance, Double earthRadius, int limit, Places places, Distances distances, String formula){
+        this.requestType = "near";
+        this.place = place;
+        this.distance = distance;
+        this.earthRadius = earthRadius;
+        this.formula = formula;
+        this.limit = limit;
+        this.places = places;
+        this.distances = distances;
+    }
+
+    public Place getPlace(){ return this.place; }
+
+    public int getDistance(){ return this.distance; }
+
+    public Double getEarthRadius(){ return this.earthRadius; }
+
+    public String getFormula(){ return this.formula; }
+
+    public int getLimit(){ return this.limit; }
+
+    public Places getPlaces(){ return this.places; }
+
+    public Distances getDistances(){ return this.distances; }
+
 }
