@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import com.tco.misc.Place;
 import com.tco.misc.Places;
-//import com.tco.misc.Credential; 
 
 public class Database {
 
