@@ -13,55 +13,41 @@ public class Database {
 	private final static String COLUMNS = "id,name,municipality,iso_region,iso_country,continent,latitude,longitude,altitude";
 
 
-    public static Integer found(String match) throws Exception {
-        String sql = Select.found(match);
+    public static ResultSet performQuery (String sql) throws Exception {
         try (
-            // connect to the database and query
-            Connection conn = DriverManager.getConnection(Credential.url(), Credential.USER, Credential.PASSWORD);
-            Statement query = conn.createStatement();
-            ResultSet results = query.executeQuery(sql)
+              // connect to the database and query
+              Connection conn = DriverManager.getConnection(Credential.URL, Credential.USER,
+                    Credential.PASSWORD);
+              Statement query = conn.createStatement();
         ) {
-            return count(results);
+            ResultSet results = query.executeQuery(sql);
+            return results;
         } catch (Exception e) {
             throw e;
         }
     }
 
-    public static Integer count(ResultSet results) throws Exception {
-        if (results.next()) {
-            return results.getInt("count");
+    public static Integer found(String sql) throws Exception {
+        ResultSet results = performQuery(sql);
+        if (!results.next()) {
+            throw new Exception("No count results in found query.");
         }
-        throw new Exception("No count results in found query.");
+        return results.getInt("count");
     }
 
 
-    public static Places places(String match, Integer limit) throws Exception {
-        String sql      = Select.match(match, limit);
-        String url      = Credential.url();
-        String user     = Credential.USER;
-        String password = Credential.PASSWORD;
-        try (
-            // connect to the database and query
-            Connection conn    = DriverManager.getConnection(url, user, password);
-            Statement  query   = conn.createStatement();
-            ResultSet  results = query.executeQuery(sql)
-        ) {
-            return convertQueryResultsToPlaces(results, COLUMNS);
-        } catch (Exception e) {
-            throw e;
-        }
-    }
-
-    private static Places convertQueryResultsToPlaces(ResultSet results, String columns) throws Exception {
+    public static Places places(String sql) throws Exception {
+        ResultSet results = performQuery(sql);
+        String columns = COLUMNS;
         int count = 0;
         String[] cols = columns.split(",");
         Places places = new Places();
         while (results.next()) {
             Place place = new Place();
-            for (String col: cols) {
+            for (String col : cols) {
                 place.put(col, results.getString(col));
             }
-            place.put("index", String.format("%d",++count));
+            place.put("index", String.format("%d", ++count));
             places.add(place);
         }
         return places;
