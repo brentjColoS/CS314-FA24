@@ -1,12 +1,12 @@
 public class Select {
 
     private final static String TABLE = "world";
-	private final static String COLUMNS = "id,name,municipality,iso_region,iso_country,continent,latitude,longitude,altitude";
+	private final static String COLUMNS = "world.id,world.name,latitude,longitude,altitude,type,world.municipality,region.name as region,country.name as country";
     private final static String COLUMN = "name";
 
-    static String near(int limit, double latitude, double longitude) {
+    static String near(int limit, double latitude, double latitudeDelta, double longitude, double longitudeDelta) {
         // international date line wrapping at 180,-180
-        String where =  String.format(" WHERE latitude BETWEEN %f AND %f AND longitude BETWEEN %f AND %f", latitude, latitude + 1, longitude, longitude +1);
+        String where =  String.format(" WHERE latitude BETWEEN %f AND %f AND longitude BETWEEN %f AND %f", latitude, latitudeDelta, longitude, longitudeDelta);
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
@@ -20,11 +20,16 @@ public class Select {
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
+    // Response statement for found differs from near in order and column types so may need to implement one specifically for found
     static String statement(String where, String data, String limit) {
         return "SELECT "
               + data
               + " FROM " + TABLE
+              + " INNER JOIN continent ON world.continent = continent.id"
+              + " INNER JOIN country ON world.iso_country = country.id"
+              + " INNER JOIN region ON world.iso_region = region.id"
               + where
+              + " ORDER BY world.id, continent.name, latitude, longitude, altitude, type, world.municipality, region.name, country.name"
               + limit
               + " ;";
     }
