@@ -7,7 +7,7 @@ public class Select {
     static String near(int limit, double latitude, double latitudeDelta, double longitude, double longitudeDelta) {
         // international date line wrapping at 180,-180
         String where =  String.format(" WHERE latitude BETWEEN %f AND %f AND longitude BETWEEN %f AND %f", latitude, latitudeDelta, longitude, longitudeDelta);
-        return statement(where, COLUMNS, limit);
+        return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
     static String found(String match) {
@@ -30,7 +30,6 @@ public class Select {
               + " INNER JOIN region ON world.iso_region = region.id"
               + where
               + " ORDER BY world.id, continent.name, latitude, longitude, altitude, type, world.municipality, region.name, country.name"
-              + " LIMIT "
               + limit
               + " ;";
     }
