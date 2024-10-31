@@ -13,8 +13,8 @@ public class FindRequest extends Request {
     private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
     private String match;
-    private List<String> type;
-    private List<String> where;
+    private String[] type;
+    private String[] where;
     private int limit;
     private int found;
     private Places places;
@@ -22,13 +22,14 @@ public class FindRequest extends Request {
 
     @Override
     public void buildResponse() throws BadRequestException {
-
+        GeographicLocations locations = new GeographicLocations();
+        this.places = locations.find(match, type, where, limit);
         log.trace("buildResponse -> {}", this);
     }
 
     /* The following methods exist only for testing purposes and are not used
     during normal execution, including the constructor. */
-    public FindRequest(String match, List<String> type, List<String> where, int limit, int found, Places places){
+    public FindRequest(String match, String[] type, String[] where, int limit, int found, Places places){
         this.requestType = "find";
         this.match = match;
         this.type = type;
@@ -42,11 +43,11 @@ public class FindRequest extends Request {
         return this.match;
     }
 
-    public List<String> getType(){
+    public String[] getType(){
         return this.type;
     }
 
-    public List<String> getWhere(){
+    public String[] getWhere(){
         return this.where;
     }
 
