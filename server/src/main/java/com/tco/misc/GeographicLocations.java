@@ -1,6 +1,12 @@
-package com.tco.misc;
+import com.tco.misc.Place;
+import com.tco.misc.Places;
+import com.tco.misc.Distances;
+import com.tco.misc.GeographicCoordinate;
+import com.tco.misc.CalculatorFactory;
+import com.tco.misc.DistanceCalculator;
 
 public class GeographicLocations {
+
 
     public Places find (String match, String[] type, String[] where, int limit) {
         return null;
@@ -10,11 +16,49 @@ public class GeographicLocations {
         return null;
     }
 
+    // TODO: this does not account for wrapping around the poles yet, will need to implement at some point 
     public Places near (Place place, long distance, double earthRadius, String formula, int limit) {
-        return null;
+
+        try {
+            // get latitude and longitude of target place
+            double targetLat = Double.parseDouble(place.get("latitude")); 
+            double targetLong = Double.parseDouble(place.get("longitude"));
+
+            // latitude and longitude shifted for radius calculation
+            double targetLatShifted = targetLat + 1; 
+            double targetLongShifted = targetLong + 1; 
+
+            // Create new place objects with shifted latitude and longitudes 
+            Place latPlace = new Place(String.valueOf(targetLatShifted), String.valueOf(targetLong)); 
+            Place longPlace = new Place(String.valueOf(targetLat), String.valueOf(targetLongShifted)); 
+
+            // distance calculator with specified formula
+            DistanceCalculator calc = CalculatorFactory.checkFormulaReturnCalc(formula); 
+
+            // Find change of latitude with given and shifted coordinates
+            Long unitOfLatitude = calc.between(place, latPlace, earthRadius); 
+            double latitudeDelta = distance / unitOfLatitude; 
+            double latMinusDelta = targetLat - latitudeDelta;
+            double latPlusDelta = targetLat + latitudeDelta; 
+
+            // Find change of longitude with given and shifted coordinates
+            Long unitOfLongitude = calc.between(place, longPlace, earthRadius); 
+            double longitudeDelta = distance / unitOfLongitude; 
+            double longMinusDelta = targetLong - longitudeDelta;
+            double longPlusDelta = targetLong + longitudeDelta; 
+
+            // query for near places based on calculated scaled ranges 
+            Places nearPlaces = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, longPlusDelta));
+            return nearPlaces; 
+
+        } catch (Exception e) {
+            System.err.println("Exception: " + e.getMessage()); 
+        }
+        return null; 
     }
 
     public Distances distances (Place place, Places places) {
+
         return null;
     }
 

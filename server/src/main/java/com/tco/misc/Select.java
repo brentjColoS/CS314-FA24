@@ -4,9 +4,9 @@ public class Select {
 	private final static String COLUMNS = "id,name,municipality,iso_region,iso_country,continent,latitude,longitude,altitude";
     private final static String COLUMN = "name";
 
-    static String near(int limit, double latitude, double longitude) {
+    static String near(int limit, double latitude, double latitudeDelta, double longitude, double longitudeDelta) {
         // international date line wrapping at 180,-180
-        String where =  String.format(" WHERE latitude BETWEEN %f AND %f AND longitude BETWEEN %f AND %f", latitude, latitude + 1, longitude, longitude +1);
+        String where =  String.format(" WHERE latitude BETWEEN %f AND %f AND longitude BETWEEN %f AND %f", latitude, latitudeDelta, longitude, longitudeDelta);
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
