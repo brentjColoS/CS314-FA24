@@ -15,14 +15,10 @@ export function latLngToPlace(latLng) {
 }
 
 function evaluateCoordinate(value, type) {
-	const directions = {
-			latitude: ['S', 'N'],
-			longitude: ['W', 'E']
+	const directionMap = {
+		latitude: value > 0 ? 'N' : 'S',
+		longitude: value > 0 ? 'E' : 'W'
 	};
 	
-	if (directions[type]) {
-			return value === 0 ? '' : directions[type][value > 0 ? 1 : 0];
-	}
-	
-	return '';
+	return value === 0 ? '' : directionMap[type] || '';
 }
