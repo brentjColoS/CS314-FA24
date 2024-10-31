@@ -1,3 +1,5 @@
+package com.tco.misc;
+
 public class Select {
 
     private final static String TABLE = "world";

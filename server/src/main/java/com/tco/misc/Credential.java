@@ -1,3 +1,5 @@
+package com.tco.misc;
+
 public class Credential {
     // shared user with read-only access
     final static String USER = "cs314-db";
