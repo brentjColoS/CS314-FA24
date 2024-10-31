@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.tco.misc.*;
-import com.tco.misc.BadRequestException;
 
 public class NearRequest extends Request {
 
@@ -20,7 +19,9 @@ public class NearRequest extends Request {
 
     @Override
     public void buildResponse() throws BadRequestException {
-
+        GeographicLocations locations = new GeographicLocations();
+        this.places = locations.near(place, distance, earthRadius, formula, limit);
+        this.distances = locations.distances(place, places);
         log.trace("buildResponse -> {}", this);
     }
 
