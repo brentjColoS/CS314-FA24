@@ -7,6 +7,10 @@ import com.tco.misc.DistanceCalculator;
 
 public class GeographicLocations {
 
+    private DistanceCalculator calc; 
+    private Distances nearDistances;
+    private double earthRad; 
+
 
     public Places find (String match, String[] type, String[] where, int limit) {
         return null;
@@ -33,8 +37,9 @@ public class GeographicLocations {
             Place longPlace = new Place(String.valueOf(targetLat), String.valueOf(targetLongShifted)); 
 
             // distance calculator with specified formula
-            DistanceCalculator calc = CalculatorFactory.checkFormulaReturnCalc(formula); 
+            calc = CalculatorFactory.checkFormulaReturnCalc(formula); 
 
+            this.earthRad = earthRadius; 
             // Find change of latitude with given and shifted coordinates
             Long unitOfLatitude = calc.between(place, latPlace, earthRadius); 
             double latitudeDelta = distance / unitOfLatitude; 
