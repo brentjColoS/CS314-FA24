@@ -4,6 +4,10 @@ import com.tco.misc.Place;
 import com.tco.misc.Places;
 import com.tco.misc.Distances;
 import com.tco.misc.GeographicCoordinate;
+
+import java.util.Arrays;
+import java.util.Comparator;
+
 import com.tco.misc.CalculatorFactory;
 import com.tco.misc.DistanceCalculator;
 
@@ -83,6 +87,31 @@ public class GeographicLocations {
             calculatedDistance.add(distance);
         }
         return calculatedDistance;
+    }
+
+    //Helper methods below:
+
+    public Places nearOrganizer (Places places, Distances distances){
+        Integer[] indices = new Integer[distances.size()];
+        for (int i = 0; i < distances.size(); i++){
+            indices[i] = i;
+        }
+
+        // Sort indices based on corresponding distances
+        Arrays.sort(indices, new Comparator<Integer>() {
+            @Override
+            public int compare(Integer index1, Integer index2) {
+                return Long.compare(distances.get(index1), distances.get(index2));
+            }
+        });
+
+        // Rearrange Places based on sorted indices
+        Places sortedPlaces = new Places();
+        for (int index : indices) {
+            sortedPlaces.add(places.get(index));
+        }
+
+        return sortedPlaces;
     }
 
 }
