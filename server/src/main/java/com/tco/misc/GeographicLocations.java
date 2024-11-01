@@ -77,8 +77,12 @@ public class GeographicLocations {
     }
 
     public Distances distances (Place place, Places places) {
-
-        return null;
+        Distances calculatedDistance = new Distances();
+        for (Place targetPlace : places){
+            Long distance = calc.between(place, targetPlace, this.earthRad);
+            calculatedDistance.add(distance);
+        }
+        return calculatedDistance;
     }
 
 }
