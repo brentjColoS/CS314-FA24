@@ -19,7 +19,26 @@ public class GeographicLocations {
 
 
     public Places find (String match, String[] type, String[] where, int limit) {
-        return null;
+        Places matchedPlace = new Places();
+        try{
+            //query for places that match criteria.
+            String query=Select.match(match, limit);
+            Places allPlaces= Database.places(query);
+
+            //Checks for places depending on the matched name string. 
+            //unsure if i should call the name like this but its what made sense to me so double check pls
+            for(Place place: allPlaces){
+                if (place.get("name").toLowerCase().contains(match.toLowerCase())){
+                    matchedPlace.add(place);
+                }
+                if (matchedPlace.size()>=limit){
+                    break;
+                }
+            }
+        } catch (Exception e){
+            System.err.println("Exception: "+ e.getMessage());
+        }
+        return matchedPlace;
     }
 
     public Integer found (String match, String[] type, String[] where) {
