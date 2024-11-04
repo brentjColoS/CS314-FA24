@@ -67,13 +67,13 @@ public class GeographicLocations {
             this.earthRad = earthRadius; 
             // Find change of latitude with given and shifted coordinates
             Long unitOfLatitude = calc.between(place, latPlace, earthRadius); 
-            double latitudeDelta = distance / unitOfLatitude; 
+            double latitudeDelta =(double) distance / unitOfLatitude; 
             double latMinusDelta = targetLat - latitudeDelta;
             double latPlusDelta = targetLat + latitudeDelta; 
 
             // Find change of longitude with given and shifted coordinates
             Long unitOfLongitude = calc.between(place, longPlace, earthRadius); 
-            double longitudeDelta = distance / unitOfLongitude; 
+            double longitudeDelta = (double) distance / unitOfLongitude; 
             double longMinusDelta = targetLong - longitudeDelta;
             double longPlusDelta = targetLong + longitudeDelta; 
 

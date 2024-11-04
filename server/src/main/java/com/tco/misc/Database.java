@@ -18,7 +18,7 @@ public class Database {
     public static ResultSet performQuery (String sql) throws Exception {
         try (
               // connect to the database and query
-              Connection conn = DriverManager.getConnection(Credential.URL, Credential.USER,
+              Connection conn = DriverManager.getConnection(Credential.url(), Credential.USER,
                     Credential.PASSWORD);
               Statement query = conn.createStatement();
         ) {
