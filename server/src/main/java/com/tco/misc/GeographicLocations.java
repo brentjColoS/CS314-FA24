@@ -42,7 +42,19 @@ public class GeographicLocations {
     }
 
     public Integer found (String match, String[] type, String[] where) {
-        return null;
+        Integer numMatchedPlace = 0;
+        try{
+            Places allPlaces= Database.places(match);
+
+            for(Place place: allPlaces){
+                if (place.get("name").toLowerCase().contains(match.toLowerCase())){
+                    numMatchedPlace++;
+                }
+            }
+        } catch (Exception e){
+            System.err.println("Exception: "+ e.getMessage());
+        }
+        return numMatchedPlace;
     }
 
     // TODO: this does not account for wrapping around the poles yet, will need to implement at some point 
