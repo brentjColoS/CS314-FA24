@@ -31,7 +31,7 @@ public class Select {
               + " INNER JOIN country ON world.iso_country = country.id"
               + " INNER JOIN region ON world.iso_region = region.id"
               + where
-              + " ORDER BY world.id, continent.name, latitude, longitude, altitude, type, world.municipality, region.name, country.name"
+              + " ORDER BY world.id, continent.name, latitude, longitude, altitude, type, world.municipality, region.name, country.name "
               + limit
               + " ;";
     }

@@ -91,19 +91,7 @@ public class GeographicLocations {
 
             // query for near places based on calculated scaled ranges 
             Places nearPlaces = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, longPlusDelta));
-            
-            //filters places based on distance calc
-            Places actualPlaces = new Places();
-            for (Place targetPlace: nearPlaces){
-                Long calculatedDistance= calc.between(place, targetPlace, earthRadius);
-
-                //adds it to actualPlaces if its within given distance
-                if (calculatedDistance<=distance){
-                    actualPlaces.add(targetPlace);
-                }
-            }
-            return actualPlaces; 
-
+            return nearPlaces; 
 
         } catch (Exception e) {
             System.err.println("Exception: " + e.getMessage()); 
