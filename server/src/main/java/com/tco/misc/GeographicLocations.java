@@ -28,7 +28,7 @@ public class GeographicLocations {
             //Checks for places depending on the matched name string. 
             //unsure if i should call the name like this but its what made sense to me so double check pls
             for(Place place: allPlaces){
-                if (place.get("name").toLowerCase().contains(match.toLowerCase())){
+                if (place.get("name") != null && place.get("name").toLowerCase().contains(match.toLowerCase())){
                     matchedPlace.add(place);
                 }
                 if (matchedPlace.size()>=limit){
