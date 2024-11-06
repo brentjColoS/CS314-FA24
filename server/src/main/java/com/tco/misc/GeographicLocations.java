@@ -91,7 +91,8 @@ public class GeographicLocations {
 
             // query for near places based on calculated scaled ranges 
             Places nearPlaces = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, longPlusDelta));
-            return nearPlaces; 
+            Places orderedNearPlaces = nearOrganizer(place, nearPlaces); 
+            return orderedNearPlaces; 
 
         } catch (Exception e) {
             System.err.println("Exception: " + e.getMessage()); 
@@ -101,36 +102,27 @@ public class GeographicLocations {
 
     public Distances distances (Place place, Places places) {
         Distances calculatedDistance = new Distances();
-        for (Place targetPlace : places){
-            Long distance = calc.between(place, targetPlace, this.earthRad);
-            calculatedDistance.add(distance);
-        }
-        return calculatedDistance;
-    }
 
-    //Helper methods below:
-
-    public Places nearOrganizer (Places places, Distances distances){
-        Integer[] indices = new Integer[distances.size()];
-        for (int i = 0; i < distances.size(); i++){
-            indices[i] = i;
-        }
-
-        // Sort indices based on corresponding distances
-        Arrays.sort(indices, new Comparator<Integer>() {
-            @Override
-            public int compare(Integer index1, Integer index2) {
-                return Long.compare(distances.get(index1), distances.get(index2));
+        if (places.size() > 0) {
+            for (Place targetPlace : places){
+                Long distance = calc.between(place, targetPlace, this.earthRad);
+                calculatedDistance.add(distance);
             }
-        });
-
-        // Rearrange Places based on sorted indices
-        Places sortedPlaces = new Places();
-        for (int index : indices) {
-            sortedPlaces.add(places.get(index));
+            return calculatedDistance;
         }
-
-        return sortedPlaces;
+        else {
+            Distances nullDistances = new Distances(); 
+            return nullDistances; 
+        }
     }
 
+    // Helper method to organize places list based on ascending order of distance from target place 
+    public Places nearOrganizer(Place place, Places places) {
+        places.sort((p1, p2) -> {
+            Long distance1 = calc.between(place, p1, this.earthRad);
+            Long distance2 = calc.between(place, p2, this.earthRad); 
+            return distance1.compareTo(distance2); 
+        });
+        return places; 
+    }
 }
