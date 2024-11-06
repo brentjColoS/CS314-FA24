@@ -7,6 +7,7 @@ import com.tco.requests.DistancesRequest;
 import com.tco.requests.Request;
 import com.tco.requests.TourRequest;
 import com.tco.requests.NearRequest;
+import com.tco.requests.FindRequest;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
