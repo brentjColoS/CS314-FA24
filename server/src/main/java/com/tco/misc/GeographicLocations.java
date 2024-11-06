@@ -74,7 +74,7 @@ public class GeographicLocations {
             Place longPlace = new Place(String.valueOf(targetLat), String.valueOf(targetLongShifted)); 
 
             // distance calculator with specified formula
-            calc = CalculatorFactory.checkFormulaReturnCalc(formula); 
+            calc = CalculatorFactory.get(formula); 
 
             this.earthRad = earthRadius; 
             // Find change of latitude with given and shifted coordinates
