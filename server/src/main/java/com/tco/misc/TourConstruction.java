@@ -8,41 +8,53 @@ public abstract class TourConstruction {
     this implementation can be changed to run for every possible starting place and find which
     final route is shortest
     */
-    public Places construct (Places places, double radius, String formula, double response) throws BadRequestException{
-        // initialize proper calculator
+    public Places construct(Places places, double radius, String formula, double response) throws BadRequestException {
         DistanceCalculator calculator = CalculatorFactory.get(formula);
-        // initialize placesCount, Place[] placesArray from Places, boolean[] of visited indices,
-        // route for final Places
         int placesCount = places.size();
-        Place[] placesArray = new Place[placesCount];
-        placesArray = places.toArray(placesArray);
+        Place[] placesArray = places.toArray(new Place[placesCount]);
         boolean[] visited = new boolean[placesCount];
-        Places route = new Places();
-        // set current Place, mark visited, add to final route
-        Place current = placesArray[0];
-        visited[0] = true;
-        route.add(current);
-        // loop through total amount of places
+        
+        // start route and set starting place
+        Places route = initializeRoute(placesArray, visited);
+        Place current = route.get(0);
+    
+        // nearest neighbor loop
         for (int i = 1; i < placesCount; i++) {
-            int nearestIndex = -1;
-            long nearestDist = Long.MAX_VALUE;
-            // loop through each place not in visited to find nearest neighbor
-            for (int j = 0; j < placesCount; j++) {
-                if (!visited[j]) {
-                    long currDist = calculator.between(current, placesArray[j], radius);
-                    if (currDist < nearestDist) {
-                        nearestIndex = j;
-                        nearestDist = currDist;
-                    }
-                }
-            }
-            // add nearest neighbor to final route, visited, and set as new current
+            int nearestIndex = findNearestNeighbor(current, placesArray, visited, calculator, radius);
             route.add(placesArray[nearestIndex]);
             visited[nearestIndex] = true;
             current = placesArray[nearestIndex];
         }
+        
         return route;
     }
+    
+    // separated method to create initial route with designated starting place
+    private Places initializeRoute(Place[] placesArray, boolean[] visited) {
+        Places route = new Places();
+        route.add(placesArray[0]);
+        visited[0] = true;
+        return route;
+    }
+    
+    // separated nearest neighbor method
+    private int findNearestNeighbor(Place current, Place[] placesArray, boolean[] visited, DistanceCalculator calculator, double radius) {
+        int nearestIndex = -1;
+        long nearestDist = Long.MAX_VALUE;
+    
+        for (int j = 0; j < placesArray.length; j++) {
+            if (!visited[j]) {
+                long currDist = calculator.between(current, placesArray[j], radius);
+                if (currDist < nearestDist) {
+                    nearestIndex = j;
+                    nearestDist = currDist;
+                }
+            }
+        }
+        
+        return nearestIndex;
+    }
+    
 
     public void improve() {}
 
