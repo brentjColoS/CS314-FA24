@@ -42,6 +42,7 @@ public final class MicroServer {
             post("/distances", (req, res) -> processHttpRequest(req, res, DistancesRequest.class));
             post("/tour", (req, res) -> processHttpRequest(req, res, TourRequest.class));
             post("/near", (req, res) -> processHttpRequest(req, res, NearRequest.class));
+            post("/find", (req, res) -> processHttpRequest(req, res, FindRequest.class));
         });
     }
 
