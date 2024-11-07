@@ -54,6 +54,7 @@
 		},
 		{
 			"name": "tgdallas: No formula specified",
+			"name": "pbraford: Test match is populated",
 			"event": [
 				{
 					"listen": "test",
@@ -68,6 +69,17 @@
 							"pm.test(\"Match is san diego\", function () {",
 							"    pm.expect(pmResponse.match).to.be.match;",
 							"});"
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const distances = pmResponse.distances;",
+							"const match = pmResponse.match;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"match is test\", function () {",
+							"    pm.expect(match).to.eql(\"test\");",
+							"}); "
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -75,6 +87,7 @@
 				}
 			],
 			"id": "b37b60b8-b618-4f72-92a2-c2d1a2f8cec3",
+			"id": "d7473e87-21c8-4c73-b715-938a934444e4",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -84,6 +97,7 @@
 				"body": {
 					"mode": "raw",
 					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"Airport\",\n    \"limit\"          : 3,\n    \"found\"          : 1,\n    \"places\"         : [\n      {\"id\": \"SAN\", \"name\": \"San Diego International Airport\", \"municipality\": \"San Diego\", \"region\": \"California\", \"country\": \"United States\", \"latitude\": \"32.7332\", \"longitude\": \"-117.1897\", \"altitude\": \"17\"}\n    ]\n  }",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"test\",\n    \"limit\"          : 10\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -92,12 +106,116 @@
 				},
 				"url": {
 					"raw": "{{BASE_URL}}/api/near",
+					"raw": "{{BASE_URL}}/api/find",
 					"host": [
 						"{{BASE_URL}}"
 					],
 					"path": [
 						"api",
 						"near"
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "pbraford: Test limit is populated",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const limit = pmResponse.limit;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"limit is 10\", function () {",
+							"    pm.expect(limit).to.eql(10);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "461590ca-9b46-416b-86cf-52414cc444d9",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"test\",\n    \"limit\"          : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "pbraford: Test places is empty with no request info",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"places is empty\", function () {",
+							"    pm.expect(places).to.eql([]);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "ffd8ccaa-6431-448f-977d-3783f2611191",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"test\",\n    \"limit\"          : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
 					]
 				}
 			},
