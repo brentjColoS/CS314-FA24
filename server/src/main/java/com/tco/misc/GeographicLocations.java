@@ -91,7 +91,20 @@ public class GeographicLocations {
 
             // query for near places based on calculated scaled ranges 
             Places nearPlaces = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, longPlusDelta));
-            Places orderedNearPlaces = nearOrganizer(place, nearPlaces); 
+
+            // checks to make sure its within distance limits (without this - tests were giving us 1 or 2 miles over distance)
+            Places filteredPlaces = new Places();
+            for (Place targetPlace: nearPlaces){
+                Long calculatedDistance= calc.between(place, targetPlace, earthRadius);
+
+                //adds it to actualPlaces if its within given distance
+                if (calculatedDistance<=distance){
+                    filteredPlaces.add(targetPlace);
+                }
+            }
+
+            // orders places based on ascending distances 
+            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces); 
             return orderedNearPlaces; 
 
         } catch (Exception e) {
