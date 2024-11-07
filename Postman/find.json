@@ -51,6 +51,56 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "tlthomas: No formula specified Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "e1ec6bd3-2237-4436-b6ab-c0110687c624",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Response has no formula\", function () {",
+							"    pm.expect(pmResponse.formula).to.be.undefined;",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "b37b60b8-b618-4f72-92a2-c2d1a2f8cec3",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"near\",\n  \"place\"          : {\"latitude\":\"40.5762\", \"longitude\":\"-105.0808\"},\n  \"distance\"       : 5,\n  \"earthRadius\"    : 3959,\n  \"limit\"          : 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
