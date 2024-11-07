@@ -154,6 +154,56 @@
 			"response": []
 		},
 		{
+			"name": "tgdallas: near test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "19b014d4-eedc-4d69-89ff-2158aaad8ccc",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Response has formula\", function () {",
+							"    pm.expect(pmResponse.formula).to.equal(\"cosines\"); ",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "b490b1d4-99d7-4f03-a61e-40e6d639bf6f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"near\",\n  \"place\"          : {\"latitude\":\"40.5762\", \"longitude\":\"-105.0808\"},\n  \"distance\"       : 5,\n  \"earthRadius\"    : 3959,\n  \"formula\"        : \"cosines\",\n  \"limit\"          : 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "tlthomas: Place with 1 near",
 			"event": [
 				{
