@@ -154,6 +154,57 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "pbraford: Test places is empty with no request info",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"places is empty\", function () {",
+							"    pm.expect(places).to.eql([]);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "ffd8ccaa-6431-448f-977d-3783f2611191",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"test\",\n    \"limit\"          : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
