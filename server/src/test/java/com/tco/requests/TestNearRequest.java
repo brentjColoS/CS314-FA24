@@ -9,6 +9,9 @@ import org.junit.jupiter.api.DisplayName;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -58,6 +61,14 @@ public class TestNearRequest {
     public void testingGetLimit() {
         assertEquals(5, nearRequest.getLimit());
     }
-  
+
+    @Test
+    @DisplayName("trowbsco: Testing getDistances() method")
+    public void testingGetDistances(){
+        testDistances.add(33L);
+        ArrayList<Long> expected = new ArrayList<>();
+        expected.add(33L);
+        assertEquals(expected, nearRequest.getDistances());
+    }
 }
 
