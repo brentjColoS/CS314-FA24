@@ -4,11 +4,11 @@ package com.tco.misc;
  * needs and won't collide with existing issues.
  */
 public class BadRequestException extends Exception {
-    BadRequestException(){
+    public BadRequestException(){
         super();
     }
 
-    BadRequestException(String message) {
+    public BadRequestException(String message) {
         super(message);
     }
 }
