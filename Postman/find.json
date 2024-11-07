@@ -62,6 +62,7 @@
 						"exec": [
 							"const pmResponse = pm.response.json();",
 							"const distances = pmResponse.distances;",
+							"const match = pmResponse.match;",
 							"",
 							"console.log(pmResponse)",
 							"",
