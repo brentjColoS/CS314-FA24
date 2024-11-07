@@ -22,6 +22,9 @@ public class FindRequest extends Request {
 
     @Override
     public void buildResponse() throws BadRequestException {
+        if (type != null || where != null) {
+            throw new BadRequestException("Error: Bad request, Type and Where are not yet supported.");
+        }
         GeographicLocations locations = new GeographicLocations();
         this.places = locations.find(match, type, where, limit);
         log.trace("buildResponse -> {}", this);
