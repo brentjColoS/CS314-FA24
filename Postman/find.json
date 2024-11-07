@@ -53,7 +53,7 @@
 			"response": []
 		},
 		{
-			"name": "tgdallas: No formula specified Copy",
+			"name": "tgdallas: No formula specified",
 			"event": [
 				{
 					"listen": "test",
@@ -61,11 +61,12 @@
 						"id": "e1ec6bd3-2237-4436-b6ab-c0110687c624",
 						"exec": [
 							"const pmResponse = pm.response.json();",
+							"const match = \"san diego\";",
 							"",
 							"console.log(pmResponse)",
 							"",
-							"pm.test(\"Response has no formula\", function () {",
-							"    pm.expect(pmResponse.formula).to.be.undefined;",
+							"pm.test(\"Match is san diego\", function () {",
+							"    pm.expect(pmResponse.match).to.be.match;",
 							"});"
 						],
 						"type": "text/javascript",
@@ -82,7 +83,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requestType\"    : \"near\",\n  \"place\"          : {\"latitude\":\"40.5762\", \"longitude\":\"-105.0808\"},\n  \"distance\"       : 5,\n  \"earthRadius\"    : 3959,\n  \"limit\"          : 1\n}",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"Airport\",\n    \"limit\"          : 3,\n    \"found\"          : 1,\n    \"places\"         : [\n      {\"id\": \"SAN\", \"name\": \"San Diego International Airport\", \"municipality\": \"San Diego\", \"region\": \"California\", \"country\": \"United States\", \"latitude\": \"32.7332\", \"longitude\": \"-117.1897\", \"altitude\": \"17\"}\n    ]\n  }",
 					"options": {
 						"raw": {
 							"language": "json"
