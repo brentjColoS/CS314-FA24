@@ -59,4 +59,10 @@ public class TestFindRequest {
         assertEquals(10, findRequest.getLimit());
     }
 
+    @Test
+    @DisplayName("pbraford: testing getFound()")
+    void testGetLimit(){
+        assertEquals(5, findRequest.getFound());
+    }
+
 }
