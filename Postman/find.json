@@ -51,6 +51,57 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "pbraford: Test match is populated",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const match = pmResponse.match;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"match is test\", function () {",
+							"    pm.expect(match).to.eql(\"test\");",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "d7473e87-21c8-4c73-b715-938a934444e4",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"test\",\n    \"limit\"          : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
