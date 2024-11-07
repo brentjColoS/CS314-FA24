@@ -53,6 +53,11 @@ public class TestNearRequest {
         assertEquals("Haversine", nearRequest.getFormula());
     }
 
+    @Test
+    @DisplayName("pbraford: Testing getLimit() method")
+    public void testingGetLimit() {
+        assertEquals(5, nearRequest.getLimit());
+    }
   
 }
 
