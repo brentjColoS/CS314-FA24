@@ -53,6 +53,10 @@ public class TestFindRequest {
         assertNotNull(where, "where should not be null");;
     }
 
+    @Test
+    @DisplayName("trowbsco: testing getLimit()")
+    void testGetLimit(){
+        assertEquals(10, findRequest.getLimit());
+    }
 
-  
 }
