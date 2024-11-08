@@ -45,7 +45,7 @@ public class TestFindRequest {
     }
 
     @Test
-    @DisplayName("Test getWhere()")
+    @DisplayName("ilse2004: Test getWhere()")
     void testGetWhere(){
         String[] where = findRequest.getWhere();
         assertEquals(1, where.length, "where should contain one");
