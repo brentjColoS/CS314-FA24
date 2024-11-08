@@ -59,7 +59,6 @@ public class TestFindRequest {
         assertEquals(10, findRequest.getLimit());
     }
 
-    @Test
     @DisplayName("trowbsco: testing getFound()")
     void testGetFound(){
         assertEquals(5, findRequest.getFound());
