@@ -9,6 +9,7 @@ public class TestGeographicLocations {
     private final GeographicLocations geographicLocations = new GeographicLocations();
 
     @Test
+    @DisplayName("brentj: No places should be returned when there is no match.")
     public void testFind_WithNoMatch() {
         String match = "NonExistentPlace";
         String[] type = {"validType"};
@@ -22,6 +23,7 @@ public class TestGeographicLocations {
     }
 
     @Test
+    @DisplayName("brentj: The result size should be non-negative, even if fewer results are available than the limit.")
     public void testFind_WithLimitExceedingResults() {
         String match = "Park";
         String[] type = {"validType"};
@@ -35,6 +37,7 @@ public class TestGeographicLocations {
     }
 
     @Test
+    @DisplayName("brentj: No places should be found for a non-existent match.")
     public void testFound_WithNoMatch() {
         String match = "NonExistentPlace";
         String[] type = {"validType"};
@@ -46,6 +49,7 @@ public class TestGeographicLocations {
     }
 
     @Test
+    @DisplayName("brentj: No places should be returned when the distance is zero.")
     public void testNear_WithZeroDistance() {
         Place place = new Place();
         place.put("latitude", "40.7128");
@@ -63,6 +67,7 @@ public class TestGeographicLocations {
     }
 
     @Test
+    @DisplayName("brentj: All possible places should be within this very large distance.")
     public void testNear_WithVeryLargeDistance() {
         Place place = new Place();
         place.put("latitude", "40.7128");
