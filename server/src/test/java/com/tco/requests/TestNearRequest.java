@@ -70,5 +70,11 @@ public class TestNearRequest {
         expected.add(33L);
         assertEquals(expected, nearRequest.getDistances());
     }
+
+    @Test 
+    @DisplayName("trowbsco: Test that there are 0 places in size")
+    public void noPlace() {
+        assertEquals(0, testPlaces.size());
+    }
 }
 
