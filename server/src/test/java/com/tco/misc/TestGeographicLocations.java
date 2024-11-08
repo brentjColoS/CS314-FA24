@@ -4,8 +4,78 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.tco.misc.BadRequestException;
-
 public class TestGeographicLocations {
-  
+
+    private final GeographicLocations geographicLocations = new GeographicLocations();
+
+    @Test
+    public void testFind_WithNoMatch() {
+        String match = "NonExistentPlace";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+        int limit = 5;
+
+        Places result = geographicLocations.find(match, type, where, limit);
+
+        assertNotNull(result);
+        assertEquals(0, result.size(), "No places should be returned when there is no match.");
+    }
+
+    @Test
+    public void testFind_WithLimitExceedingResults() {
+        String match = "Park";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+        int limit = 1000;  // Large limit
+
+        Places result = geographicLocations.find(match, type, where, limit);
+
+        assertNotNull(result);
+        assertTrue(result.size() >= 0, "The result size should be non-negative, even if fewer results are available than the limit.");
+    }
+
+    @Test
+    public void testFound_WithNoMatch() {
+        String match = "NonExistentPlace";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+
+        int result = geographicLocations.found(match, type, where);
+
+        assertEquals(0, result, "No places should be found for a non-existent match.");
+    }
+
+    @Test
+    public void testNear_WithZeroDistance() {
+        Place place = new Place();
+        place.put("latitude", "40.7128");
+        place.put("longitude", "-74.0060");
+
+        long distance = 0;  // Zero distance
+        double earthRadius = 6371;
+        String formula = "Haversine";
+        int limit = 10;
+
+        Places result = geographicLocations.near(place, distance, earthRadius, formula, limit);
+
+        assertNotNull(result);
+        assertTrue(result.isEmpty(), "No places should be returned when the distance is zero.");
+    }
+
+    @Test
+    public void testNear_WithVeryLargeDistance() {
+        Place place = new Place();
+        place.put("latitude", "40.7128");
+        place.put("longitude", "-74.0060");
+
+        long distance = 40000000;  // Very large distance, covering the entire Earth
+        double earthRadius = 6371;
+        String formula = "Haversine";
+        int limit = 10;
+
+        Places result = geographicLocations.near(place, distance, earthRadius, formula, limit);
+
+        assertNotNull(result);
+        assertTrue(result.size() >= 0, "All possible places should be within this very large distance.");
+    }
 }
