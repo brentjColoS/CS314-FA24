@@ -104,7 +104,7 @@ public class GeographicLocations {
             }
 
             // orders places based on ascending distances 
-            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces, limit); 
+            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces); 
 
             // return list of size limit
             if (orderedNearPlaces.size() > limit) {
@@ -140,7 +140,7 @@ public class GeographicLocations {
     }
 
     // Helper method to organize places list based on ascending order of distance from target place 
-    public Places nearOrganizer(Place place, Places places, int limit) {
+    public Places nearOrganizer(Place place, Places places) {
         places.sort((p1, p2) -> {
             Long distance1 = calc.between(place, p1, this.earthRad);
             Long distance2 = calc.between(place, p2, this.earthRad); 
