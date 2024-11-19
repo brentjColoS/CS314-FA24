@@ -67,7 +67,7 @@ public class GeographicLocations {
 
             // latitude and longitude shifted for radius calculation
             double targetLatShifted = targetLat + 1; 
-            double targetLongShifted = targetLong - 1; 
+            double targetLongShifted = targetLong + 1; 
 
             // Create new place objects with shifted latitude and longitudes 
             Place latPlace = new Place(String.valueOf(targetLatShifted), String.valueOf(targetLong)); 
