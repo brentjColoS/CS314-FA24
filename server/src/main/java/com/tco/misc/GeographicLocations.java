@@ -67,7 +67,7 @@ public class GeographicLocations {
 
             // latitude and longitude shifted for radius calculation
             double targetLatShifted = targetLat + 1; 
-            double targetLongShifted = targetLong + 1; 
+            double targetLongShifted = targetLong - 1; 
 
             // Create new place objects with shifted latitude and longitudes 
             Place latPlace = new Place(String.valueOf(targetLatShifted), String.valueOf(targetLong)); 
@@ -104,8 +104,18 @@ public class GeographicLocations {
             }
 
             // orders places based on ascending distances 
-            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces); 
-            return orderedNearPlaces; 
+            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces, limit); 
+
+            // return list of size limit
+            if (orderedNearPlaces.size() > limit) {
+                Places temp = new Places(); 
+                for (int i = 0; i < limit; i++) {
+                    temp.add(orderedNearPlaces.get(i)); 
+                }
+                orderedNearPlaces.clear();
+                orderedNearPlaces.addAll(temp); 
+            }
+            return orderedNearPlaces;
 
         } catch (Exception e) {
             System.err.println("Exception: " + e.getMessage()); 
@@ -130,7 +140,7 @@ public class GeographicLocations {
     }
 
     // Helper method to organize places list based on ascending order of distance from target place 
-    public Places nearOrganizer(Place place, Places places) {
+    public Places nearOrganizer(Place place, Places places, int limit) {
         places.sort((p1, p2) -> {
             Long distance1 = calc.between(place, p1, this.earthRad);
             Long distance2 = calc.between(place, p2, this.earthRad); 
