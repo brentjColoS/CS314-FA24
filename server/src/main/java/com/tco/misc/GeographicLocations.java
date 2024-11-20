@@ -26,9 +26,12 @@ public class GeographicLocations {
             Places allPlaces= Database.places(query);
 
             //Checks for places depending on the matched name string. 
-            //unsure if i should call the name like this but its what made sense to me so double check pls
             for(Place place: allPlaces){
-                if (place.get("name") != null && place.get("name").toLowerCase().contains(match.toLowerCase())){
+                boolean matchedName=place.get("name") != null && place.get("name").toLowerCase().contains(match.toLowerCase());
+                boolean matchedType= (type == null || type.length == 0) || containsIgnoreCase(type, place.get("type"));
+                boolean matchWhere = (where == null || where.length == 0) || containsIgnoreCase(where, place.get("region"));
+
+                if (matchedName && matchedType && matchWhere){
                     matchedPlace.add(place);
                 }
                 if (matchedPlace.size()>=limit){
@@ -39,6 +42,16 @@ public class GeographicLocations {
             System.err.println("Exception: "+ e.getMessage());
         }
         return matchedPlace;
+    }
+    //Helper method that checks for type and where in an array, ignoring case sensitivity
+    private boolean containsIgnoreCase(String[] array, String value){
+        if (value==null) return false;
+        for (String element: array){
+            if (element.equalsIgnoreCase(value)){
+                return true;
+            }
+        }
+        return false;
     }
 
     public Integer found (String match, String[] type, String[] where) {
