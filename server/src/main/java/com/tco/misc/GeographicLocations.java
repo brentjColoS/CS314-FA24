@@ -105,7 +105,17 @@ public class GeographicLocations {
 
             // orders places based on ascending distances 
             Places orderedNearPlaces = nearOrganizer(place, filteredPlaces); 
-            return orderedNearPlaces; 
+
+            // return list of size limit
+            if (orderedNearPlaces.size() > limit) {
+                Places temp = new Places(); 
+                for (int i = 0; i < limit; i++) {
+                    temp.add(orderedNearPlaces.get(i)); 
+                }
+                orderedNearPlaces.clear();
+                orderedNearPlaces.addAll(temp); 
+            }
+            return orderedNearPlaces;
 
         } catch (Exception e) {
             System.err.println("Exception: " + e.getMessage()); 

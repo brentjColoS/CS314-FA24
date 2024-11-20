@@ -3,6 +3,7 @@ package com.tco.misc;
 public class Select {
 
     private final static String TABLE = "world";
+    // Columns for near
 	private final static String COLUMNS = "world.id,world.name,latitude,longitude,altitude,type,world.municipality,region.name as region,country.name as country";
     private final static String COLUMN = "name";
 
@@ -22,7 +23,7 @@ public class Select {
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
-    // Response statement for found differs from near in order and column types so may need to implement one specifically for found
+    // Statement for near
     static String statement(String where, String data, String limit) {
         return "SELECT "
               + data
@@ -31,8 +32,6 @@ public class Select {
               + " INNER JOIN country ON world.iso_country = country.id"
               + " INNER JOIN region ON world.iso_region = region.id"
               + where
-              + " ORDER BY world.id, continent.name, latitude, longitude, altitude, type, world.municipality, region.name, country.name "
-              + limit
-              + " ;";
+              + " ORDER BY world.id, continent.name, latitude, longitude, altitude, type, world.municipality, region.name, country.name;";
     }
 }
