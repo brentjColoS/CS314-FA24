@@ -80,8 +80,8 @@ public class GeographicLocations {
             // Find change of latitude with given and shifted coordinates
             Long unitOfLatitude = calc.between(place, latPlace, earthRadius); 
             double latitudeDelta =(double) distance / unitOfLatitude; 
-            double latMinusDelta = targetLat - latitudeDelta;
-            double latPlusDelta = targetLat + latitudeDelta; 
+            double latMinusDelta = Math.max(targetLat - latitudeDelta, -90);
+            double latPlusDelta = Math.min(targetLat + latitudeDelta, 90); 
 
             // Find change of longitude with given and shifted coordinates
             Long unitOfLongitude = calc.between(place, longPlace, earthRadius); 
