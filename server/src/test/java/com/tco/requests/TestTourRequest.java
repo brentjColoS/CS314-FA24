@@ -104,4 +104,15 @@ public class TestTourRequest {
         request.buildResponse();
         assertEquals(5, request.getPlaces().size(), "Should have 5 places");
     }
+    @Test
+    @DisplayName("ilse2004: Test no formula specified returns no response")
+    public void testNoFormulaSpecified() throws BadRequestException {
+        Places places = new Places();
+        places.add(new Place("40.5706567", "-105.0853995"));
+        TourRequest requestWithNoFormula = new TourRequest(null, places, 1.0, 1.0);
+        requestWithNoFormula.buildResponse();
+
+    assertEquals(places, requestWithNoFormula.getPlaces(), "Places should remain unchanged when no formula is specified.");
+    assertNotNull(requestWithNoFormula.getPlaces(), "Places should not be null even when no formula is specified.");
+}
 }
