@@ -18,7 +18,9 @@ public class GeographicLocations {
     private double earthRad; 
 
 
-    public Places find (String match, String[] type, String[] where, int limit) {
+    // Not sure if this did anything useful, but changed constructor order so that the two required
+    // constructors, match and limit, come before the non-required ones. 
+    public Places find (String match, int limit, String[] type, String[] where) {
         Places matchedPlace = new Places();
         try{
             //query for places that match criteria.
@@ -43,6 +45,7 @@ public class GeographicLocations {
         }
         return matchedPlace;
     }
+    
     //Helper method that checks for type and where in an array, ignoring case sensitivity
     private boolean containsIgnoreCase(String[] array, String value){
         if (value==null) return false;
@@ -54,18 +57,17 @@ public class GeographicLocations {
         return false;
     }
 
+    // Updated found to first form the SQL statement in Select.match, and then call places
+    // to query the database 
     public Integer found (String match, String[] type, String[] where) {
-        Integer numMatchedPlace = 0;
-        try{
-            Places allPlaces= Database.places(match);
+        Integer numMatchedPlace = 0; 
+        try {
+            String sql = Select.match(match, 0); 
+            Places countPlaces = Database.places(sql); 
+            numMatchedPlace = countPlaces.size(); 
 
-            for(Place place: allPlaces){
-                if (place.get("name").toLowerCase().contains(match.toLowerCase())){
-                    numMatchedPlace++;
-                }
-            }
-        } catch (Exception e){
-            System.err.println("Exception: "+ e.getMessage());
+        } catch (Exception e) {
+            System.err.println("Exception: " + e.getMessage()); 
         }
         return numMatchedPlace;
     }
