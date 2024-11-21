@@ -301,6 +301,57 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "ilse2004-findFoundTest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "55920bda-5fb5-4f77-9af4-8a6a9aa1b704",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const found = pmResponse.found;",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"pm.test(\"found is 0\", function () {",
+							"    pm.expect(found).to.eql(0);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "1ee11642-5e64-4fd4-b49c-1a78414c4da1",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"Rf\",\n    \"limit\": 2\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
