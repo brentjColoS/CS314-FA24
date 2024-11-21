@@ -89,4 +89,19 @@ public class TestTourRequest {
         assertNotNull(request.getPlaces(), "Places should be updated with the 25 places.");
         assertEquals(25, request.getPlaces().size(), "Should have 25 places after buildResponse.");
     }
+
+    @Test
+    @DisplayName("trowbsco: test when vicenty is specified?")
+    public void testVicentySpecified() throws BadRequestException{
+        Places places = new Places();
+        places.add(new Place("-14.891667", "13.464722"));  
+        places.add(new Place("-35.832518", "137.564555")); 
+        places.add(new Place("-24.63111", "25.919056"));
+        places.add(new Place("42.569289", "1.489232"));  
+        places.add(new Place("41.314240", "19.433694")); 
+
+        request = new TourRequest("vincenty", places, 1.0, 1.0);
+        request.buildResponse();
+        assertEquals(5, request.getPlaces().size(), "Should have 5 places");
+    }
 }
