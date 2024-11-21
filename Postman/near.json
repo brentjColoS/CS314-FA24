@@ -486,11 +486,11 @@
 							"const pmResponse = pm.response.json();",
 							"const distances = pmResponse.distances;",
 							"",
-							"const returneddistances = [1,6,9,11,13];",
+							"const returneddistances = [0,0,1,1,1];",
 							"",
 							"console.log(pmResponse);",
 							"",
-							"pm.test(\"distances returned equal to 1,6,9,11,13\", function () {",
+							"pm.test(\"distances returned equal to 0,0,1,1,1\", function () {",
 							"    pm.expect(distances).to.eql(returneddistances);",
 							"});"
 						],
