@@ -527,6 +527,59 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "tlthomas: Place with 10 limit",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "5f83691b-175e-4063-a31d-cec4fb9deb11",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"pm.test(\"Places at 0 index is Tri-County; places at index 9 is Frederick\", function () {",
+							"    pm.expect(places[0].name).to.eql(\"Tri-County Heliport\"); ",
+							"    pm.expect(places[9].name).to.eql(\"Frederick-Firestone F.S. #2 Heliport\"); ",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "7ed0a7f8-626f-42fd-bab2-4ed6d3261198",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"near\",\n    \"place\": {\n        \"latitude\": \"40\",\n        \"longitude\": \"-105\"\n    },\n    \"distance\": 15,\n    \"formula\": \"haversine\",\n    \"earthRadius\": 3959,\n    \"limit\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
