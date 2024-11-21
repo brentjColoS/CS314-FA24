@@ -474,6 +474,59 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "ilse2004-nearTest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "5e2dfc88-c472-471b-9f93-79d047b72b12",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const distances = pmResponse.distances;",
+							"",
+							"const returneddistances = [0,0,1,1,1];",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"pm.test(\"distances returned equal to 0,0,1,1,1\", function () {",
+							"    pm.expect(distances).to.eql(returneddistances);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "1dc7e6b9-1efa-4291-b3ef-15e959a26867",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"near\",\n    \"place\": {\n        \"latitude\": \"39.7392\",\n        \"longitude\": \"-104.9903\"\n    },\n    \"distance\": 15,\n    \"formula\": \"haversine\",\n    \"earthRadius\": 3959,\n    \"limit\": 5\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
