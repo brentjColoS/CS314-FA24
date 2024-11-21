@@ -16,7 +16,7 @@ public class TestGeographicLocations {
         String[] where = {"validWhere"};
         int limit = 5;
 
-        Places result = geographicLocations.find(match, type, where, limit);
+        Places result = geographicLocations.find(match, limit, type, where);
 
         assertNotNull(result);
         assertEquals(0, result.size(), "No places should be returned when there is no match.");
@@ -30,7 +30,7 @@ public class TestGeographicLocations {
         String[] where = {"validWhere"};
         int limit = 1000;  // Large limit
 
-        Places result = geographicLocations.find(match, type, where, limit);
+        Places result = geographicLocations.find(match, limit, type, where);
 
         assertNotNull(result);
         assertTrue(result.size() >= 0, "The result size should be non-negative, even if fewer results are available than the limit.");

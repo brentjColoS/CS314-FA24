@@ -3,7 +3,6 @@ package com.tco.misc;
 public class Select {
 
     private final static String TABLE = "world";
-    // Columns for near
 	private final static String COLUMNS = "world.id,world.name,latitude,longitude,altitude,type,world.municipality,region.name as region,country.name as country";
     private final static String COLUMN = "name";
 
@@ -13,13 +12,14 @@ public class Select {
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
-    static String found(String match) {
-        String where = " WHERE " + COLUMN + " LIKE \"%" + match + "%\" ";
-        return statement(where, "COUNT(*) AS count ", "");
-    }
-
+    // Updated match to form where string for match query 
     static String match(String match, int limit) {
-        String where = " WHERE " + COLUMN + " LIKE \"%" + match + "%\" ";
+        String where = " WHERE world.name LIKE \"%" + match + "%\""
+                        + " OR region.name LIKE \"%" + match + "%\""
+                        + " OR world.municipality LIKE \"%" + match + "%\""
+                        + " OR country.name LIKE \"%" + match + "%\""
+                        + " OR continent.name LIKE \"%" + match + "%\""
+                        + " OR world.ID LIKE \"%" + match + "%\"";
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 

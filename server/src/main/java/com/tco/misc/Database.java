@@ -12,10 +12,8 @@ import com.tco.misc.Places;
 public class Database {
 
     private final static String TABLE = "world";
-    // NEAR columns string
+    
 	private final static String COLUMNS = "id,name,latitude,longitude,altitude,type,municipality,region,country";
-    // TODO FIND columns string
-
 
     public static ResultSet performQuery (String sql) throws Exception {
         try (
@@ -39,8 +37,6 @@ public class Database {
         return results.getInt("count");
     }
 
-    // NEAR places
-    // The string columns for find will be different 
     public static Places places(String sql) throws Exception {
         ResultSet results = performQuery(sql);
         String columns = COLUMNS;
@@ -52,12 +48,9 @@ public class Database {
             for (String col : cols) {
                 place.put(col, results.getString(col));
             }
-            // place.put("index", String.format("%d", ++count));
+            //place.put("index", String.format("%d", ++count));
             places.add(place);
         }
         return places;
     }
-
-    //TODO FIND places 
-    // Just a copy of the places method above but with different String for columns
 }
