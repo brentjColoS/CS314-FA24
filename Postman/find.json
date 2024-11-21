@@ -301,6 +301,57 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "ilse2004-findFoundTest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "55920bda-5fb5-4f77-9af4-8a6a9aa1b704",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const found = pmResponse.found;",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"pm.test(\"found is 1\", function () {",
+							"    pm.expect(found).to.eql(1);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "1ee11642-5e64-4fd4-b49c-1a78414c4da1",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"Rf\",\n    \"limit\": 2,\n    \"found\": 1,\n    \"places\": [\n        {\n            \"id\": \"00A\",\n            \"name\": \"Total Rf Heliport\",\n            \"municipality\": \"Bensalem\",\n            \"region\": \"Pennsylvania\",\n            \"country\": \"United States\",\n            \"latitude\": \"40.07080078125\",\n            \"longitude\": \"-74.93360137939453\",\n            \"altitude\": \"11\"\n        },\n        {\n            \"id\": \"KBOS\",\n            \"name\": \"Lorden Ii Heliport\",\n            \"municipality\": \"Boston\",\n            \"region\": \"Massachusetts\",\n            \"country\": \"United States\",\n            \"latitude\": \"42.3629444\",\n            \"longitude\": \"-71.0063889\",\n            \"altitude\": \"5\"\n        }\n    ]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
