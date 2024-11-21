@@ -205,7 +205,7 @@
 			"response": []
 		},
 		{
-			"name": "pbraford: Test places is empty with no request info",
+			"name": "pbraford: Test places is empty with 0 limit",
 			"event": [
 				{
 					"listen": "test",
@@ -235,7 +235,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"test\",\n    \"limit\"          : 10\n}",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"test\",\n    \"limit\"          : 0\n}",
 					"options": {
 						"raw": {
 							"language": "json"
