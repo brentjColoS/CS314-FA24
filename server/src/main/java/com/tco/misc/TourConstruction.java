@@ -48,15 +48,14 @@ public abstract class TourConstruction {
         long nearestDist = Long.MAX_VALUE;
     
         for (int j = 0; j < placesArray.length; j++) {
-            if (!visited[j]) {
-                long currDist = calculator.between(current, placesArray[j], radius);
-                if (currDist < nearestDist) {
-                    nearestIndex = j;
-                    nearestDist = currDist;
-                }
+            if (visited[j]) continue;
+    
+            long currDist = calculator.between(current, placesArray[j], radius);
+            if (currDist < nearestDist) {
+                nearestIndex = j;
+                nearestDist = currDist;
             }
         }
-        
         return nearestIndex;
     }
     
