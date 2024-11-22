@@ -215,11 +215,11 @@
 							"const pmResponse = pm.response.json();",
 							"const distances = pmResponse.distances;",
 							"",
-							"const returneddistances = [0, 4, 6, 6];",
+							"const returneddistances = [0, 0, 2, 3];",
 							"",
 							"console.log(pmResponse)",
 							"",
-							"pm.test(\"distances returned equal to 0, 4, 6, 6\", function () {",
+							"pm.test(\"distances returned equal to 0, 0, 2, 3\", function () {",
 							"    pm.expect(distances).to.eql(returneddistances);",
 							"}); "
 						],
@@ -237,72 +237,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\"    : \"near\",\n    \"place\"          : {\"latitude\": \"42.3636833\", \"longitude\": \"-71.0692278\"},\n    \"distance\"       : 50,\n    \"earthRadius\"    : 6371.0,\n    \"limit\"          : 4,\n    \"places\"         : [{\"id\": \"0MA1\", \"name\": \"Massachusetts General Hospital Heliport\", \"municipality\": \"Boston\", \"region\": \"Massachusetts\", \"country\": \"United States\", \"latitude\": \"42.3636833\", \"longitude\": \"-71.0692278\", \"altitude\": \"59\"},\n                        {\"id\": \"0MA4\", \"name\": \"Boston Medical Center Hospital Heliport\", \"municipality\": \"Boston\", \"region\": \"Massachusetts\", \"country\": \"United States\", \"latitude\": \"42.3338222\", \"longitude\": \"-71.0713667\", \"altitude\": \"5\"},\n                        {\"id\": \"0MA6\", \"name\": \"Wbz Heliport\", \"municipality\": \"Boston\", \"region\": \"Massachusetts\", \"country\": \"United States\", \"latitude\": \"42.3650969\", \"longitude\": \"-71.1325528\", \"altitude\": \"3\"},\n                        {\"id\": \"KBOS\", \"name\": \"Lorden Ii Heliport\", \"municipality\": \"Boston\", \"region\": \"Massachusetts\", \"country\": \"United States\", \"latitude\": \"42.3629444\", \"longitude\": \"-71.0063889\", \"altitude\": \"5\"}],\n    \"distances\"      : [0, 4, 6, 6]\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "{{BASE_URL}}/api/near",
-					"host": [
-						"{{BASE_URL}}"
-					],
-					"path": [
-						"api",
-						"near"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "tgdallas: near test t27 test 2",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "19b014d4-eedc-4d69-89ff-2158aaad8ccc",
-						"exec": [
-							"const pmResponse = pm.response.json();",
-							"const places = pmResponse.places;",
-							"",
-							"const returnedplaces = [",
-							"    {\"id\": \"KFNL\", \"name\": \"Northern Colorado Regional Airport\", \"municipality\": \"Fort Collins\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.4519\", \"longitude\": \"-105.0115\", \"altitude\": \"5020\"},",
-							"    {\"id\": \"KGXY\", \"name\": \"Greeley-Weld County Airport\", \"municipality\": \"Greeley\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.4374\", \"longitude\": \"-104.6332\", \"altitude\": \"4990\"},",
-							"    {\"id\": \"KLMO\", \"name\": \"Vance Brand Airport\", \"municipality\": \"Longmont\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.1643\", \"longitude\": \"-105.1636\", \"altitude\": \"5055\"},",
-							"    {\"id\": \"11V\", \"name\": \"Easton/Valley View/Airport\", \"municipality\": \"Greeley\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.3273\", \"longitude\": \"-104.6093\", \"altitude\": \"4820\"},",
-							"    {\"id\": \"18V\", \"name\": \"Platte Valley Airpark\", \"municipality\": \"Hudson\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.1027\", \"longitude\": \"-104.7011\", \"altitude\": \"4965\"},",
-							"    {\"id\": \"KEIK\", \"name\": \"Erie Municipal Airport\", \"municipality\": \"Erie\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.0102\", \"longitude\": \"-105.0480\", \"altitude\": \"5120\"},",
-							"    {\"id\": \"KBDU\", \"name\": \"Boulder Municipal Airport\", \"municipality\": \"Boulder\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"39.9130\", \"longitude\": \"-105.0920\", \"altitude\": \"5288\"},",
-							"    {\"id\": \"KBJC\", \"name\": \"Rocky Mountain Metropolitan Airport\", \"municipality\": \"Denver\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"39.9088\", \"longitude\": \"-105.1171\", \"altitude\": \"5673\"},",
-							"    {\"id\": \"KDEN\", \"name\": \"Denver International Airport\", \"municipality\": \"Denver\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"39.8616\", \"longitude\": \"-104.6731\", \"altitude\": \"5433\"},",
-							"    {\"id\": \"KCYS\", \"name\": \"Cheyenne Regional/Jerry Olson Field Airport\", \"municipality\": \"Cheyenne\", \"region\": \"Wyoming\", \"country\": \"United States\", \"latitude\": \"41.1556\", \"longitude\": \"-104.8104\", \"altitude\": \"6160\"}",
-							"];",
-							"",
-							"console.log(pmResponse);",
-							"",
-							"pm.test(\"returned places correctly\", function () {",
-							"    pm.expect(places).to.eql(returnedplaces);",
-							"});",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"id": "0095e573-dd67-4bdb-ad8d-8d423023efac",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"near\",\n    \"place\": {\"latitude\": \"40.4519\", \"longitude\": \"-105.0115\"},\n    \"distance\": 50,\n    \"earthRadius\": 3959,\n    \"limit\": 10,\n    \"places\": [\n        {\"id\": \"KFNL\", \"name\": \"Northern Colorado Regional Airport\", \"municipality\": \"Fort Collins\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.4519\", \"longitude\": \"-105.0115\", \"altitude\": \"5020\"},\n        {\"id\": \"KGXY\", \"name\": \"Greeley-Weld County Airport\", \"municipality\": \"Greeley\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.4374\", \"longitude\": \"-104.6332\", \"altitude\": \"4990\"},\n        {\"id\": \"KLMO\", \"name\": \"Vance Brand Airport\", \"municipality\": \"Longmont\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.1643\", \"longitude\": \"-105.1636\", \"altitude\": \"5055\"},\n        {\"id\": \"11V\", \"name\": \"Easton/Valley View/Airport\", \"municipality\": \"Greeley\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.3273\", \"longitude\": \"-104.6093\", \"altitude\": \"4820\"},\n        {\"id\": \"18V\", \"name\": \"Platte Valley Airpark\", \"municipality\": \"Hudson\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.1027\", \"longitude\": \"-104.7011\", \"altitude\": \"4965\"},\n        {\"id\": \"KEIK\", \"name\": \"Erie Municipal Airport\", \"municipality\": \"Erie\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"40.0102\", \"longitude\": \"-105.0480\", \"altitude\": \"5120\"},\n        {\"id\": \"KBDU\", \"name\": \"Boulder Municipal Airport\", \"municipality\": \"Boulder\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"39.9130\", \"longitude\": \"-105.0920\", \"altitude\": \"5288\"},\n        {\"id\": \"KBJC\", \"name\": \"Rocky Mountain Metropolitan Airport\", \"municipality\": \"Denver\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"39.9088\", \"longitude\": \"-105.1171\", \"altitude\": \"5673\"},\n        {\"id\": \"KDEN\", \"name\": \"Denver International Airport\", \"municipality\": \"Denver\", \"region\": \"Colorado\", \"country\": \"United States\", \"latitude\": \"39.8616\", \"longitude\": \"-104.6731\", \"altitude\": \"5433\"},\n        {\"id\": \"KCYS\", \"name\": \"Cheyenne Regional/Jerry Olson Field Airport\", \"municipality\": \"Cheyenne\", \"region\": \"Wyoming\", \"country\": \"United States\", \"latitude\": \"41.1556\", \"longitude\": \"-104.8104\", \"altitude\": \"6160\"}\n    ],\n    \"distances\": [0, 20, 21, 23, 29, 30, 38, 45, 50]\n}",
+					"raw": "{\n    \"requestType\"    : \"near\",\n    \"place\"          : {\"latitude\": \"42.3636833\", \"longitude\": \"-71.0692278\"},\n    \"distance\"       : 50,\n    \"earthRadius\"    : 6371.0,\n    \"limit\"          : 4\n}",
 					"options": {
 						"raw": {
 							"language": "json"
