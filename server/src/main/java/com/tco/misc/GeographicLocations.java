@@ -73,69 +73,77 @@ public class GeographicLocations {
     }
 
     // TODO: this does not account for wrapping around the poles yet, will need to implement at some point 
-    public Places near (Place place, long distance, double earthRadius, String formula, int limit) {
-
+    public Places near(Place place, long distance, double earthRadius, String formula, int limit) {
         try {
-            // get latitude and longitude of target place
-            double targetLat = Double.parseDouble(place.get("latitude")); 
+            // Get latitude and longitude of target place
+            double targetLat = Double.parseDouble(place.get("latitude"));
             double targetLong = Double.parseDouble(place.get("longitude"));
-
-            // latitude and longitude shifted for radius calculation
-            double targetLatShifted = targetLat + 1; 
-            double targetLongShifted = targetLong + 1; 
-
-            // Create new place objects with shifted latitude and longitudes 
-            Place latPlace = new Place(String.valueOf(targetLatShifted), String.valueOf(targetLong)); 
-            Place longPlace = new Place(String.valueOf(targetLat), String.valueOf(targetLongShifted)); 
-
-            // distance calculator with specified formula
-            calc = CalculatorFactory.get(formula); 
-
-            this.earthRad = earthRadius; 
-            // Find change of latitude with given and shifted coordinates
-            Long unitOfLatitude = calc.between(place, latPlace, earthRadius); 
-            double latitudeDelta =(double) distance / unitOfLatitude; 
+    
+            // Create shifted coordinates for radius calculation
+            double targetLatShifted = targetLat + 1;
+            double targetLongShifted = targetLong + 1;
+    
+            // Create new Place objects with shifted latitudes and longitudes
+            Place latPlace = new Place(String.valueOf(targetLatShifted), String.valueOf(targetLong));
+            Place longPlace = new Place(String.valueOf(targetLat), String.valueOf(targetLongShifted));
+    
+            // Use Calculator based on specified formula
+            calc = CalculatorFactory.get(formula);
+            this.earthRad = earthRadius;
+    
+            // Calculate latitude and longitude deltas
+            double latitudeDelta = calculateDelta(place, latPlace, distance, true);
+            double longitudeDelta = calculateDelta(place, longPlace, distance, false);
+    
+            // Calculate latitudinal and longitudinal range limits
             double latMinusDelta = Math.max(targetLat - latitudeDelta, -90);
-            double latPlusDelta = Math.min(targetLat + latitudeDelta, 90); 
-
-            // Find change of longitude with given and shifted coordinates
-            Long unitOfLongitude = calc.between(place, longPlace, earthRadius); 
-            double longitudeDelta = (double) distance / unitOfLongitude; 
+            double latPlusDelta = Math.min(targetLat + latitudeDelta, 90);
             double longMinusDelta = targetLong - longitudeDelta;
-            double longPlusDelta = targetLong + longitudeDelta; 
-
-            // query for near places based on calculated scaled ranges 
+            double longPlusDelta = targetLong + longitudeDelta;
+    
+            // Find nearby places within the calculated range
             Places nearPlaces = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, longPlusDelta));
-
-            // checks to make sure its within distance limits (without this - tests were giving us 1 or 2 miles over distance)
-            Places filteredPlaces = new Places();
-            for (Place targetPlace: nearPlaces){
-                Long calculatedDistance= calc.between(place, targetPlace, earthRadius);
-
-                //adds it to actualPlaces if its within given distance
-                if (calculatedDistance<=distance){
-                    filteredPlaces.add(targetPlace);
-                }
-            }
-
-            // orders places based on ascending distances 
-            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces); 
-
-            // return list of size limit
-            if (orderedNearPlaces.size() > limit) {
-                Places temp = new Places(); 
-                for (int i = 0; i < limit; i++) {
-                    temp.add(orderedNearPlaces.get(i)); 
-                }
-                orderedNearPlaces.clear();
-                orderedNearPlaces.addAll(temp); 
-            }
-            return orderedNearPlaces;
-
+    
+            // Filter places by distance
+            Places filteredPlaces = filterPlacesByDistance(place, nearPlaces, distance);
+    
+            // Sort places by distance
+            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces);
+    
+            // Limit the number of places returned
+            return limitPlaces(orderedNearPlaces, limit);
+    
         } catch (Exception e) {
-            System.err.println("Exception: " + e.getMessage()); 
+            System.err.println("Exception: " + e.getMessage());
+            return null;
         }
-        return null; 
+    }
+    
+    // Helper method to calculate latitude or longitude delta
+    private double calculateDelta(Place place, Place shiftedPlace, long distance, boolean isLatitude) {
+        Long unitOfDistance = calc.between(place, shiftedPlace, earthRad);
+        return (double) distance / unitOfDistance;
+    }
+    
+    // Helper method to filter places by distance
+    private Places filterPlacesByDistance(Place place, Places nearPlaces, long distance) {
+        Places filteredPlaces = new Places();
+        for (Place targetPlace : nearPlaces) {
+            Long calculatedDistance = calc.between(place, targetPlace, earthRad);
+            if (calculatedDistance <= distance) {
+                filteredPlaces.add(targetPlace);
+            }
+        }
+        return filteredPlaces;
+    }
+    
+    // Helper method to limit the number of places returned
+    private Places limitPlaces(Places orderedNearPlaces, int limit) {
+        Places limitedPlaces = new Places();
+        for (int i = 0; i < Math.min(orderedNearPlaces.size(), limit); i++) {
+            limitedPlaces.add(orderedNearPlaces.get(i));
+        }
+        return limitedPlaces;
     }
 
     public Distances distances (Place place, Places places) {
