@@ -29,8 +29,8 @@ public class GeographicLocations {
 
             //Checks for places depending on the matched name string. 
             for(Place place: allPlaces){
-                boolean matchedName=place.get("name") != null && place.get("name").toLowerCase().contains(match.toLowerCase());
-                boolean matchedType= (type == null || type.length == 0) || containsIgnoreCase(type, place.get("type"));
+                boolean matchedName = place.get("name") != null && place.get("name").toLowerCase().contains(match.toLowerCase());
+                boolean matchedType = (type == null || type.length == 0) || containsIgnoreCase(type, place.get("type"));
                 boolean matchWhere = (where == null || where.length == 0) || containsIgnoreCase(where, place.get("region"));
 
                 if (matchedName && matchedType && matchWhere){
@@ -48,9 +48,9 @@ public class GeographicLocations {
     
     //Helper method that checks for type and where in an array, ignoring case sensitivity
     private boolean containsIgnoreCase(String[] array, String value){
-        if (value==null) return false;
-        for (String element: array){
-            if (element.equalsIgnoreCase(value)){
+        if (value == null) return false;
+        for (String element : array){
+            if (value.toLowerCase().contains(element.toLowerCase())){
                 return true;
             }
         }
@@ -65,7 +65,6 @@ public class GeographicLocations {
             String sql = Select.match(match, 0); 
             Places countPlaces = Database.places(sql); 
             numMatchedPlace = countPlaces.size(); 
-
         } catch (Exception e) {
             System.err.println("Exception: " + e.getMessage()); 
         }
