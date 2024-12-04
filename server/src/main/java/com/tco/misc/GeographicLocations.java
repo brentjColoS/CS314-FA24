@@ -72,9 +72,9 @@ public class GeographicLocations {
         return numMatchedPlace;
     }
 
-    // TODO: Pole wrapping still needs to be accounted for. Missing last pole test 
     public Places near(Place place, long distance, double earthRadius, String formula, int limit) {
         try {
+            Places nearPlaces = new Places(); 
             // Get latitude and longitude of target place
             double targetLat = Double.parseDouble(place.get("latitude"));
             double targetLong = Double.parseDouble(place.get("longitude"));
@@ -94,45 +94,40 @@ public class GeographicLocations {
             // Calculate latitude and longitude deltas
             double latitudeDelta = calculateDelta(place, latPlace, distance, true);
             double longitudeDelta = calculateDelta(place, longPlace, distance, false);
-    
+
             // Calculate latitudinal and longitudinal range limits
             double latMinusDelta = Math.max(targetLat - latitudeDelta, -90);
             double latPlusDelta = Math.min(targetLat + latitudeDelta, 90);
             double longMinusDelta = targetLong - longitudeDelta;
             double longPlusDelta = targetLong + longitudeDelta;
 
-            // Call dateline wrapping method to check
+            // Checks if target latitudes are near poles 
+            if (targetLat > 85 || targetLat < -85) {
+                return nearPoles(place, distance, limit, latMinusDelta, latPlusDelta);
+            }
+
+            // Checks if longitudes are > 180 or < 180 and recalculates coordinates in [-180, 180] range if so
             longMinusDelta = longCheck(longMinusDelta);
             longPlusDelta = longCheck(longPlusDelta); 
 
-            // If this, coordinate crosses the dateline. Need to source database in two sections to account for the crossing
+            // Checks if coordinates cross dateline. If it does, sources database in two sections to account for crossing
             if (longMinusDelta > longPlusDelta) {
                 Places placesOne = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, 180));
                 Places placesTwo = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, -180, longPlusDelta));
-
                 // Combining both lists into one
-                Places nearPlaces = new Places(); 
                 nearPlaces.addAll(placesOne); 
                 nearPlaces.addAll(placesTwo); 
 
-                Places filteredPlaces = filterPlacesByDistance(place, nearPlaces, distance);
-                Places orderedNearPlaces = nearOrganizer(place, filteredPlaces);
-                return limitPlaces(orderedNearPlaces, limit);
-
             } else {
-    
                 // Find nearby places within the calculated range
-                Places nearPlaces = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, longPlusDelta));
-    
-                // Filter places by distance
-                Places filteredPlaces = filterPlacesByDistance(place, nearPlaces, distance);
-    
-                // Sort places by distance
-                Places orderedNearPlaces = nearOrganizer(place, filteredPlaces);
-    
-                // Limit the number of places returned
-                return limitPlaces(orderedNearPlaces, limit);
+                nearPlaces = Database.places(Select.near(limit, latMinusDelta, latPlusDelta, longMinusDelta, longPlusDelta));
             }
+            // Filter places by distance
+            Places filteredPlaces = filterPlacesByDistance(place, nearPlaces, distance);
+            // Sort places by distance
+            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces);
+            // Limit the number of places returned
+            return limitPlaces(orderedNearPlaces, limit);
     
         } catch (Exception e) {
             System.err.println("Exception: " + e.getMessage());
@@ -140,6 +135,7 @@ public class GeographicLocations {
         }
     }
 
+    // Helper method to recalculate coordinates in [-180, 180] range
     public double longCheck(double longitude) {
         if (longitude < -180) {
             longitude = longitude + 360; 
@@ -148,6 +144,20 @@ public class GeographicLocations {
             longitude = longitude - 360;
         }
         return longitude; 
+    }
+
+    // Helper method for poles
+    // Sources through entire longitudes values since longs converge at poles 
+    public Places nearPoles(Place place, long distance, int limit, double lat1, double lat2) {
+        try {
+            Places nearPolePlaces = Database.places(Select.near(limit, lat1, lat2, -180, 180));
+            Places filteredPlaces = filterPlacesByDistance(place, nearPolePlaces, distance);
+            Places orderedNearPlaces = nearOrganizer(place, filteredPlaces);
+            return limitPlaces(orderedNearPlaces, limit);
+        } catch (Exception e) {
+            System.err.println("Exception: " + e.getMessage());
+            return null;
+        }
     }
     
     // Helper method to calculate latitude or longitude delta
