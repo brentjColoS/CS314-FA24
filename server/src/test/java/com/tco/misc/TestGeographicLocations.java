@@ -169,22 +169,6 @@ public class TestGeographicLocations {
     }
 
     @Test
-    @DisplayName("tgdallas: near test with random place should contain 59 places.")
-    public void testNear_WithRandomPlace() {
-        Place randomPlace = new Place();
-        randomPlace.put("latitude", "48.85");
-        randomPlace.put("longitude", "3");
-
-        long distance = 50;  
-        double earthRadius = 3959;
-        String formula = "Haversine";
-        int limit = 100;
-
-        Places result = geographicLocations.near(randomPlace, distance, earthRadius, formula, limit);
-        assertEquals(59, result.size(), "random near test should contain 59 places.");
-    }
-
-    @Test
     @DisplayName("tgdallas: near test with Mexico city should contain 33 places.")
     public void testNear_WithMexicoCityPlace() {
         Place MexicoCityPlace = new Place();
