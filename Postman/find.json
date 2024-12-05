@@ -477,7 +477,7 @@
 						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
 						"exec": [
 							"const pmResponse = pm.response.json();",
-							"const places = pmResponse.match;",
+							"const places = pmResponse.places;",
 							"",
 							"console.log(pmResponse)",
 							"",
