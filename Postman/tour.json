@@ -873,6 +873,67 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "ilse2004: Test for Sorting",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6c249d4e-f5e2-4d91-b353-8a29af312fce",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const sortedPlaces = pmResponse.places; ",
+							"",
+							"console.log(\"Response received:\", sortedPlaces);",
+							"",
+							"const expectedOrder = [",
+							"    {\"name\": \"Alpha Brewery\", \"municipality\": \"City A\", \"region\": \"Region A\", \"country\": \"Country A\"},",
+							"    {\"name\": \"Gamma Brews\", \"municipality\": \"City C\", \"region\": \"Region C\", \"country\": \"Country C\"},",
+							"    {\"name\": \"Delta Drinks\", \"municipality\": \"City D\", \"region\": \"Region D\", \"country\": \"Country D\"},",
+							"    {\"name\": \"Beta Brewing Co.\", \"municipality\": \"City B\", \"region\": \"Region B\", \"country\": \"Country B\"}",
+							"];",
+							"",
+							"pm.test(\"Tour places are sorted correctly\", function() {",
+							"    for (let i = 0; i < expectedOrder.length; i++) {",
+							"        pm.expect(sortedPlaces[i].name).to.eql(expectedOrder[i].name);",
+							"        pm.expect(sortedPlaces[i].municipality).to.eql(expectedOrder[i].municipality);",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "e725f97a-d556-477b-828d-8e8060a95b32",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\": \"tour\",\n  \"earthRadius\": 6371,\n  \"response\": 1.0,\n  \"places\": [\n    {\n      \"name\": \"Alpha Brewery\",\n      \"municipality\": \"City A\",\n      \"region\": \"Region A\",\n      \"country\": \"Country A\",\n      \"latitude\": \"40.712776\",\n      \"longitude\": \"-74.005974\"\n    },\n    {\n      \"name\": \"Beta Brewing Co.\",\n      \"municipality\": \"City B\",\n      \"region\": \"Region B\",\n      \"country\": \"Country B\",\n      \"latitude\": \"34.052235\",\n      \"longitude\": \"-118.243683\"\n    },\n    {\n      \"name\": \"Gamma Brews\",\n      \"municipality\": \"City C\",\n      \"region\": \"Region C\",\n      \"country\": \"Country C\",\n      \"latitude\": \"41.878113\",\n      \"longitude\": \"-87.629799\"\n    },\n    {\n      \"name\": \"Delta Drinks\",\n      \"municipality\": \"City D\",\n      \"region\": \"Region D\",\n      \"country\": \"Country D\",\n      \"latitude\": \"29.760427\",\n      \"longitude\": \"-95.369804\"\n    }\n  ]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
