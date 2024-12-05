@@ -83,4 +83,14 @@ public class TestGeographicLocations {
         assertNotNull(result);
         assertTrue(result.size() >= 0, "All possible places should be within this very large distance.");
     }
+
+    @Test
+    @DisplayName("trowbsco: containsIgnoreCase should return true for matching values ignoring case.")
+    public void testContainsIgnoreCase_WithMatchingValues(){
+        String[] array = {"Apple", "Banana", "Cherry"};
+        String value = "apple";
+        
+        boolean result = geographicLocations.containsIgnoreCase(array,value);
+        assertTrue(result, "containsIgnoreCase should return true for 'apple' in the array, ignoring case.");
+    }
 }
