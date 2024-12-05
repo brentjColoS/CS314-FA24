@@ -112,5 +112,18 @@ public class TestDistancesRequest {
         places.add(new Place("0", "90"));
         assertEquals(10, places.size());
     }
+
+    @Test
+    @DisplayName("ilse2004: Another Five places list length")
+    public void testFivePlaces2() {
+        places.add(new Place("1", "90"));
+        places.add(new Place("2", "-90")); 
+        places.add(new Place("3", "180"));
+        places.add(new Place("4", "-180"));
+        places.add(new Place("5", "45")); 
+        assertEquals(5, places.size());
+    }
+
+    
     
 }

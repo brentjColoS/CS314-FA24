@@ -33,5 +33,12 @@ public class TestOptimizerFactory {
         TourConstruction optimizer = OptimizerFactory.get(999, 1.0);
         assertTrue(optimizer instanceof OneOptimizer);
     }
+
+    @Test
+    @DisplayName("ilse2004: return NoOptimizer for negative weight")
+    public void testGetNoOptimizerForNegativeWeight() {
+         TourConstruction optimizer = OptimizerFactory.get(500, -1.0);
+        assertTrue(optimizer instanceof NoOptimizer, "Expected NoOptimizer for negative weight");
+}
     
 }
