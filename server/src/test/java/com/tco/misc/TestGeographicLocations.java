@@ -93,4 +93,14 @@ public class TestGeographicLocations {
         boolean result = geographicLocations.containsIgnoreCase(array,value);
         assertTrue(result, "containsIgnoreCase should return true for 'apple' in the array, ignoring case.");
     }
+
+    @Test 
+    @DisplayName("trowbsco: containsIgnoreCase should return false for non-matching values.")
+    public void testContainsIgnoreCase_WithNonMatchingValues(){
+        String[] array = {"Dog", "Cat", "Horse"};
+        String value = "lion";
+
+        boolean result = geographicLocations.containsIgnoreCase(array, value);
+        assertFalse(result, "containsIgnoreCase should return false for 'lion' not in the array.");
+    }
 }
