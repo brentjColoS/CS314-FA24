@@ -258,6 +258,159 @@
 			"response": []
 		},
 		{
+			"name": "tgdallas: near test paris",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "19b014d4-eedc-4d69-89ff-2158aaad8ccc",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Places has 40 place\", function () {",
+							"    pm.expect(places.length).to.eql(40);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "f8f8e912-5cd4-425d-819b-a7e7cafdd229",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\"    : \"near\",\n    \"place\"          : {\"latitude\": \"48.86\", \"longitude\": \"2.35\"},\n    \"distance\"       : 50,\n    \"earthRadius\"    : 6371.0,\n    \"limit\"          : 50\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tgdallas: near test Mexico City",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "19b014d4-eedc-4d69-89ff-2158aaad8ccc",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Places has 4 place\", function () {",
+							"    pm.expect(places.length).to.eql(4);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "227ccc12-e03e-4c34-bebb-1c28caeb7e1e",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\"    : \"near\",\n    \"place\"          : {\"latitude\": \"19.43\", \"longitude\": \"-99.13\"},\n    \"distance\"       : 50,\n    \"earthRadius\"    : 6371.0,\n    \"limit\"          : 4\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tgdallas: near test MT everest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "19b014d4-eedc-4d69-89ff-2158aaad8ccc",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Places has 4 place\", function () {",
+							"    pm.expect(places.length).to.eql(4);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "9c3c7158-332c-4213-bac2-7a63c9dad357",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\"    : \"near\",\n    \"place\"          : {\"latitude\": \"19.43\", \"longitude\": \"-99.13\"},\n    \"distance\"       : 50,\n    \"earthRadius\"    : 6371.0,\n    \"limit\"          : 4\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "tlthomas: Place with 1 near",
 			"event": [
 				{
