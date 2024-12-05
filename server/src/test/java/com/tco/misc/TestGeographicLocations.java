@@ -167,4 +167,19 @@ public class TestGeographicLocations {
         Places result = geographicLocations.near(osloPlace, distance, earthRadius, formula, limit);
         assertEquals(0, result.size(), "Oslo of distance 1 test should contain 0 places.");
     }
+
+    @Test
+    @DisplayName("tgdallas: test find for dog")
+    public void testFind_WithAirportAsMatch() {
+        String match = "dog";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+        int limit = 1000;  // Large limit
+
+        Places result = geographicLocations.find(match, limit, type, where);
+
+        assertEquals(0, result.size(), "Find here should return 0");
+    }
+
+
 }
