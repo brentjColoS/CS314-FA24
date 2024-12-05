@@ -183,5 +183,53 @@ public class TestGeographicLocations {
         Places result = geographicLocations.near(MexicoCityPlace, distance, earthRadius, formula, limit);
         assertEquals(33, result.size(), "Mexico City near test should contain 33 places.");
     }
+  
+    @Test
+    @DisplayName("tgdallas: near test with random place should contain 59 places.")
+    public void testNear_WithRandomPlace() {
+        Place randomPlace = new Place();
+        randomPlace.put("latitude", "48.85");
+        randomPlace.put("longitude", "3");
+
+        long distance = 50;  
+        double earthRadius = 3959;
+        String formula = "Haversine";
+        int limit = 100;
+
+        Places result = geographicLocations.near(randomPlace, distance, earthRadius, formula, limit);
+        assertEquals(59, result.size(), "random near test should contain 59 places.");
+    }
     
+    @Test
+    @DisplayName("tlthomas: Class example of match: ter should have 5049 places found.")
+    public void testFound_MatchClassExampleOne() {
+        String match = "ter";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+
+        int result = geographicLocations.found(match, type, where);
+        assertEquals(5049, result, "Class example of match: ter should have 5049 places found.");
+    }
+
+    @Test
+    @DisplayName("tlthomas: Class example of match: ryp should have 4 places found.")
+    public void testFound_MatchClassExampleTwo() {
+        String match = "ryp";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+
+        int result = geographicLocations.found(match, type, where);
+        assertEquals(4, result, "Class example of match: ryp should have 4 places found.");
+    }
+
+    @Test
+    @DisplayName("tlthomas: Empty match should have 50427 places found.")
+    public void testFound_EmptyMatch() {
+        String match = "";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+
+        int result = geographicLocations.found(match, type, where);
+        assertEquals(50427, result, "Empty match should have 50427 places found.");
+    }
 }

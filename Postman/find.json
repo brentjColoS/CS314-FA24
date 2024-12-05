@@ -133,7 +133,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\"requestType\" : \"near\",\n\"place\" : {\"latitude\":\"40.5762\", \"longitude\":\"-105.0808\"},\n\"distance\" : 5,\n\"earthRadius\" : 3959,\n\"formula\" : \"cosines\",\n\"limit\" : 1\n}",
+					"raw": "{\n\"requestType\" : \"find\",\n\"match\" : \"san diego\",\n\"limit\" : 1\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -285,7 +285,109 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"dog\",\n    \"limit\": 11,\n    \"found\": 27,\n    \"places\": [\n        {\n            \"id\": \"2WI9\",\n            \"name\": \"Bulldog Ranch Airport\",\n            \"municipality\": \"Oxford\",\n            \"region\": \"US-WI\",\n            \"country\": \"US\",\n            \"latitude\": \"43. 7599983215332\",\n            \"longitude\": \"-89.63480377197266\",\n            \"altitude\": 955\n        },{\n            \"id\": \"41CO\",\n            \"name\": \"Flying Dog Ranch Airstrip\",\n            \"municipality\": \"Meeker\",\n            \"region\": \"US-CO\",\n            \"country\": \"US\",\n            \"latitude\": \"39.971111\",\n            \"longitude\": \"-107.611111\",\n            \"altitude\": 7020\n        },\n        {\n            \"id\": \"4MS2\",\n            \"name\": \"Dogwood Acres Airport\",\n            \"municipality\": \"Raymond\",\n            \"region\": \"US-MS\",\n            \"country\": \"US\",\n            \"latitude\": \"32.212100982666016\",\n            \"longitude\": \"-90.45030212402344\",\n            \"altitude\": 250\n        },\n        {\n            \"id\": \"73AR\",\n            \"name\": \"Dogwood Airport\",\n            \"municipality\": \"Cabot\",\n            \"region\": \"US-AR\",\n            \"country\": \"US\",\n            \"latitude\": \"35.048500061035156\",\n            \"longitude\": \"-92.05370330810547\",\n            \"altitude\": 280\n        },\n        {\n            \"id\": \"8NC4\",\n            \"name\": \"Dead Dog Airport\",\n            \"municipality\": \"Pittsboro\",\n            \"region\": \"US-NC\",\n            \"country\": \"US\",\n            \"latitude\": \"35.72990036010742\",\n            \"longitude\": \"-79.31279754638672\",\n            \"altitude\": 525\n        },\n        {\n            \"id\": \"8NK8\",\n            \"name\": \"Mister Dog Seaplane Base\",\n            \"municipality\": \"Bolton Landing\",\n            \"region\": \"US-NY\",\n            \"country\": \"US\",\n            \"latitude\": \"43.565\",\n            \"longitude\": \"-73.6086112\",\n            \"altitude\": 360\n        },\n        {\n            \"id\": \"99UT\",\n            \"name\": \"Sundog Airport\",\n            \"municipality\": \"Jensen\",\n            \"region\": \"US-UT\",\n            \"country\": \"US\",\n            \"latitude\": \"40.35060119628906\",\n            \"longitude\": \"-109.4010009765625\",\n            \"altitude\": 4900\n        },\n        {\n            \"id\": \"9NE9\",\n            \"name\": \"Dog Leg Airport\",\n            \"municipality\": \"Hebron\",\n            \"region\": \"US-NE\",\n            \"country\": \"US\",\n            \"latitude\": \"40.194400787353516\",\n            \"longitude\": \"-97.56700134277344\",\n            \"altitude\": 1500\n        },\n        {\n            \"id\": \"AK07\",\n            \"name\": \"Dog Fish Bay Airport\",\n            \"municipality\": \"Nanwalek\",\n            \"region\": \"US-AK\",\n            \"country\": \"US\",\n            \"latitude\": \"59.24100112915039\",\n            \"longitude\": \"-151.8769989013672\",\n            \"altitude\": 10\n        },\n        {\n            \"id\": \"CA-0016\",\n            \"name\": \"Dog Creek Airport\",\n            \"municipality\": \"Dog Creek\",\n            \"region\": \"CA-BC\",\n            \"country\": \"CA\",\n            \"latitude\": \"51.626598\",\n            \"longitude\": \"-122.255997\",\n            \"altitude\": \"NULL\"\n        },\n        {\n            \"id\": \"DFET\",\n            \"name\": \"Tenkodogo Airport\",\n            \"municipality\": \"Tenkodogo\",\n            \"region\": \"BF-BLG\",\n            \"country\": \"BF\",\n            \"latitude\": \"11.800000190734863\",\n            \"longitude\": \"-0.367000013589859\",\n            \"altitude\": 1017\n        }\n    ]\n}",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"dog\",\n    \"limit\": 11\n    \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tgdallas: test found",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"pm.test(\"found is 7\", function () {",
+							"    pm.expect(Object.keys(places).length).to.eql(7);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "d29a406b-0227-4829-ba8c-35b040ea35a0",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"feather\",\n    \"limit\": 11\n    \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tgdallas: test found and limit",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"const found = pmResponse.found;",
+							"",
+							"pm.test(\"limit is 10 and found is \", function () {",
+							"    pm.expect(found).to.eql(31021);",
+							"    pm.expect(Object.keys(places).length).to.eql(10);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "5042becc-4647-4740-8bbd-55109126efed",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"airport\",\n    \"limit\": 10\n    \n}",
 					"options": {
 						"raw": {
 							"language": "json"
