@@ -714,6 +714,108 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "tlthomas: Test South Pole 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "e585a8d9-2d52-424e-b877-cd0d882e0337",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Places has 1 place\", function () {",
+							"    pm.expect(places.length).to.eql(1);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "d7b7547f-a183-4678-957d-4cb03bd1f080",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"near\",\n    \"place\": {\n        \"latitude\": \"-89.5\",\n        \"longitude\": \"0\"\n    },\n    \"distance\": 50,\n    \"formula\": \"haversine\",\n    \"earthRadius\": 3959,\n    \"limit\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tlthomas: Test South Pole 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "932d8269-6282-415d-8407-da9b1fa1bac8",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Places list is 1\", function () {",
+							"    pm.expect(places.length).to.eql(1);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "e6c39e4c-62d6-4810-b959-13638ca26ac1",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"near\",\n    \"place\": {\n        \"latitude\": \"-89.5\",\n        \"longitude\": \"-180\"\n    },\n    \"distance\": 50,\n    \"formula\": \"haversine\",\n    \"earthRadius\": 3959,\n    \"limit\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
