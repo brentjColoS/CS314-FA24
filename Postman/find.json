@@ -306,6 +306,108 @@
 			"response": []
 		},
 		{
+			"name": "tgdallas: test found",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"pm.test(\"found is 7\", function () {",
+							"    pm.expect(Object.keys(places).length).to.eql(7);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "d29a406b-0227-4829-ba8c-35b040ea35a0",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"feather\",\n    \"limit\": 11\n    \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tgdallas: test found and limit",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"const found = pmResponse.found;",
+							"",
+							"pm.test(\"limit is 10 and found is \", function () {",
+							"    pm.expect(found).to.eql(31021);",
+							"    pm.expect(Object.keys(places).length).to.eql(10);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "5042becc-4647-4740-8bbd-55109126efed",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"airport\",\n    \"limit\": 10\n    \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "ilse2004-findTest",
 			"event": [
 				{
