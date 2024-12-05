@@ -184,4 +184,36 @@ public class TestGeographicLocations {
         assertEquals(59, result.size(), "random near test should contain 59 places.");
     }
 
+
+    @DisplayName("tlthomas: Class example of match: ter should have 5049 places found.")
+    public void testFound_MatchClassExampleOne() {
+        String match = "ter";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+
+        int result = geographicLocations.found(match, type, where);
+        assertEquals(5049, result, "Class example of match: ter should have 5049 places found.");
+    }
+
+    @Test
+    @DisplayName("tlthomas: Class example of match: ryp should have 4 places found.")
+    public void testFound_MatchClassExampleTwo() {
+        String match = "ryp";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+
+        int result = geographicLocations.found(match, type, where);
+        assertEquals(4, result, "Class example of match: ryp should have 4 places found.");
+    }
+
+    @Test
+    @DisplayName("tlthomas: Empty match should have 50427 places found.")
+    public void testFound_EmptyMatch() {
+        String match = "";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+
+        int result = geographicLocations.found(match, type, where);
+        assertEquals(50427, result, "Empty match should have 50427 places found.");
+    }
 }
