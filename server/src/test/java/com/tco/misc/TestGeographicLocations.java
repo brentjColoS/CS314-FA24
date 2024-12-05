@@ -103,4 +103,68 @@ public class TestGeographicLocations {
         boolean result = geographicLocations.containsIgnoreCase(array, value);
         assertFalse(result, "containsIgnoreCase should return false for 'lion' not in the array.");
     }
+
+    @Test
+    @DisplayName("tlthomas: Svalbard near test should contain 5 places.")
+    public void testNear_WithSvalbardNorthCoordinates() {
+        Place svalbardPlace = new Place();
+        svalbardPlace.put("latitude", "78.22");
+        svalbardPlace.put("longitude", "15.64");
+
+        long distance = 50;  
+        double earthRadius = 3959;
+        String formula = "Haversine";
+        int limit = 100;
+
+        Places result = geographicLocations.near(svalbardPlace, distance, earthRadius, formula, limit);
+        assertEquals(5, result.size(), "Svalbard near test should contain 5 places.");
+    }
+
+    @Test
+    @DisplayName("tlthomas: Svalbard near test with small distance should contain 2 places.")
+    public void testNear_WithSvalbardSmallDistance() {
+        Place svalbardPlace = new Place();
+        svalbardPlace.put("latitude", "78.22");
+        svalbardPlace.put("longitude", "15.64");
+
+        long distance = 10;  
+        double earthRadius = 3959;
+        String formula = "Haversine";
+        int limit = 100;
+
+        Places result = geographicLocations.near(svalbardPlace, distance, earthRadius, formula, limit);
+        assertEquals(2, result.size(), "Svalbard near test with small distance should contain 2 places.");
+    }
+
+    @Test
+    @DisplayName("tlthomas: Svalbard limit test should contain 2 places.")
+    public void testNear_WithSvalbardLimit() {
+        Place svalbardPlace = new Place();
+        svalbardPlace.put("latitude", "78.22");
+        svalbardPlace.put("longitude", "15.64");
+
+        long distance = 50;  
+        double earthRadius = 3959;
+        String formula = "Haversine";
+        int limit = 2;
+
+        Places result = geographicLocations.near(svalbardPlace, distance, earthRadius, formula, limit);
+        assertEquals(2, result.size(), "Svalbard limit test should have 2 places.");
+    }
+
+    @Test
+    @DisplayName("tlthomas: Oslo of distance 1 test should contain 0 places.")
+    public void testNear_WithOsloSmallDistance() {
+        Place osloPlace = new Place();
+        osloPlace.put("latitude", "60");
+        osloPlace.put("longitude", "11");
+
+        long distance = 1;  
+        double earthRadius = 6371;
+        String formula = "Haversine";
+        int limit = 100;
+
+        Places result = geographicLocations.near(osloPlace, distance, earthRadius, formula, limit);
+        assertEquals(0, result.size(), "Oslo of distance 1 test should contain 0 places.");
+    }
 }
