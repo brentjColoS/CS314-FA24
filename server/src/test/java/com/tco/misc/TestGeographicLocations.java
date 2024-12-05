@@ -169,6 +169,18 @@ public class TestGeographicLocations {
     }
 
     @Test
+    @DisplayName("tgdallas: test find for dog")
+    public void testFind_WithAirportAsMatch() {
+        String match = "dog";
+        String[] type = {"validType"};
+        String[] where = {"validWhere"};
+        int limit = 1000;  // Large limit
+
+        Places result = geographicLocations.find(match, limit, type, where);
+
+        assertEquals(0, result.size(), "Find here should return 0");
+    }
+
     @DisplayName("tgdallas: near test with Mexico city should contain 33 places.")
     public void testNear_WithMexicoCityPlace() {
         Place MexicoCityPlace = new Place();
