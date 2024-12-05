@@ -569,6 +569,159 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "tlthomas: Test case sensitivity",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "5b2d2ef2-1122-4301-86e6-497a6b3e7c00",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Places list is 4\", function () {",
+							"    pm.expect(places.length).to.eql(4);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "bbc5da58-4938-497b-b18f-92729682268e",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"PiCkLE\",\n    \"limit\"          : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tlthomas: Test places when found is less than limit",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "404666a3-4c8a-4a24-9939-c5ae22e04993",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"Places list is 4\", function () {",
+							"    pm.expect(places.length).to.eql(4);",
+							"}); "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "5a147155-5d9c-4384-9fa0-04d9f1bfcc58",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"pickle\",\n    \"limit\"          : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tlthomas: Test find accuracy Colorado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "ccdebd5c-e442-4320-92e7-8bce56411784",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const found = pmResponse.found;",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"pm.test(\"found is 524\", function () {",
+							"    pm.expect(found).to.eql(524);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "199cb987-c1cf-4460-9acf-9727fc562493",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"colorado\",\n    \"limit\"          : 100\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
