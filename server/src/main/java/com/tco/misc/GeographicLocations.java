@@ -47,7 +47,7 @@ public class GeographicLocations {
     }
     
     //Helper method that checks for type and where in an array, ignoring case sensitivity
-    private boolean containsIgnoreCase(String[] array, String value){
+    public boolean containsIgnoreCase(String[] array, String value){
         if (value == null) return false;
         for (String element : array){
             if (value.toLowerCase().contains(element.toLowerCase())){
