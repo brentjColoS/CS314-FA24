@@ -261,21 +261,32 @@ public class TestGeographicLocations {
         assertEquals(50427, result, "Empty match should have 50427 places found.");
     }
     @Test
-@DisplayName("ilse2004: Invalid coordinates should return an empty result.")
-public void testNear_WithInvalidCoordinates() {
-    Place invalidPlace = new Place();
-    invalidPlace.put("latitude", "95.0"); 
-    invalidPlace.put("longitude", "200.0"); 
+    @DisplayName("ilse2004: Invalid coordinates should return an empty result.")
+    public void testNear_WithInvalidCoordinates() {
+        Place invalidPlace = new Place();
+        invalidPlace.put("latitude", "95.0"); 
+        invalidPlace.put("longitude", "200.0"); 
 
-    long distance = 100;
-    double earthRadius = 6371;
-    String formula = "Haversine";
-    int limit = 10;
+        long distance = 100;
+        double earthRadius = 6371;
+        String formula = "Haversine";
+        int limit = 10;
 
-    Places result = geographicLocations.near(invalidPlace, distance, earthRadius, formula, limit);
+        Places result = geographicLocations.near(invalidPlace, distance, earthRadius, formula, limit);
 
-    assertNotNull(result, "Result should not be null even for invalid coordinates.");
-    assertTrue(result.isEmpty(), "Invalid coordinates should return an empty result.");
-}
+        assertNotNull(result, "Result should not be null even for invalid coordinates.");
+        assertTrue(result.isEmpty(), "Invalid coordinates should return an empty result.");
+    }
+
+    @Test
+    @DisplayName("trowbsco: containsIgnoreCase should handle null values and return false.")
+    public void testContainsIgnoreCase_WithNullValue() {
+        String[] array = {"Apple", "Banana", "Cherry"};
+        String value = null;
+
+        boolean result = geographicLocations.containsIgnoreCase(array, value);
+
+        assertFalse(result, "containsIgnoreCase should return false when the value is null.");
+    }
 
 }
