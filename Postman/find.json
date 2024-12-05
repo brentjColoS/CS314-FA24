@@ -406,6 +406,67 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "ilse2004: Test for sorting",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "9a08d19b-6365-4ff7-a25b-df6ddc1e27e3",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places; ",
+							"",
+							"pm.test(\"Response contains the correct number of places\", function () {",
+							"    pm.expect(places.length).to.eql(11);",
+							"});",
+							"",
+							"pm.test(\"Places are sorted alphabetically by name\", function () {",
+							"    let sorted = true;",
+							"    for (let i = 1; i < places.length; i++) {",
+							"        if (places[i - 1].name.localeCompare(places[i].name) > 0) {",
+							"            sorted = false;",
+							"            break;",
+							"        }",
+							"    }",
+							"    pm.expect(sorted).to.be.false;",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "500eb561-55b3-46b4-aab8-e48d5a7d8c40",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"dog\",\n    \"limit\": 11\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
