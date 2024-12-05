@@ -169,6 +169,22 @@ public class TestGeographicLocations {
     }
 
     @Test
+    @DisplayName("tgdallas: near test with Mexico city should contain 33 places.")
+    public void testNear_WithMexicoCityPlace() {
+        Place MexicoCityPlace = new Place();
+        MexicoCityPlace.put("latitude", "19.43");
+        MexicoCityPlace.put("longitude", "-99.13");
+
+        long distance = 87;  
+        double earthRadius = 5280;
+        String formula = "Haversine";
+        int limit = 150;
+
+        Places result = geographicLocations.near(MexicoCityPlace, distance, earthRadius, formula, limit);
+        assertEquals(33, result.size(), "Mexico City near test should contain 33 places.");
+    }
+  
+    @Test
     @DisplayName("tgdallas: near test with random place should contain 59 places.")
     public void testNear_WithRandomPlace() {
         Place randomPlace = new Place();
@@ -183,8 +199,8 @@ public class TestGeographicLocations {
         Places result = geographicLocations.near(randomPlace, distance, earthRadius, formula, limit);
         assertEquals(59, result.size(), "random near test should contain 59 places.");
     }
-
-
+    
+    @Test
     @DisplayName("tlthomas: Class example of match: ter should have 5049 places found.")
     public void testFound_MatchClassExampleOne() {
         String match = "ter";
