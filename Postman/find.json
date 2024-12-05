@@ -489,7 +489,58 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"banana\",\n    \"limit\": 5,\n    \"found\": 4,\n    \"places\": [\n        {\"id\": \"IT-0287\", \"name\": \"Campo di Volo \\\"Banana\\\"\", \"municipality\": \"Casale sul Sile (TV)\", \"region\": \"Veneto\", \"country\": \"Italy\", \"latitude\": \"45.59759\", \"longitude\": \"12.303003\", \"altitude\": \"6\"},\n        {\"id\": \"PLCH\", \"name\": \"Cassidy International Airport\", \"municipality\": \"Banana\", \"region\": \"Line Islands\", \"country\": \"Kiribati\", \"latitude\": \"1.9861600399017334\", \"longitude\": \"-157.35000610351562\", \"altitude\": \"5\"},\n        {\"id\": \"QA-0003\", \"name\": \"Banana Island Helipad\", \"municipality\": \"NULL\", \"region\": \"Ar Rayyan Municipality\", \"country\": \"Qatar\", \"latitude\": \"25.296837\", \"longitude\": \"51.639031\", \"altitude\": \"NULL\"},\n        {\"id\": \"SJYO\", \"name\": \"Bananal Airport\", \"municipality\": \"Pacaraima\", \"region\": \"Roraima\", \"country\": \"Brazil\", \"latitude\": \"4.632780075073242\", \"longitude\": \"-60.585601806640625\", \"altitude\": \"892\"}\n    ]\n}",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"banana\",\n    \"limit\": 5,\n    \"found\": 4\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "brentj: Test find low limit high found",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "55920bda-5fb5-4f77-9af4-8a6a9aa1b704",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const found = pmResponse.found;",
+							"",
+							"console.log(pmResponse);",
+							"",
+							"pm.test(\"found is 4\", function () {",
+							"    pm.expect(found).to.eql(37);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "03007dd9-5260-4a37-a42a-1a5f12421a75",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"Phoe\",\n    \"limit\": 5,\n    \"found\": 37\n}",
 					"options": {
 						"raw": {
 							"language": "json"
