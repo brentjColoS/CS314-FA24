@@ -167,4 +167,21 @@ public class TestGeographicLocations {
         Places result = geographicLocations.near(osloPlace, distance, earthRadius, formula, limit);
         assertEquals(0, result.size(), "Oslo of distance 1 test should contain 0 places.");
     }
+
+    @Test
+    @DisplayName("tgdallas: near test with MT Everest should contain 124 places.")
+    public void testNear_WithmntEverestPlace() {
+        Place MTEverestPlace = new Place();
+        MTEverestPlace.put("latitude", "27.98");
+        MTEverestPlace.put("longitude", "86.92");
+
+        long distance = 500;  
+        double earthRadius = 5280;
+        String formula = "Haversine";
+        int limit = 150;
+
+        Places result = geographicLocations.near(MTEverestPlace, distance, earthRadius, formula, limit);
+        assertEquals(124, result.size(), "MT Everest near test should contain 124 places.");
+    }
+
 }
