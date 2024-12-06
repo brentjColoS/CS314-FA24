@@ -289,4 +289,14 @@ public class TestGeographicLocations {
         assertFalse(result, "containsIgnoreCase should return false when the value is null.");
     }
 
+    @Test
+    @DisplayName("trowbsco: containsIgnoreCase should return false for an empty array.")
+    public void testContainsIgnoreCase_WithEmptyArray() {
+        String[] array = {};
+        String value = "apple";
+
+        boolean result = geographicLocations.containsIgnoreCase(array, value);
+
+        assertFalse(result, "containsIgnoreCase should return false for an empty array.");
+    }
 }
