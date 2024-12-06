@@ -290,6 +290,17 @@ public class TestGeographicLocations {
     }
 
     @Test
+    @DisplayName("trowbsco: containsIgnoreCase should return false for an empty array.")
+    public void testContainsIgnoreCase_WithEmptyArray() {
+        String[] array = {};
+        String value = "apple";
+
+        boolean result = geographicLocations.containsIgnoreCase(array, value);
+
+        assertFalse(result, "containsIgnoreCase should return false for an empty array.");
+    }
+
+    @Test
     @DisplayName("pbraford: test containsIgnoreCase returns true for airport in small_airport")
     public void testContainsIgnoreCaseWithAirport() {
         String[] array = {"airport"};
@@ -297,5 +308,6 @@ public class TestGeographicLocations {
         boolean result = geographicLocations.containsIgnoreCase(array, value);
         assertTrue(result, "containsIgnoreCase should return true for matching airport to small_airport");
     }
+
 
 }
