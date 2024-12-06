@@ -309,5 +309,13 @@ public class TestGeographicLocations {
         assertTrue(result, "containsIgnoreCase should return true for matching airport to small_airport");
     }
 
+    @Test
+    @DisplayName("pbraford: test containsIgnoreCase returns true for uppercase")
+    public void testContainsIgnoreCaseWithUppercase() {
+        String[] array = {"Airport"};
+        String value = "small_airport";
+        boolean result = geographicLocations.containsIgnoreCase(array, value);
+        assertTrue(result, "containsIgnoreCase should return true for matching airport to small_airport");
+    }
 
 }
