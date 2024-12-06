@@ -518,6 +518,57 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "pbraford: Test where functionality",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7b13188a-b09e-4f02-9f2d-39f48e69d9ab",
+						"exec": [
+							"const pmResponse = pm.response.json();",
+							"const places = pmResponse.places;",
+							"",
+							"console.log(pmResponse)",
+							"",
+							"pm.test(\"10 places returned\", function () {",
+							"    pm.expect(places.length).to.eql(5);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "a888a6ee-98b7-4739-9ceb-45b2b73ab158",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\"          : \"lake\",\n    \"limit\"          : 5,\n    \"where\"          : [\"Colorado\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
