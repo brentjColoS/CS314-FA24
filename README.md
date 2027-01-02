@@ -3,10 +3,13 @@
 **[Pick the next stop from Aspen →](https://brentjcolos.github.io/CS314-FA24/)** Watch the planner build a route
 from Denver. Would you visit Pueblo (136 mi) or Durango (144 mi) next?
 
-Pick stops on a map, reorder them into a round trip, then save the itinerary.
-Our team built the planner with **React, Leaflet and Java**. I worked on the Java
-server, [separating route setup from nearest-stop selection](https://github.com/brentjColoS/CS314-FA24/commit/fd4b72eec3c0a330695c35a6b06b65d2d1a8018b)
-and [testing search requests with empty terms and large limits](https://github.com/brentjColoS/CS314-FA24/commit/8da14b6e7fc79447a6b38b0313826b5cfb853c43).
+**Software Engineering - Team Project | My Contributions:**
+
+I [refactored the nearest-neighbor optimizer](https://github.com/brentjColoS/CS314-FA24/commit/fd4b72eec3c0a330695c35a6b06b65d2d1a8018b)
+in our Java backend to isolate candidate selection from route initialization.
+I also [tested the search request model](https://github.com/brentjColoS/CS314-FA24/commit/8da14b6e7fc79447a6b38b0313826b5cfb853c43)
+with missing filters, empty search terms and large result limits. Our React
+and Leaflet client let travelers build and save their own itineraries.
 
 [![The route pauses in Aspen, 240 miles into the trip, with Pueblo and Durango still to visit.](demo/planner.png)](https://brentjcolos.github.io/CS314-FA24/)
 
