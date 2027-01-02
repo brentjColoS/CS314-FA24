@@ -7,67 +7,111 @@
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #f6f5f0; color: #102334; font: 16px/1.45 system-ui,sans-serif }
-main { width: min(1120px,94%); margin: 3vh auto }
+main { width: min(1120px,94%); margin: 2vh auto }
 header, .toolbar, .metric, .row, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px }
-header { padding: 12px 0 22px }
-h1 { font-size: clamp(32px,5vw,52px); letter-spacing: -.05em; margin: 0; line-height: 1.1 }
+header { padding: 4px 0 16px }
+h1 { font-size: clamp(28px,5vw,44px); letter-spacing: -.05em; margin: 0; line-height: 1.1 }
 small { font: 700 12px/2 system-ui; letter-spacing: .14em; text-transform: uppercase; color: #16665f }
 button { cursor: pointer; font: inherit; color: inherit; border: 0; background: none; padding: 0 }
 .save, .modes button { font-size: 14px; font-weight: 650; padding: 11px 18px; border-radius: 8px; white-space: nowrap }
 .save { color: white; background: #125752 }
+.save:disabled { opacity:.6; cursor:not-allowed }
+:focus-visible { outline:3px solid #b55c1e; outline-offset:2px }
+.prompt { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 20px; margin-bottom:14px; background:#e2eee8; border:1px solid #c8ddd4; padding:16px 20px; border-radius:14px }
+.prompt h2 { margin:0; font-size:21px; letter-spacing:-.035em }
+.choices { display:flex; gap:10px; grid-column:2; grid-row:1/3 }
+.choices button { border:1px solid #17655e; border-radius:10px; background:#fff; color:#0d534d; padding:11px 22px; font-weight:700 }
+.choices span { display:block; font-size:14px; font-weight:500 }
+.choices button:hover,.choices [aria-pressed=true] { background:#125752; color:#fff }
+#outcome { margin:0; font-size:15px; max-width:72ch }
+#replay { color:#125752; font-weight:700; padding:10px }
 .modes { display: flex; background: #e4e8e5; padding: 4px; border-radius: 11px; gap: 4px }
-.modes [aria-pressed=true] { background: white; box-shadow: 0 2px 5px #10233417 }
-.toolbar { flex-wrap: wrap; margin-bottom: 20px; color: #425566; font-size: 14px }
+.modes [aria-pressed=true], .modes button:hover { background: white; box-shadow: 0 2px 5px #10233417 }
+.toolbar { flex-wrap: wrap; margin-bottom: 12px; color: #425566; font-size: 14px }
 .panels { display: grid; grid-template-columns: 42% 58%; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px #1023340e }
-.sheet { padding: 24px; font-variant-numeric: tabular-nums }
+.sheet { padding: 18px 22px; font-variant-numeric: tabular-nums }
 .metric b { font-size: 34px; letter-spacing: -.04em }
 .metric span { font-size: 14px; color: #17655e; font-weight: 600 }
-.row { display: grid; grid-template-columns: 28px 1fr 55px 60px; gap: 10px; text-align: left; width: 100%; padding: 12px 8px; border-radius: 8px; font-size: 15px }
+.row { display: grid; grid-template-columns: 28px 1fr 55px 60px; gap: 10px; text-align: left; width: 100%; padding: 9px 8px; border-radius: 8px; font-size: 15px }
 .row span:nth-last-child(-n+2) { text-align: right }
 .row i { text-align: center; border-radius: 50%; background: #e8efed; font: 700 14px/28px system-ui; color: #125752 }
 .row[aria-pressed=true], button.row:hover { background: #e0f5ed; color: #064b42 }
 .row[aria-pressed=true] i { background: #125752; color: white }
 .head { font-size: 12px; color: #516271; margin-top: 12px }
+#explanation { color:#516271; font-size:14px; margin:12px 0 0 }
 .chart { background: #102334; color: #fff; display: flex; flex-direction: column; justify-content: center }
 svg { display: block; width: 100%; height: auto }
 text { fill: #f6faf9; font: 600 17px system-ui; paint-order: stroke; stroke: #102334; stroke-width: 5px }
-.pin { cursor: pointer }
+.pin[data-leg],.pin[data-choice] { cursor: pointer }
+.pin[data-choice] circle { stroke: #ffcc83; fill: #102334 }
+.pin[data-choice] .num { fill:#ffcc83 }
+.pin[data-choice]:hover .num { fill:#102334 }
+@media (prefers-reduced-motion:no-preference) {
+  .draw { stroke-dasharray:1; animation:trace .44s ease-out var(--delay) backwards }
+  .arrive { animation:appear .3s ease-out var(--delay) backwards }
+  @keyframes trace { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+  @keyframes appear { from { opacity:0 } to { opacity:1 } }
+}
 .pin circle { fill: #63e9c9; stroke: #102334; stroke-width: 3 }
 .pin:hover circle, .pin.on circle { fill: #ffcc83; stroke: white }
 .pin .num { fill: #102334; text-anchor: middle; stroke: none; font-weight: 800 }
 #leg { padding: 12px 20px; text-align: center; background: #183449; color: #ffce88; font-weight: 600 }
-footer { font-size: 14px; color: #52636b; flex-wrap: wrap; margin: 20px 0 }
+footer { font-size: 14px; color: #465963; flex-wrap: wrap; margin: 18px 0 }
+footer p { margin:0 }
+.hood { width:100%; border-top:1px solid #c8d4d0; padding-top:12px }
+.hood p { margin-top:8px }
+summary { font-weight:700; color:#102334; cursor:pointer }
 a { color: #125752 }
 @media (max-width: 880px) {
   .panels { grid-template-columns: 100% }
+  .prompt { grid-template-columns:1fr; padding:12px 14px; gap:8px }
+  .prompt h2 { font-size:18px }
+  .choices { grid-column:1; grid-row:2 }
+  .choices button { flex:1; padding:7px; font-size:15px }
+  #outcome { font-size:14px }
+  .toolbar { gap:4px }
+  #replay,.save { font-size:13px }
   .chart { grid-row: 1 }
   .sheet { padding: 14px }
   .row { grid-template-columns: 26px 1fr 36px 45px; gap: 6px; font-size: 14px }
   .modes { width: 100%; justify-content: space-between }
-  .modes button { padding: 10px 6px; font-size: clamp(11px,3vw,14px); flex: 1 }
+  .modes button { padding: 10px 2px; font-size: clamp(11px,3vw,14px); flex: 1 }
   .save { padding: 10px 12px }
-  text { font-size: 20px }
+  text { font-size: 21px }
+  header a { font-size:13px; text-align:right }
+  #leg { font-size:14px; padding:10px 6px }
+  .metric b { font-size:28px }
 }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div><small>Trip planner / 06 stops</small><h1>Colorado loop</h1></div>
-    <button class="save" id="save">Save trip ↓</button>
+    <div><small>CS 314 / Trip planner</small><h1>Colorado loop</h1></div>
+    <a href="https://github.com/brentjColoS/CS314-FA24">Project on GitHub ↗</a>
   </header>
+  <section class="prompt">
+    <h2>From Aspen, which stop would you visit next?</h2>
+    <div class="choices" role="group" aria-label="Next stop after Aspen">
+      <button id="pueblo">Pueblo<span>136 mi</span></button>
+      <button id="durango">Durango<span>144 mi</span></button>
+    </div>
+    <p id="outcome" aria-live="polite"></p>
+  </section>
   <div class="toolbar">
     <div class="modes" role="group" aria-label="Choose a route">
       <button>Entered order</button><button>Nearest neighbor</button><button>Shortest loop</button>
     </div>
-    <span id="explanation"></span>
+    <button id="replay">↻ Replay to Aspen</button>
+    <button class="save" id="save">Save trip ↓</button>
   </div>
   <div class="panels">
     <section class="sheet" aria-label="Itinerary">
-      <small>Round trip from Denver</small>
+      <small id="direction">Round trip from Denver</small>
       <div class="metric" aria-live="polite"><b id="total"></b><span id="saving"></span></div>
       <div class="row head"><span></span><span>Destination</span><span>Leg</span><span>Total</span></div>
       <div id="list"></div>
+      <p id="explanation"></p>
     </section>
     <section class="chart" aria-label="Route and selected leg">
       <svg viewBox="0 0 620 470" aria-label="Map of stops in Colorado">
@@ -85,9 +129,15 @@ a { color: #125752 }
     </section>
   </div>
   <footer>
-    <span>Offline replay of the Java planner · Select a destination to inspect its incoming leg.</span>
+    <p><b>Brent Jackson · Team project</b> — I split route setup from nearest-stop selection in our Java planner and tested search requests. I built this offline tour and exhaustive comparison after the course.</p>
+    <span>Great-circle miles, not driving directions. Select a destination to inspect its leg.</span>
     <a href="colorado.png">Compare all three routes ↗</a>
+    <details class="hood"><summary>Under the hood</summary>
+      <p>The <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/main/java/com/tco/misc/TourConstruction.java#L15">Java optimizer</a> keeps Denver first. It checks five unvisited stops, then four, three, two and one: 15 distances. The <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/main/java/com/tco/requests/DistancesRequest.java#L25">distance request</a> includes the return leg, which the nearest-stop rule never looks ahead to.</p>
+      <p>See the team’s <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/test/java/com/tco/requests/TestTourRequest.java">tour tests</a> and my <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/test/java/com/tco/requests/TestFindRequest.java#L91">search edge cases</a>. The later <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/demo/TourDemo.java">comparison program</a> checks 120 orders with Denver fixed and exports the routes shown here.</p>
+    </details>
   </footer>
+  <noscript>Enable JavaScript for the tour or use the comparison image above.</noscript>
 </main>
 <script src="routes.js"></script>
 <script src="viewer.js"></script>

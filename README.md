@@ -1,17 +1,18 @@
 # Trip planner
 
-**[Compare the three routes →](https://brentjcolos.github.io/CS314-FA24/)** Switch from **Nearest neighbor** to
-**Shortest loop**. What happens when you visit Durango before Pueblo?
+**[Pick the next stop from Aspen →](https://brentjcolos.github.io/CS314-FA24/)** Watch the planner build a route
+from Denver. Would you visit Pueblo (136 mi) or Durango (144 mi) next?
 
 Pick stops on a map, reorder them into a round trip, then save the itinerary.
 Our team built the planner with **React, Leaflet and Java**. I worked on the Java
 server, [separating route setup from nearest-stop selection](https://github.com/brentjColoS/CS314-FA24/commit/fd4b72eec3c0a330695c35a6b06b65d2d1a8018b)
 and [testing search requests with empty terms and large limits](https://github.com/brentjColoS/CS314-FA24/commit/8da14b6e7fc79447a6b38b0313826b5cfb853c43).
 
-[![Trip viewer with the 798-mile itinerary and the Aspen to Pueblo leg selected on the map.](demo/planner.png)](https://brentjcolos.github.io/CS314-FA24/)
+[![The route pauses in Aspen, 240 miles into the trip, with Pueblo and Durango still to visit.](demo/planner.png)](https://brentjcolos.github.io/CS314-FA24/)
 
 I built this six-stop viewer after the course using the original Java
-optimizer’s output. Select a leg on the map or save the trip as JSON.
+optimizer’s output. Try both choices, select a leg on the map or save
+the completed trip as JSON.
 
 ## Where the route changes
 
