@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado loop · Trip planner</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f6f5f0; color: #102334; font: 16px/1.45 system-ui,sans-serif }
+main { width: min(1120px,94%); margin: 3vh auto }
+header, .toolbar, .metric, .row, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+header { padding: 12px 0 22px }
+h1 { font-size: clamp(32px,5vw,52px); letter-spacing: -.05em; margin: 0; line-height: 1.1 }
+small { font: 700 12px/2 system-ui; letter-spacing: .14em; text-transform: uppercase; color: #16665f }
+button { cursor: pointer; font: inherit; color: inherit; border: 0; background: none; padding: 0 }
+.save, .modes button { font-size: 14px; font-weight: 650; padding: 11px 18px; border-radius: 8px; white-space: nowrap }
+.save { color: white; background: #125752 }
+.modes { display: flex; background: #e4e8e5; padding: 4px; border-radius: 11px; gap: 4px }
+.modes [aria-pressed=true] { background: white; box-shadow: 0 2px 5px #10233417 }
+.toolbar { flex-wrap: wrap; margin-bottom: 20px; color: #425566; font-size: 14px }
+.panels { display: grid; grid-template-columns: 42% 58%; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px #1023340e }
+.sheet { padding: 24px; font-variant-numeric: tabular-nums }
+.metric b { font-size: 34px; letter-spacing: -.04em }
+.metric span { font-size: 14px; color: #17655e; font-weight: 600 }
+.row { display: grid; grid-template-columns: 28px 1fr 55px 60px; gap: 10px; text-align: left; width: 100%; padding: 12px 8px; border-radius: 8px; font-size: 15px }
+.row span:nth-last-child(-n+2) { text-align: right }
+.row i { text-align: center; border-radius: 50%; background: #e8efed; font: 700 14px/28px system-ui; color: #125752 }
+.row[aria-pressed=true], button.row:hover { background: #e0f5ed; color: #064b42 }
+.row[aria-pressed=true] i { background: #125752; color: white }
+.head { font-size: 12px; color: #516271; margin-top: 12px }
+.chart { background: #102334; color: #fff; display: flex; flex-direction: column; justify-content: center }
+svg { display: block; width: 100%; height: auto }
+text { fill: #f6faf9; font: 600 17px system-ui; paint-order: stroke; stroke: #102334; stroke-width: 5px }
+.pin { cursor: pointer }
+.pin circle { fill: #63e9c9; stroke: #102334; stroke-width: 3 }
+.pin:hover circle, .pin.on circle { fill: #ffcc83; stroke: white }
+.pin .num { fill: #102334; text-anchor: middle; stroke: none; font-weight: 800 }
+#leg { padding: 12px 20px; text-align: center; background: #183449; color: #ffce88; font-weight: 600 }
+footer { font-size: 14px; color: #52636b; flex-wrap: wrap; margin: 20px 0 }
+a { color: #125752 }
+@media (max-width: 880px) {
+  .panels { grid-template-columns: 100% }
+  .chart { grid-row: 1 }
+  .sheet { padding: 14px }
+  .row { grid-template-columns: 26px 1fr 36px 45px; gap: 6px; font-size: 14px }
+  .modes { width: 100%; justify-content: space-between }
+  .modes button { padding: 10px 6px; font-size: clamp(11px,3vw,14px); flex: 1 }
+  .save { padding: 10px 12px }
+  text { font-size: 20px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><small>Trip planner / 06 stops</small><h1>Colorado loop</h1></div>
+    <button class="save" id="save">Save trip ↓</button>
+  </header>
+  <div class="toolbar">
+    <div class="modes" role="group" aria-label="Choose a route">
+      <button>Entered order</button><button>Nearest neighbor</button><button>Shortest loop</button>
+    </div>
+    <span id="explanation"></span>
+  </div>
+  <div class="panels">
+    <section class="sheet" aria-label="Itinerary">
+      <small>Round trip from Denver</small>
+      <div class="metric" aria-live="polite"><b id="total"></b><span id="saving"></span></div>
+      <div class="row head"><span></span><span>Destination</span><span>Leg</span><span>Total</span></div>
+      <div id="list"></div>
+    </section>
+    <section class="chart" aria-label="Route and selected leg">
+      <svg viewBox="0 0 620 470" aria-label="Map of stops in Colorado">
+        <defs>
+          <pattern id="grid" width="82" height="105" x="7" y="15" patternUnits="userSpaceOnUse">
+            <path d="M82 0H0V105" stroke="#2b4457" fill="none" stroke-width="1.4"/>
+          </pattern>
+        </defs>
+        <rect width="620" height="470" fill="url(#grid)"/>
+        <path d="M572 59l7 -24 7 24 -7 -5z" fill="#96aebf"/>
+        <text x="579" y="29" text-anchor="middle">N</text>
+        <g id="map"></g>
+      </svg>
+      <div id="leg" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer>
+    <span>Offline replay of the Java planner · Select a destination to inspect its incoming leg.</span>
+    <a href="colorado.png">Compare all three routes ↗</a>
+  </footer>
+</main>
+<script src="routes.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

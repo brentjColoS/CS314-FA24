@@ -1,3 +1,58 @@
+# Trip planner
+
+Pick stops on a map, reorder them into a round trip, then save the itinerary.
+Our team built the planner with **React, Leaflet and Java**. I worked on the Java
+server, [separating route setup from nearest-stop selection](https://github.com/brentjColoS/CS314-FA24/commit/fd4b72eec3c0a330695c35a6b06b65d2d1a8018b)
+and [testing search requests with empty terms and large limits](https://github.com/brentjColoS/CS314-FA24/commit/8da14b6e7fc79447a6b38b0313826b5cfb853c43).
+
+**Try the Colorado loop.** Download the repository and open [demo/index.html](demo/index.html)
+in a browser. Switch routes, select a stop on the map and save the trip as JSON.
+I built this offline viewer after the course using the original Java optimizer's
+output. No installation or server needed.
+
+![Offline viewer with the 798-mile itinerary and the Aspen to Pueblo leg selected on the map.](demo/planner.png)
+
+## Where the route changes
+
+[Compare all three routes](demo/colorado.png) · Entered order: 1,040 mi · Nearest neighbor: 798 mi · Shortest loop: 680 mi
+
+The original planner cuts **242 miles** from this example. Look at stop four,
+Aspen. Pueblo is 136 miles away and Durango is 144. Picking Pueblo saves eight
+miles now but leaves a 231-mile trip home from Durango. Visiting Durango first
+leaves just 105 miles home from Pueblo, shortening the loop by **118 miles**.
+These are great-circle distances, not driving directions.
+
+## Inside the original app
+
+1. Click the [Leaflet map](client/src/components/Trip/Map/Map.js) or use [Add Place](client/src/components/Header/AddPlace.js) to search for a stop.
+2. **Optimize** sends the [React itinerary](client/src/components/Trip/Itinerary/Itinerary.js#L87) to the [Java server](server/src/main/java/com/tco/requests/TourRequest.java#L17). For this trip, [nearest neighbor](server/src/main/java/com/tco/misc/TourConstruction.java#L15) keeps Denver first and picks the closest unvisited stop each time. That takes 15 distance comparisons.
+3. The [distance request](server/src/main/java/com/tco/requests/DistancesRequest.java#L25) counts the return leg that the nearest-stop rule ignores. The [trip menu](client/src/components/Header/Menu.js) saves and reloads the [places as JSON](client/schemas/TripFile.json).
+
+<details>
+<summary>Reproduce the comparison with JDK 17 or newer</summary>
+
+From the repository root:
+
+```sh
+javac -d target/demo -sourcepath server/src/main/java demo/*.java
+java -Djava.awt.headless=true -cp target/demo TourDemo
+```
+
+The [example](demo/TourDemo.java) calls the team's optimizer and, for comparison,
+checks all 120 orders with Denver fixed. This exhaustive search is specific to the
+demo. It writes the diagram and viewer data to `target/colorado.png` and
+`target/routes.js`. The [viewer](demo/viewer.js) uses a [saved copy](demo/routes.js)
+of that output.
+
+</details>
+
+## Coursework
+
+Colorado State University · CS 314 · Fall 2024 · Team 20
+
+<details>
+<summary>Original course README and setup instructions (historical)</summary>
+
 # README
 
 If you have not yet completed the instructions in [LOCAL-SETUP.md](./LOCAL-SETUP.md), start with them. They will help you download the tools required
@@ -119,3 +174,5 @@ checkin, use the run.sh script with the `-d` flag set:
 This will create a directory called `target` if it does not already exist and
 write the jar file to this directory. This jar can then be copied and ran on 
 any other machine with java.
+
+</details>
