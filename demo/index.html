@@ -59,10 +59,24 @@ text { fill: #f6faf9; font: 600 17px system-ui; paint-order: stroke; stroke: #10
 footer { font-size: 14px; color: #465963; flex-wrap: wrap; margin: 18px 0 }
 footer p { margin:0 }
 .hood { width:100%; border-top:1px solid #c8d4d0; padding-top:12px }
-.hood p { margin-top:8px }
-summary { font-weight:700; color:#102334; cursor:pointer }
+.hood h2 { margin:0 0 10px; font-size:19px; letter-spacing:-.025em; color:#102334 }
+.comparison { background:white; padding:18px; border-radius:14px; display:grid; grid-template-columns:1.65fr 1fr; gap:20px; align-items:center }
+.legend { display:flex; gap:6px 14px; flex-wrap:wrap; font-size:13px; color:#465963 }
+.legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px }
+.legend span:first-child::before,.strip span:first-child { background:#125752; color:white }
+.legend span:nth-child(2)::before,.strip span:nth-child(2) { background:#dce8e5 }
+.legend span:last-child::before,.strip span:last-child { background:#ffc678 }
+.branch { width:100%; margin-top:8px; display:grid; padding:8px; border:1px solid #d7e0df; grid-template-columns:1fr auto; gap:5px; border-radius:9px; text-align:left; color:#102334; font-variant-numeric:tabular-nums }
+.branch:hover,.branch[aria-pressed=true] { border-color:#125752; background:#edf7f2 }
+.branch[aria-pressed=true] b::before { content:"✓ "; color:#125752 }
+.strip { grid-column:1/-1; display:flex; font:650 13px/28px system-ui; text-align:center; background:repeating-linear-gradient(-45deg,#f2f5f5 0 4px,#dee6e6 4px 6px); border-radius:5px; overflow:hidden }
+.strip .inspected { box-shadow:inset 0 0 0 2px #102334; text-decoration:underline; text-underline-offset:3px }
+.comparison p + p,.hood > p { margin-top:10px }
+.comparison strong { color:#102334 }
 a { color: #125752 }
 @media (max-width: 880px) {
+  .comparison { grid-template-columns:1fr; padding:12px; gap:12px }
+  .legend { gap:4px 10px; font-size:12px }
   .panels { grid-template-columns: 100% }
   .prompt { grid-template-columns:1fr; padding:12px 14px; gap:8px }
   .prompt h2 { font-size:18px }
@@ -135,10 +149,21 @@ a { color: #125752 }
     <p class="contribution"><b>Software Engineering - <span>Team Project | My Contributions:</span></b> I refactored our Java route optimizer to separate trip initialization from nearest-neighbor selection. For this demo, I wrote an exhaustive search that checks all 120 stop orders with Denver fixed and shows why the greedy choice adds 118 miles.</p>
     <span>Great-circle miles, not driving directions. Select a destination to inspect its leg.</span>
     <a href="colorado.png">Compare all three routes ↗</a>
-    <details class="hood"><summary>Under the hood</summary>
-      <p>The <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/main/java/com/tco/misc/TourConstruction.java#L15">Java optimizer</a> keeps Denver first. It checks five unvisited stops, then four, three, two and one: 15 distances. The <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/main/java/com/tco/requests/DistancesRequest.java#L25">distance request</a> includes the return leg, which the nearest-stop rule never looks ahead to.</p>
-      <p>See the team’s <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/test/java/com/tco/requests/TestTourRequest.java">tour tests</a> and my <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/test/java/com/tco/requests/TestFindRequest.java#L91">search edge cases</a>. The later <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/demo/TourDemo.java">comparison program</a> checks 120 orders with Denver fixed and exports the routes shown here.</p>
-    </details>
+    <section class="hood" aria-labelledby="hood-title">
+      <h2 id="hood-title">Under the hood</h2>
+      <div class="comparison">
+        <div role="group" aria-label="Choose a route from Aspen">
+          <div class="legend"><span>From Aspen</span><span>Between stops</span><span>To Denver</span></div>
+          <div id="branches"></div>
+        </div>
+        <div>
+          <p><strong>Which leg decides the trip?</strong> Both routes reach Aspen at 240 mi. Pick either bar to trace the last three legs on the map.</p>
+          <p>The <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/main/java/com/tco/misc/TourConstruction.java#L15">Java optimizer</a> checks 15 distances (5 + 4 + 3 + 2 + 1). At Aspen it compares only the first segment. The <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/main/java/com/tco/requests/DistancesRequest.java#L25">distance request</a> counts the trip home, too.</p>
+          <p><strong>Durango first:</strong> 8 mi farther now, 126 mi less on the return. The 191 mi between stops cancels out.</p>
+        </div>
+      </div>
+      <p>Coursework: the team’s <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/test/java/com/tco/requests/TestTourRequest.java">tour tests</a> and my <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/server/src/test/java/com/tco/requests/TestFindRequest.java#L91">search edge cases</a>. Demo: the <a href="https://github.com/brentjColoS/CS314-FA24/blob/main/demo/TourDemo.java">comparison program</a> scores all 120 orders (5!) by total loop distance and exports these routes.</p>
+    </section>
   </footer>
   <noscript>Enable JavaScript for the tour or use the comparison image above.</noscript>
 </main>

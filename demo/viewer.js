@@ -14,6 +14,21 @@ const points = cities.map(city => ({
 const offsets = [[32, 6], [-64, 6], [0, -29], [0, 41], [-44, -31], [36, 6]];
 let active;
 
+// Both alternatives share three legs to Aspen. Scale their remaining legs to the same distance.
+const remaining = tours.slice(1).map(t => t.legs.slice(3).reduce((a, b) => a + b, 0));
+const branches = tours.slice(1).map(({ order, legs }, i) => {
+  const button = document.createElement('button');
+  button.className = 'branch';
+  const next = cities[order[4]].name;
+  const segments = legs.slice(3).map(distance =>
+    `<span style="width:${100 * distance / Math.max(...remaining)}%">${distance}</span>`).join('');
+  button.innerHTML = `<b>${next} first</b><span>${totals[i + 1]} mi loop</span><span class="strip">${segments}</span>`;
+  button.setAttribute('aria-label', `${next} first: ${legs[3]} mi to ${next}, ${legs[4]} to ${cities[order[5]].name}, ${legs[5]} to Denver. ${totals[i + 1]} mi loop.`);
+  button.onclick = () => showTrip(i + 1, false, true);
+  byId('branches').append(button);
+  return button;
+});
+
 function showTrip(index, pauseAtAspen = false, fromChoice = false) {
   active = index;
   const { order, legs } = tours[index];
@@ -21,7 +36,8 @@ function showTrip(index, pauseAtAspen = false, fromChoice = false) {
   const firstDrawn = fromChoice ? 3 : 0;
   const total = legs.slice(0, length).reduce((sum, leg) => sum + leg, 0);
   modes.forEach((button, i) => button.setAttribute('aria-pressed', !pauseAtAspen && i === index));
-  choices.forEach((button, i) => button.setAttribute('aria-pressed', !pauseAtAspen && i + 1 === index));
+  [choices, branches].forEach(group => group.forEach((button, i) =>
+    button.setAttribute('aria-pressed', !pauseAtAspen && i + 1 === index)));
   byId('save').disabled = pauseAtAspen;
   byId('direction').textContent = pauseAtAspen ? 'Denver to Aspen · 4 of 6 stops' : 'Round trip from Denver';
   byId('explanation').textContent = descriptions[index];
@@ -77,6 +93,8 @@ function showTrip(index, pauseAtAspen = false, fromChoice = false) {
 }
 
 function highlight(i) {
+  branches.forEach((button, route) => button.querySelectorAll('.strip span').forEach((segment, leg) =>
+    segment.classList.toggle('inspected', active === route + 1 && i === leg + 3)));
   const { order, legs } = tours[active];
   const start = cities[order[i]];
   const end = cities[order[(i + 1) % order.length]];
