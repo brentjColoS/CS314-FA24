@@ -82,6 +82,9 @@ a { color: #125752 }
   #leg { font-size:14px; padding:10px 6px }
   .metric b { font-size:28px }
 }
+.contribution { width:100%; font-size:15px; line-height:1.5; margin:0; }
+.contribution b { display:block; margin-bottom:4px; color:#102334; font-weight:700; text-wrap:balance; }
+.contribution b span { white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -129,7 +132,7 @@ a { color: #125752 }
     </section>
   </div>
   <footer>
-    <p><b>Brent Jackson · Team project</b> — I split route setup from nearest-stop selection in our Java planner and tested search requests. I built this offline tour and exhaustive comparison after the course.</p>
+    <p class="contribution"><b>Software Engineering - <span>Team Project | My Contributions:</span></b> I refactored our Java route optimizer to separate trip initialization from nearest-neighbor selection. For this demo, I wrote an exhaustive search that checks all 120 stop orders with Denver fixed and shows why the greedy choice adds 118 miles.</p>
     <span>Great-circle miles, not driving directions. Select a destination to inspect its leg.</span>
     <a href="colorado.png">Compare all three routes ↗</a>
     <details class="hood"><summary>Under the hood</summary>
