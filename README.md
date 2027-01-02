@@ -5,7 +5,7 @@ Our team built the planner with **React, Leaflet and Java**. I worked on the Jav
 server, [separating route setup from nearest-stop selection](https://github.com/brentjColoS/CS314-FA24/commit/fd4b72eec3c0a330695c35a6b06b65d2d1a8018b)
 and [testing search requests with empty terms and large limits](https://github.com/brentjColoS/CS314-FA24/commit/8da14b6e7fc79447a6b38b0313826b5cfb853c43).
 
-**Try the Colorado loop.** Download the repository and open [demo/index.html](demo/index.html)
+**Try the Colorado loop.** [Download the project ZIP](https://github.com/brentjColoS/CS314-FA24/archive/refs/heads/main.zip), unzip it and open [demo/index.html](demo/index.html)
 in a browser. Switch routes, select a stop on the map and save the trip as JSON.
 I built this offline viewer after the course using the original Java optimizer's
 output. No installation or server needed.
@@ -21,6 +21,8 @@ Aspen. Pueblo is 136 miles away and Durango is 144. Picking Pueblo saves eight
 miles now but leaves a 231-mile trip home from Durango. Visiting Durango first
 leaves just 105 miles home from Pueblo, shortening the loop by **118 miles**.
 These are great-circle distances, not driving directions.
+
+[Follow the request from map click to saved itinerary in the project wiki](https://github.com/brentjColoS/CS314-FA24/wiki)
 
 ## Inside the original app
 
